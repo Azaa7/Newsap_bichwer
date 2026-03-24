@@ -1,0 +1,63 @@
+This is BibTeX, Version 0.99d
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+Reallocating 'name_of_file' (item size: 1) to 9 items.
+The style file: plainnat.bst
+Reallocating 'name_of_file' (item size: 1) to 11 items.
+Database file #1: references.bib
+Warning--entry type for "datareportal2025" isn't style-file defined
+--line 65 of file references.bib
+Warning--entry type for "iri2024" isn't style-file defined
+--line 81 of file references.bib
+Warning--entry type for "nso2024" isn't style-file defined
+--line 97 of file references.bib
+Warning--entry type for "firebase" isn't style-file defined
+--line 125 of file references.bib
+Warning--entry type for "reactnative" isn't style-file defined
+--line 141 of file references.bib
+Warning--entry type for "expo" isn't style-file defined
+--line 157 of file references.bib
+Warning--entry type for "fcm" isn't style-file defined
+--line 249 of file references.bib
+You've used 13 entries,
+            2773 wiz_defined-function locations,
+            663 strings with 6380 characters,
+and the built_in function-call counts, 5101 in all, are:
+= -- 455
+> -- 239
+< -- 11
++ -- 86
+- -- 72
+* -- 354
+:= -- 775
+add.period$ -- 41
+call.type$ -- 13
+change.case$ -- 63
+chr.to.int$ -- 12
+cite$ -- 26
+duplicate$ -- 243
+empty$ -- 464
+format.name$ -- 87
+if$ -- 1080
+int.to.chr$ -- 2
+int.to.str$ -- 1
+missing$ -- 7
+newline$ -- 75
+num.names$ -- 52
+pop$ -- 153
+preamble$ -- 1
+purify$ -- 50
+quote$ -- 0
+skip$ -- 200
+stack$ -- 0
+substring$ -- 146
+swap$ -- 29
+text.length$ -- 2
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 138
+warning$ -- 0
+while$ -- 51
+width$ -- 0
+write$ -- 173
+(There were 7 warnings)

@@ -1,0 +1,63 @@
+\appendix
+\chapter{Хавсралт}
+\section{Эх код (Source code)}
+
+Newsap application-ний эх код: (https://github.com/Azaa7/Newsap) 
+
+\section{Recommendation алгоритмын нэмэлт логик}
+
+Liked түүхийг ашигласан эрэмбэлэлтийн логикийг дараах байдлаар хэрэгжүүлсэн.
+
+\begin{verbatim}
+score = 0
+
+if article.category in user.interests:
+	score += 4
+
+score += readHistoryWeight(article.category)      # 0..4
+score += likedSimilarityWeight(article, user)     # 0..3
+score += recencyWeight(article.publishedAt)       # цаг тутамд буурна
+score += popularityWeight(article.likes)
+
+if article in readArticles:
+	score -= 10
+\end{verbatim}
+
+\noindent Үр дүн: хэрэглэгчийн like хийсэн сэдэвтэй ойролцоо контентууд Recommended жагсаалтын дээд хэсэгт илүү тогтвортой гарч ирсэн.
+
+\section{ArticleDetail доорх санал болголт}
+
+ArticleDetail дэлгэц дээр үндсэн мэдээ уншиж дууссаны дараа ижил ангилал, төстэй түлхүүр үгтэй мэдээнүүдийг доод хэсэгт харуулсан. Ингэснээр хэрэглэгч дараагийн уншилтаа шууд үргэлжлүүлэх боломжтой болсон.
+
+\begin{table}[h]
+\centering
+\caption{Дэлгэрэнгүй дэлгэцийн санал болголтын шалгалтын жишээ}
+\begin{tabular}{|c|p{6cm}|c|}
+\hline
+\textbf{\#} & \textbf{Шалгалтын нөхцөл} & \textbf{Үр дүн} \\
+\hline
+1 & Нэг мэдээ нээхэд доод хэсэгт санал болголт харагдах эсэх & Амжилттай \\
+\hline
+2 & Санал болгосон мэдээ дээр дарахад шинэ дэлгэрэнгүй рүү нээгдэх эсэх & Амжилттай \\
+\hline
+3 & Санал болголт хоосон үед fallback мессеж харагдах эсэх & Амжилттай \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Харьцангуй хугацаа харуулах логик (тухайн өдөр)}
+
+Огноо харуулах дүрэм:
+
+\begin{itemize}
+	\item Хэрэв нийтлэлийн огноо өнөөдөр бол: ``X минутын өмнө'' эсвэл ``X цагийн өмнө''
+	\item Хэрэв нийтлэлийн огноо өнөөдрөөс өмнө бол: стандарт огноо (YYYY-MM-DD эсвэл locale формат)
+\end{itemize}
+
+\begin{verbatim}
+if isSameDay(publishedAt, now):
+	return relativeTimeMN(publishedAt)  # "3 минутын өмнө", "2 цагийн өмнө"
+else:
+	return formatDate(publishedAt)
+\end{verbatim}
+

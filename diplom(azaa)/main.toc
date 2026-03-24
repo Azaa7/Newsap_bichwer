@@ -1,0 +1,89 @@
+\xpg@aux {}{mongolian}
+\contentsline {chapter}{Нүүр хуудас}{i}{dummy.1}%
+\contentsline {chapter}{Хураангуй}{i}{dummy.2}%
+\xpg@aux {}{english}
+\xpg@aux {}{mongolian}
+\contentsline {chapter}{Товчилсон үгсийн жагсаалт}{v}{dummy.3}%
+\contentsline {chapter}{Хүснэгтийн жагсаалт}{vi}{dummy.5}%
+\contentsline {chapter}{Зургийн жагсаалт}{vii}{dummy.7}%
+\contentsline {chapter}{Ажлын төлөвлөгөө}{1}{chapter.9}%
+\contentsline {chapter}{\numberline {2}Удиртгал}{2}{chapter.11}%
+\contentsline {section}{\numberline {2.1}Үндэслэл, ач холбогдол}{2}{section.12}%
+\contentsline {section}{\numberline {2.2}Зорилго, зорилт}{2}{section.15}%
+\contentsline {subsection}{\numberline {2.2.1}Судалгааны зорилго}{2}{subsection.16}%
+\contentsline {subsection}{\numberline {2.2.2}Судалгааны зорилтууд}{2}{subsection.17}%
+\contentsline {section}{\numberline {2.3}Судалгааны объект, хамрах хүрээ}{3}{section.23}%
+\contentsline {subsection}{\numberline {2.3.1}Судалгааны объект}{3}{subsection.24}%
+\contentsline {subsection}{\numberline {2.3.2}Хамрах хүрээ}{3}{subsection.25}%
+\contentsline {chapter}{\numberline {3}Судалгааны сэдвийн онол, өнөөгийн түвшин}{4}{chapter.26}%
+\contentsline {section}{\numberline {3.1}Мобайл мэдээний аппликейшны хөгжлийн чиг хандлага}{4}{section.27}%
+\contentsline {subsection}{\numberline {3.1.1}Дэлхийн тэргүүлэх мэдээний платформууд}{4}{subsection.31}%
+\contentsline {section}{\numberline {3.2}Монголын мэдээллийн орчны дүн шинжилгээ}{4}{section.33}%
+\contentsline {section}{\numberline {3.3}Recommendation системийн онол}{4}{section.35}%
+\contentsline {subsection}{\numberline {3.3.1}Content-Based Filtering (Агуулгад суурилсан шүүлтүүр)}{5}{subsection.36}%
+\contentsline {subsection}{\numberline {3.3.2}Collaborative Filtering (Хамтын шүүлтүүр)}{5}{subsection.37}%
+\contentsline {subsection}{\numberline {3.3.3}Hybrid Approach (Хосолмол арга)}{5}{subsection.38}%
+\contentsline {section}{\numberline {3.4}RSS Feed технологи}{6}{section.39}%
+\contentsline {section}{\numberline {3.5}NLP түлхүүр үгийн ангилал}{6}{section.40}%
+\contentsline {section}{\numberline {3.6}Ашигласан технологийн стек}{6}{section.41}%
+\contentsline {subsection}{\numberline {3.6.1}React Native ба Expo}{6}{subsection.42}%
+\contentsline {subsection}{\numberline {3.6.2}Firebase}{7}{subsection.44}%
+\contentsline {subsection}{\numberline {3.6.3}Expo Notification ба Background Fetch}{7}{subsection.45}%
+\contentsline {section}{\numberline {3.7}Мэдээний контентийн ёс зүйн асуудал}{7}{section.46}%
+\contentsline {section}{\numberline {3.8}Бүлгийн нэгтгэл}{7}{section.48}%
+\contentsline {chapter}{\numberline {4}Судалгааны арга зүй}{9}{chapter.53}%
+\contentsline {section}{\numberline {4.1}Судалгааны арга барил}{9}{section.54}%
+\contentsline {section}{\numberline {4.2}Системийн ерөнхий архитектур}{9}{section.58}%
+\contentsline {subsection}{\numberline {4.2.1}UI Layer (Хэрэглэгчийн интерфейсийн давхарга)}{9}{subsection.60}%
+\contentsline {subsection}{\numberline {4.2.2}Service Layer (Бизнес логикийн давхарга)}{10}{subsection.61}%
+\contentsline {subsection}{\numberline {4.2.3}Data Layer (Өгөгдлийн давхарга)}{10}{subsection.63}%
+\contentsline {section}{\numberline {4.3}Use Case шинжилгээ}{11}{section.65}%
+\contentsline {section}{\numberline {4.4}Технологийн орчин ба туршилтын төлөвлөгөө}{11}{section.67}%
+\contentsline {section}{\numberline {4.5}Програмын ажиллагааны урсгал}{12}{section.70}%
+\contentsline {section}{\numberline {4.6}Recommendation алгоритмийн загвар}{13}{section.78}%
+\contentsline {subsection}{\numberline {4.6.1}ArticleDetail хуудасны доорх Recommended news блок}{13}{subsection.79}%
+\contentsline {subsection}{\numberline {4.6.2}Оноо тооцоолох томьёо}{14}{subsection.81}%
+\contentsline {subsection}{\numberline {4.6.3}Scoring алгоритмийн давуу тал}{15}{subsection.84}%
+\contentsline {section}{\numberline {4.7}RSS Feed импорт ба NLP ангилал}{15}{section.85}%
+\contentsline {subsection}{\numberline {4.7.1}RSS импортын процесс}{15}{subsection.86}%
+\contentsline {subsection}{\numberline {4.7.2}Тохируулсан RSS feed-үүд}{16}{subsection.93}%
+\contentsline {subsection}{\numberline {4.7.3}NLP түлхүүр үгийн ангилал}{16}{subsection.95}%
+\contentsline {section}{\numberline {4.8}Push Notification систем}{17}{section.97}%
+\contentsline {section}{\numberline {4.9}Бодит цагийн мэдээ хүргэх систем}{17}{section.99}%
+\contentsline {section}{\numberline {4.10}Хэрэглэгчийн нэвтрэлтийн систем}{18}{section.104}%
+\contentsline {section}{\numberline {4.11}Offline дэмжлэг}{18}{section.108}%
+\contentsline {section}{\numberline {4.12}Аюулгүй байдал}{18}{section.109}%
+\contentsline {section}{\numberline {4.13}Олон хэлний дэмжлэг}{19}{section.110}%
+\contentsline {section}{\numberline {4.14}UI/UX дизайны шийдэл}{19}{section.112}%
+\contentsline {subsection}{\numberline {4.14.1}Өнгөний палитр}{19}{subsection.113}%
+\contentsline {subsection}{\numberline {4.14.2}Типографи}{20}{subsection.115}%
+\contentsline {subsection}{\numberline {4.14.3}Тусгай дизайны элементүүд}{20}{subsection.117}%
+\contentsline {chapter}{\numberline {5}Судалгааны үр дүн}{21}{chapter.118}%
+\contentsline {section}{\numberline {5.1}Хэрэгжүүлэлтийн үр дүн}{21}{section.119}%
+\contentsline {subsection}{\numberline {5.1.1}Төслийн бүтэц}{21}{subsection.120}%
+\contentsline {subsection}{\numberline {5.1.2}Технологийн хувилбарууд}{22}{subsection.122}%
+\contentsline {subsection}{\numberline {5.1.3}Кодын статистик}{22}{subsection.124}%
+\contentsline {section}{\numberline {5.2}Функциональ туршилт}{22}{section.126}%
+\contentsline {section}{\numberline {5.3}Гүйцэтгэлийн туршилт}{23}{section.128}%
+\contentsline {section}{\numberline {5.4}Recommendation алгоритмийн үр дүн}{24}{section.130}%
+\contentsline {section}{\numberline {5.5}NLP ангиллын нарийвчлал}{24}{section.135}%
+\contentsline {section}{\numberline {5.6}Хэрэглэгчийн туршилт}{24}{section.137}%
+\contentsline {subsection}{\numberline {5.6.1}Туршилтын арга}{24}{subsection.138}%
+\contentsline {subsection}{\numberline {5.6.2}Хэрэглэгчийн сэтгэл ханамжийн үнэлгээ}{24}{subsection.143}%
+\contentsline {subsection}{\numberline {5.6.3}Хэрэглэгчийн санал, хүсэлт}{24}{subsection.145}%
+\contentsline {section}{\numberline {5.7}Алдааны засвар}{25}{section.146}%
+\contentsline {section}{\numberline {5.8}Зорилтуудын биелэлт}{25}{section.148}%
+\contentsline {chapter}{\numberline {6}Дүгнэлт}{26}{chapter.150}%
+\contentsline {section}{\numberline {6.1}Судалгааны гол үр дүн}{26}{section.151}%
+\contentsline {section}{\numberline {6.2}Зорилтуудын биелэлт}{26}{section.157}%
+\contentsline {section}{\numberline {6.3}Судалгааны шинэлэг тал}{27}{section.159}%
+\contentsline {section}{\numberline {6.4}Хязгаарлалт}{27}{section.160}%
+\contentsline {section}{\numberline {6.5}Ирээдүйн хөгжүүлэлт}{27}{section.166}%
+\contentsline {section}{\numberline {6.6}Эцсийн дүгнэлт}{27}{section.173}%
+\contentsline {chapter}{Ном зүй}{27}{dummy.174}%
+\contentsline {chapter}{\numberline {A}Хавсралт}{29}{appendix.176}%
+\contentsline {section}{\numberline {A.1}Эх код (Source code)}{29}{section.177}%
+\contentsline {section}{\numberline {A.2}Recommendation алгоритмын нэмэлт логик}{29}{section.178}%
+\contentsline {section}{\numberline {A.3}ArticleDetail доорх санал болголт}{29}{section.179}%
+\contentsline {section}{\numberline {A.4}Харьцангуй хугацаа харуулах логик (тухайн өдөр)}{29}{section.181}%
+\contentsline {chapter}{Талархал}{29}{dummy.182}%

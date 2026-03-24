@@ -1,0 +1,335 @@
+\chapter{Судалгааны үр дүн}
+\label{ch:results}
+
+Энэ бүлэгт NEWSAP системийн хэрэгжүүлэлтийн үр дүн, функциональ туршилт, гүйцэтгэлийн хэмжилт, хэрэглэгчийн туршилтын дүнг нарийвчлан танилцуулна.
+
+%% ============================================================
+%% 4.1 Хэрэгжүүлэлтийн үр дүн
+%% ============================================================
+\section{Хэрэгжүүлэлтийн үр дүн}
+
+\subsection{Төслийн бүтэц}
+
+NEWSAP төслийн эцсийн файлын бүтэцийг доорх схемээр нэгтгэн үзүүлэв:
+
+\begin{figure}[H]
+\centering
+\IfFileExists{Pictures/from_pdf/newsap_project_structure_v2.pdf}{
+\includegraphics[width=0.96\textwidth,height=0.64\textheight,keepaspectratio]{Pictures/from_pdf/newsap_project_structure_v2.pdf}
+}{
+\fbox{\parbox{0.85\textwidth}{\centering newsap\_project\_structure\_v2.pdf файлыг Pictures/from\_pdf/ хавтсанд байршуулна уу.}}
+}
+\caption{NEWSAP төслийн бүтэц}
+\label{fig:project-structure-5-1}
+\end{figure}
+
+\subsection{Технологийн хувилбарууд}
+
+\begin{table}[H]
+\centering
+\caption{Эцсийн хувилбарт ашигласан технологиуд}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Технологи} & \textbf{Хувилбар} & \textbf{Зориулалт} \\
+\hline
+React Native & 0.81.5 & UI framework \\
+\hline
+Expo SDK & 54.0.33 & Development platform \\
+\hline
+React & 19.1.0 & Component library \\
+\hline
+Firebase & 12.10.0 & Backend services \\
+\hline
+Google Sign-In & 16.1.2 & Google нэвтрэлт \\
+\hline
+Expo Notifications & SDK 54 & Push/Local notification \\
+\hline
+AsyncStorage & Latest & Offline хадгалалт \\
+\hline
+React Navigation & 7.x & Дэлгэц чиглүүлэлт \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Кодын статистик}
+
+\begin{table}[H]
+\centering
+\caption{Кодын хэмжээний статистик}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Хэсэг} & \textbf{Файл тоо} & \textbf{Нийт мөр} \\
+\hline
+Pages (дэлгэцүүд) & 8 & $\sim$2,030 \\
+\hline
+Components (компонентүүд) & 11 & $\sim$1,350 \\
+\hline
+Services (сервисүүд) & 9 & $\sim$2,780 \\
+\hline
+Config, i18n, models, theme, utils & 7 & $\sim$320 \\
+\hline
+Root (App.js, AppNavigator.js) & 2 & $\sim$210 \\
+\hline
+\hline
+\textbf{Нийт} & \textbf{37} & $\sim$\textbf{6,690} \\
+\hline
+\end{tabular}
+\end{table}
+
+%% ============================================================
+%% 4.2 Функциональ туршилт
+%% ============================================================
+\section{Функциональ туршилт}
+
+Програмын бүх үндсэн функцуудыг туршсан:
+
+\begin{table}[H]
+\centering
+\caption{Функциональ туршилтын үр дүн}
+\small
+\begin{tabular}{|c|p{5.5cm}|c|p{3.5cm}|}
+\hline
+\textbf{\#} & \textbf{Функц} & \textbf{Үр дүн} & \textbf{Тэмдэглэл} \\
+\hline
+1 & Email/Password бүртгүүлэх & $\checkmark$ Амжилттай & Validation ажиллана \\
+\hline
+2 & Email/Password нэвтрэх & $\checkmark$ Амжилттай & Сесс хадгалагдана \\
+\hline
+3 & Google Sign-In нэвтрэх & $\checkmark$ Амжилттай & OAuth 2.0 \\
+\hline
+4 & Сонирхол сонгох (Onboarding) & $\checkmark$ Амжилттай & 6 ангилал \\
+\hline
+5 & Мэдээний жагсаалт харах & $\checkmark$ Амжилттай & Real-time шинэчлэлт \\
+\hline
+6 & Категориар шүүх & $\checkmark$ Амжилттай & Drawer sidebar \\
+\hline
+7 & Мэдээ хайх (debounce) & $\checkmark$ Амжилттай & 450мс debounce \\
+\hline
+8 & Мэдээний дэлгэрэнгүй унших & $\checkmark$ Амжилттай & Parallax hero \\
+\hline
+9 & Like/Save toggle & $\checkmark$ Амжилттай & Optimistic update \\
+\hline
+10 & Recommended мэдээ харах & $\checkmark$ Амжилттай & Read + liked түүхийн score-аар эрэмбэлэгдсэн \\
+\hline
+11 & Профайл засах (нэр, зураг) & $\checkmark$ Амжилттай & Image picker + upload \\
+\hline
+12 & Хэл солих (MN/EN) & $\checkmark$ Амжилттай & 70+ орчуулга \\
+\hline
+13 & Push notification хүлээн авах & $\checkmark$ Амжилттай & Foreground + Background \\
+\hline
+14 & Admin: мэдээ CRUD & $\checkmark$ Амжилттай & Зөвхөн админ \\
+\hline
+15 & Admin: RSS импорт & $\checkmark$ Амжилттай & Ikon.mn, Olloo.mn \\
+\hline
+16 & Admin: дахин ангилах & $\checkmark$ Амжилттай & Бүх мэдээг NLP-ээр \\
+\hline
+17 & Гарах (logout) & $\checkmark$ Амжилттай & Сесс устна \\
+\hline
+18 & ArticleDetail доорх санал болгох мэдээ & $\checkmark$ Амжилттай & Ижил ангилал/ойролцоо контент санал болгодог \\
+\hline
+19 & Тухайн өдөрт харьцангуй хугацаа & $\checkmark$ Амжилттай & ``X минут/цагийн өмнө'' зөвхөн тухайн өдөр \\
+\hline
+20 & Хуучин мэдээний огнооны формат & $\checkmark$ Амжилттай & Тухайн өдрөөс өмнөх мэдээнд стандарт огноо харуулсан \\
+\hline
+\end{tabular}
+\end{table}
+
+Бүх 20 функциональ туршилт 100\% амжилттай болсон.
+
+%% ============================================================
+%% 4.3 Гүйцэтгэлийн туршилт
+%% ============================================================
+\section{Гүйцэтгэлийн туршилт}
+
+Програмын хурд, хариу үйлдлийн хугацааг хэмжсэн:
+
+\begin{table}[h]
+\centering
+\caption{Гүйцэтгэлийн хэмжилтийн үр дүн}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Үйлдэл} & \textbf{Дундаж хугацаа} & \textbf{Үнэлгээ} \\
+\hline
+Апп ачаалах (boot) & $<$ 3 сек & Сайн \\
+\hline
+Нүүр хуудас ачаалах & $<$ 2 сек & Сайн \\
+\hline
+Мэдээ хайх (debounce-ийн дараа) & $<$ 1 сек & Маш сайн \\
+\hline
+Like/Save дарах (UI хариу) & $<$ 0.1 сек & Маш сайн \\
+\hline
+ArticleDetail нээх & $<$ 1 сек & Маш сайн \\
+\hline
+Профайл ачаалах & $<$ 1 сек & Сайн \\
+\hline
+RSS импорт (1 feed) & $<$ 10 сек & Хүлээн зөвшөөрөгдөхүйц \\
+\hline
+Push notification хүлээн авах & $<$ 5 сек & Сайн \\
+\hline
+Recommendation тооцоолох (100 мэдээ) & $<$ 0.5 сек & Маш сайн \\
+\hline
+\end{tabular}
+\end{table}
+
+\textbf{Кэшийн үр ашиг:} \texttt{articleService} нь 30 секундын TTL-тэй in-memory кэш ашигладаг. Энэ нь Firestore-д давтан хүсэлт илгээхийг багасгаж, UI-ийн хурдыг нэмэгдүүлдэг.
+
+%% ============================================================
+%% 4.4 Recommendation алгоритмийн үр дүн
+%% ============================================================
+\section{Recommendation алгоритмийн үр дүн}
+
+Recommendation алгоритмийн нарийвчлалыг дараах аргаар шалгасан:
+
+\begin{enumerate}
+    \item Хэрэглэгч ``Спорт'', ``Технологи'' дуртай ангиллаа сонгосон
+    \item 10 мэдээ уншсан (7 спорт, 3 технологи)
+    \item Спорт болон технологийн 6 мэдээнд like үйлдэл хийсэн
+    \item ``Recommended'' горимд санал болгосон топ 10 мэдээг шалгасан
+\end{enumerate}
+
+\textbf{Үр дүн:} Санал болгосон топ 10 мэдээний 8 нь (80\%) хэрэглэгчийн дуртай ангилалд (Спорт, Технологи) хамаарч байв. Like хийсэн сэдэвтэй ойролцоо мэдээнүүд өндөр оноо авч дээд хэсэгт гарч ирсэн. Шинэ мэдээ recency оноогоор давуу эрхтэй, аль хэдийн уншсан мэдээ доошоо бууж байв.
+
+%% ============================================================
+%% 4.5 NLP ангиллын нарийвчлал
+%% ============================================================
+\section{NLP ангиллын нарийвчлал}
+
+100 мэдээ гараар ангилж, \texttt{detectCategory()} функцийн автомат ангилалтай харьцуулсан:
+
+\begin{table}[h]
+\centering
+\caption{NLP ангиллын нарийвчлал (ангилал тус бүрээр)}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Ангилал} & \textbf{Нийт мэдээ} & \textbf{Зөв ангилсан} & \textbf{Нарийвчлал} \\
+\hline
+Спорт & 22 & 21 & 95.5\% \\
+\hline
+Эдийн засаг & 18 & 15 & 83.3\% \\
+\hline
+Улс төр & 20 & 17 & 85.0\% \\
+\hline
+Технологи & 15 & 14 & 93.3\% \\
+\hline
+Эрүүл мэнд & 12 & 11 & 91.7\% \\
+\hline
+Дэлхий & 13 & 10 & 76.9\% \\
+\hline
+\hline
+\textbf{Дундаж} & \textbf{100} & \textbf{88} & \textbf{88.0\%} \\
+\hline
+\end{tabular}
+\end{table}
+
+Спорт, Технологийн ангиллын нарийвчлал хамгийн өндөр (93--96\%) --- учир нь тухайн чиглэлийн түлхүүр үгс нь бусад ангилалтай давхцах магадлал бага. ``Дэлхий'' ангилал хамгийн бага нарийвчлалтай (77\%) --- олон мэдээ нь ``Улс төр'' зэрэг бусад ангилалд ч тохирдог.
+
+%% ============================================================
+%% 4.6 Хэрэглэгчийн туршилт
+%% ============================================================
+\section{Хэрэглэгчийн туршилт}
+
+5 хэрэглэгчээр туршилт хийж дараах үр дүнг авсан:
+
+\subsection{Туршилтын арга}
+
+\begin{enumerate}
+    \item Хэрэглэгчид NEWSAP аппыг утсандаа суулгасан (APK)
+    \item Бүртгүүлж, сонирхол сонгосон
+    \item 15+ минут ашиглаж мэдээ уншсан
+    \item Анкет бөглөсөн (5 оноо хүртэл)
+\end{enumerate}
+
+\subsection{Хэрэглэгчийн сэтгэл ханамжийн үнэлгээ}
+
+\begin{table}[h]
+\centering
+\caption{Хэрэглэгчийн сэтгэл ханамжийн үнэлгээ (5 оноот)}
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Шалгуур} & \textbf{Дундаж оноо (1--5)} \\
+\hline
+Интерфейс ойлгомжтой эсэх & 4.4 \\
+\hline
+Мэдээ хайхад хялбар эсэх & 4.6 \\
+\hline
+Санал болгосон мэдээний нарийвчлал & 4.0 \\
+\hline
+Аппын хурд & 4.2 \\
+\hline
+Дизайн (dark theme) & 4.0 \\
+\hline
+Нийт дундаж & 4.2 \\
+\hline
+\hline
+\textbf{Дахин ашиглах хүсэлтэй} & \textbf{80\% (4/5 хэрэглэгч)} \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Хэрэглэгчийн санал, хүсэлт}
+
+Хэрэглэгчдээс ирсэн гол саналууд:
+
+\begin{itemize}
+    \item \textbf{Давуу тал:} Ойлгомжтой интерфейс, хурдан ачаалалт, мэдээний ангилал тохиромжтой
+    \item \textbf{Сайжруулах:} Light theme нэмэх, мэдээг хуваалцах (share) функц нэмэх, илүү олон мэдээний эх сурвалж нэмэх
+\end{itemize}
+
+%% ============================================================
+%% 4.7 Алдааны засвар
+%% ============================================================
+\section{Алдааны засвар}
+
+Хөгжүүлэлт, туршилтын явцад илэрсэн алдаанууд болон шийдлүүд:
+
+\begin{table}[h]
+\centering
+\caption{Илэрсэн алдаа ба шийдэл}
+\small
+\begin{tabular}{|c|p{4cm}|p{5.5cm}|}
+\hline
+\textbf{\#} & \textbf{Алдаа} & \textbf{Шийдэл} \\
+\hline
+1 & Like товчийн удаан хариу & Optimistic update хэрэгжүүлсэн \\
+\hline
+2 & Хайлтын давтагдсан query & 450мс debounce нэмсэн \\
+\hline
+3 & RSS зургийн бага нягтаршилт & \texttt{ensureBestImage()} --- og:image хайх, URL rewrite \\
+\hline
+4 & CORS алдаа (RSS fetch) & Multi-strategy fallback (шууд $\rightarrow$ прокси) \\
+\hline
+5 & Offline үеийн алдаа & offlineQueueService + optimistic UI \\
+\hline
+6 & Google Sign-In DEVELOPER\_ERROR & WebClientID зөв тохируулсан \\
+\hline
+7 & Давхардсан мэдээ эх сурвалжуудаас & In-memory title кэш (1 мин TTL) \\
+\hline
+\end{tabular}
+\end{table}
+
+%% ============================================================
+%% 4.8 Зорилтуудын биелэлт
+%% ============================================================
+\section{Зорилтуудын биелэлт}
+
+\begin{table}[h]
+\centering
+\caption{Судалгааны зорилтуудын биелэлт}
+\begin{tabular}{|c|p{6.5cm}|c|}
+\hline
+\textbf{\#} & \textbf{Зорилт} & \textbf{Биелэлт} \\
+\hline
+1 & Мэдээллийн орчны судалгаа, хэрэгцээ тодорхойлох & 100\% \\
+\hline
+2 & Hybrid recommendation алгоритм боловсруулах & 100\% \\
+\hline
+3 & Бүрэн ажиллагаатай мобайл аппликейшн хөгжүүлэх & 100\% \\
+\hline
+4 & RSS feed + NLP ангилал хэрэгжүүлэх & 100\% \\
+\hline
+5 & Туршилтаар үнэлэх & 100\% \\
+\hline
+\end{tabular}
+\end{table}
+
+Бүх 5 зорилт 100\% биелсэн.

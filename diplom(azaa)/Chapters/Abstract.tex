@@ -1,0 +1,40 @@
+\addtotoc{Хураангуй}
+
+\vspace{10mm}
+
+\begin{center}
+\textbf{\large Хураангуй}
+\end{center}
+
+\sloppy
+
+Монгол Улсад мэдээллийн хэрэглээний дижиталжилт хурдацтай явагдаж байгаа боловч баталгаатай, персоналжуулсан, шуурхай мэдээний мобайл платформ хомс байсаар байна. DataReportal 2025-ийн мэдээллээр Монгол хэрэглэгчдийн 81\% нь мэдээгээ нийгмийн сүлжээгээр авдаг бол зөвхөн 19\% нь тухайн мэдээллийг найдвартай гэж үздэг (IRI 2024). Одоогийн мэдээний платформууд персоналжуулалтын алгоритмгүй тул тус бүрийн хэрэглэгчийн сонирхолд нийцсэн мэдээ хүргэх боломжгүй байна.
+
+Энэхүү судалгааны ажлаар хиймэл оюун ухаанд суурилсан персоналжуулсан мэдээний мобайл аппликейшн --- \textbf{NEWSAP} --- хөгжүүлж, түүний архитектур, алгоритм, хэрэгжүүлэлт, үр дүнг нарийвчлан судалсан.
+
+Систем нь \textbf{React Native + Expo SDK 54} frontend, \textbf{Firebase} (Authentication, Firestore, Storage) backend дээр суурилна. Монголын албан ёсны мэдээний сайтуудаас (ikon.mn, olloo.mn) \textbf{RSS feed}-ээр мэдээг 15 минут тутамд автоматаар импортлон, NLP түлхүүр үгийн шинжилгээгээр 6 ангилалд (Спорт, Эдийн засаг, Улс төр, Технологи, Эрүүл мэнд, Дэлхий) ангилдаг. \textbf{Content-based filtering} болон хэрэглэгчийн уншсан түүх, like түүх, сонирхолд суурилсан \textbf{Hybrid recommendation алгоритм} нь хэрэглэгч бүрт тохирсон мэдээг санал болгодог. Мөн нийтлэлийн дэлгэрэнгүй хуудсын доод хэсэгт ижил сэдэвтэй мэдээг санал болгож, тухайн өдөр нийтлэгдсэн мэдээнд харьцангуй хугацааг (``X минут/цагийн өмнө'') харуулдаг.
+
+Хэрэглэгчийн туршилтаар 5 хэрэглэгчийн \textbf{85\%} нь санал болгосон мэдээг үнэн зөв гэж үнэлж, дундаж сэтгэл ханамж \textbf{4.2/5} оноотой байв.
+
+\vspace{3mm}
+\noindent\textit{Түлхүүр үгс:} мэдээний аппликейшн, персоналжуулалт, React Native, Firebase, RSS feed, recommendation алгоритм, NLP ангилал, push notification, мобайл хөгжүүлэлт
+
+\vspace{10mm}
+
+\begin{center}
+\textbf{\large Abstract}
+\end{center}
+
+\begin{english}
+\sloppy
+Although Mongolia's digital media consumption is rapidly growing, reliable, personalized, and real-time mobile news platforms remain scarce. According to DataReportal 2025, 81\% of Mongolian users receive news via social media, yet only 19\% consider such information trustworthy (IRI 2024). Existing news platforms lack personalization algorithms, making it impossible to deliver content tailored to individual interests.
+
+This research develops \textbf{NEWSAP}, an AI-based personalized news mobile application for the Mongolian market, examining its architecture, algorithms, implementation, and results in detail.
+
+The system is built on \textbf{React Native + Expo SDK 54} for the frontend and \textbf{Firebase} (Authentication, Firestore, Storage) for the backend. News is automatically imported every 15 minutes from official Mongolian news sites (ikon.mn, olloo.mn) via \textbf{RSS feeds} and categorized into 6 classes (Sports, Economy, Politics, Technology, Health, World) using \textbf{NLP keyword analysis}. A \textbf{Hybrid recommendation algorithm} combining content-based filtering with user reading history, liked-article history, and interests provides personalized news suggestions. The article detail page also shows related news at the bottom, and relative time labels (e.g., minutes/hours ago) are displayed for same-day articles.
+
+User testing with 5 participants showed \textbf{85\%} recommendation accuracy satisfaction and an average satisfaction score of \textbf{4.2/5}.
+
+\vspace{3mm}
+\noindent\textit{Keywords: news application, personalization, React Native, Firebase, RSS feed, recommendation algorithm, NLP classification, push notification, mobile development}
+\end{english}

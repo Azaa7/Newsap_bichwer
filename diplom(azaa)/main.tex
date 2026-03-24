@@ -1,0 +1,134 @@
+\documentclass[11pt]{Thesis}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont[Scale=0.9]{Consolas}
+\usepackage{polyglossia}
+\setdefaultlanguage{mongolian}
+\setotherlanguage{english}
+\usepackage{wrapfig}
+\usepackage{multirow}
+\usepackage{amssymb}
+\usepackage{indentfirst}
+\usepackage{multicol}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usetikzlibrary{positioning}
+\usetikzlibrary{arrows.meta}
+\usetikzlibrary{shapes.geometric}
+\usetikzlibrary{fit}
+\usetikzlibrary{calc}
+\usetikzlibrary{backgrounds}
+\usetikzlibrary{decorations.pathreplacing}
+\usetikzlibrary{shadows}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{pgfplots.fillbetween}
+
+% Compatibility shim for older package code expecting \@nextchar.
+\makeatletter
+\providecommand{\@nextchar}[3]{\@ifnextchar{#1}{#2}{#3}}
+\providecommand{\insert@pcolumn}{\insert@column}
+\makeatother
+
+% Code listing тохиргоо
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny,
+    keywordstyle=\color{blue},
+    commentstyle=\color{green!60!black},
+    stringstyle=\color{red},
+    showstringspaces=false
+}
+
+\begin{document}
+\frenchspacing
+\captionsetup{font=small,labelfont=bf,textfont=normalfont,justification=centering}
+\pagenumbering{roman}
+\pagestyle{fancy}
+
+\input{Information}
+
+%---------
+%	Нүүр хуудас / Дотор нүүр
+%---------
+\addtotoc{Нүүр хуудас}
+\input{Chapters/CoverPage}
+\input{Chapters/TitlePage}
+
+%---------
+%	Хураангуй (i)
+%---------
+\newpage
+\input{Chapters/Abstract}
+
+%---------
+%	Агуулга / Гарчиг (ii)
+%---------
+\newpage
+\tableofcontents
+
+%---------
+%	Товчилсон үгсийн жагсаалт (iii)
+%---------
+\input{Chapters/acrolist}
+
+%---------
+%	Хүснэгтийн жагсаалт (iv)
+%---------
+\newpage
+\listoftab
+
+%---------
+%	Зургийн жагсаалт (v)
+%---------
+\newpage
+\listoffig
+
+%---------
+%	Үндсэн хэсэг
+%---------
+
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% 1-р бүлэг: Ажлын төлөвлөгөө
+\input{Chapters/plan}
+
+% 2-р бүлэг: Удиртгал
+\input{Chapters/Chapter1_Introduction}
+
+% 3-р бүлэг: Судалгааны сэдвийн онол, өнөөгийн түвшин
+\input{Chapters/Chapter2_Literature}
+
+% 4-р бүлэг: Судалгааны арга зүй
+\input{Chapters/Chapter3_Methodology}
+
+% 5-р бүлэг: Судалгааны үр дүн, дүгнэлт
+\input{Chapters/Chapter4_Results}
+\input{Chapters/Chapter5_Conclusion}
+
+%---------
+%	Ном зүй
+%---------
+\input{Chapters/Bibliography}
+
+%---------
+%	Хавсралт
+%---------
+\input{Chapters/appendix}
+
+%---------
+%	Талархал
+%---------
+\input{Chapters/Talarhal}
+
+\end{document}
