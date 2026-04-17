@@ -1,584 +1,479 @@
-﻿\chapter{Судалгааны арга зүй}
+\chapter{Судалгааны арга зүй}
 \label{ch:methodology}
 
-Энэ бүлэгт NEWSAP системийн архитектур, өгөгдлийн бүтэц, recommendation алгоритм, RSS импорт, NLP ангилал, UI/UX дизайн, аюулгүй байдлын шийдлүүдийг нарийвчлан тайлбарлана.
+Энэхүү бүлэгт NEWSAP мобайл системийн арга зүйг бодит хэрэгжүүлэлтийн түвшинд тайлбарлав. Арга зүйн суурь нь зөвхөн онолын загвар биш, харин төслийн эх кодын бүтэц, өгөгдлийн урсгал, recommendation тооцоолол, realtime шинэчлэлт, offline үргэлжлэл, notification механизм, мөн мэдээллийн аюулгүй байдлын бодлоготой уялдсан инженерчлэлийн шийдлүүдэд тулгуурлана.
 
 %% ============================================================
-%% 3.1 Судалгааны арга барил
+%% 3.1 Судалгааны дизайн
 %% ============================================================
-\section{Судалгааны арга барил}
+\section{Судалгааны дизайн ба хэрэгжүүлэлтийн хүрээ}
 
-Энэхүү судалгаа нь \textbf{дизайн шинжлэх ухаан} (Design Science Research -- DSR)~\cite{hevner2004} арга зүйд суурилсан. DSR нь бодит асуудлыг шийдвэрлэхэд чиглэсэн артефакт бүтээж, түүний ашиг тусыг туршилтаар баталгаажуулдаг~\cite{peffers2007}. Энэ судалгааны хувьд DSR-ийн дараах гурван үндсэн зарчмыг баримтлав:
+NEWSAP төслийн судалгаанд \textbf{Design Science Research} болон \textbf{давталтат программ хөгжүүлэлтийн} хосолсон арга хэрэглэсэн~\cite{hevner2004,peffers2007}. Энэ хандлага нь дараах хоёр шаардлагыг зэрэг хангах зорилготой:
 
-\begin{enumerate}
-    \item \textbf{Артефакт бүтээх}: NEWSAP мобайл аппликейшн хөгжүүлэх
-    \item \textbf{Асуудалд чиглэсэн}: Монголын хэрэглэгчдийн персоналжуулсан мэдээний дутагдлыг шийдвэрлэх
-    \item \textbf{Туршилтаар баталгаажуулах}: Хэрэглэгчийн туршилт, гүйцэтгэлийн хэмжилт
-\end{enumerate}
+\begin{itemize}
+    \item \textbf{Шийдлийн үнэ цэн}: хэрэглэгчид контентыг илүү хамааралтай хэлбэрээр хүргэх,
+    \item \textbf{Инженерийн баталгаажуулалт}: архитектур, өгөгдөл, аюулгүй байдал, найдвартай ажиллагааг бодит код дээр туршин нотлох.
+\end{itemize}
 
-Судалгааны процесс нь \textbf{давталтат хөгжүүлэлт} (iterative development) загвараар явагдсан. Үе шат бүрд системийн ажиллагааг туршиж, алдааг засаж, хэрэглэгчийн санал хүсэлтийг тусган сайжруулах мөчлөгийг давтсан.
-
-%% ============================================================
-%% 3.2 Системийн ерөнхий архитектур
-%% ============================================================
-\section{Системийн ерөнхий архитектур}
-
-NEWSAP систем нь гурван давхаргат (3-tier) архитектуртай:
+Судалгааны ажлыг таван үе шаттайгаар зохион байгуулсан.
 
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[
-    layer/.style={draw, rounded corners, minimum width=12cm, minimum height=1.8cm, fill=#1!15, font=\small},
-    arrow/.style={-{Stealth[length=3mm]}, thick}
+    node distance=1.05cm,
+    phasenode/.style={draw, rounded corners, align=center, minimum width=9.2cm, minimum height=0.92cm, fill=blue!8, font=\small},
+    arr/.style={-{Stealth[length=2.4mm]}, thick}
 ]
-% Layers
-\node[layer=blue] (ui) at (0,5) {\textbf{UI Layer:} React Native + Expo --- 8 дэлгэц, 11 компонент};
-\node[layer=orange] (bl) at (0,2.8) {\textbf{Service Layer:} 9 сервис --- Auth, Article, News API, Realtime, Notification...};
-\node[layer=green] (db) at (0,0.6) {\textbf{Data Layer:} Firebase --- Firestore, Auth, Storage, FCM};
+\node[phasenode] (p1) {I үе шат: Асуудал, зорилт, хэрэглээний орчин тодорхойлох};
+\node[phasenode, below=of p1] (p2) {II үе шат: Шаардлага болон архитектурын зураглал боловсруулах};
+\node[phasenode, below=of p2] (p3) {III үе шат: Модуль хэрэгжүүлэлт ба өгөгдлийн урсгал нэгтгэх};
+\node[phasenode, below=of p3] (p4) {IV үе шат: Функциональ болон интеграцийн баталгаажуулалт хийх};
+\node[phasenode, below=of p4] (p5) {V үе шат: Үр дүн үнэлж, сайжруулалтын давталт хийх};
 
-% Arrows
-\draw[arrow] (ui.south) -- (bl.north) node[midway, right, font=\footnotesize] {API дуудалт};
-\draw[arrow] (bl.south) -- (db.north) node[midway, right, font=\footnotesize] {CRUD};
-
-% External
-\node[draw, rounded corners, fill=red!10, font=\small, minimum width=4cm, align=center] (rss) at (7,2.8) {RSS Feeds \\ (ikon.mn, olloo.mn)};
-\draw[arrow] (rss.west) -- (bl.east) node[midway, above, font=\footnotesize] {Import};
-
+\draw[arr] (p1) -- (p2);
+\draw[arr] (p2) -- (p3);
+\draw[arr] (p3) -- (p4);
+\draw[arr] (p4) -- (p5);
+\draw[arr, dashed] ($(p5.east)+(0.2,0)$) -- ++(1.4,0) |- ($(p2.east)+(0.2,0)$);
 \end{tikzpicture}
-\caption{NEWSAP системийн 3 давхаргат архитектур}
-\label{fig:architecture}
+\caption{NEWSAP төслийн судалгаа-хөгжүүлэлтийн давталтат арга зүй}
+\label{fig:newsap-methodology-cycle}
 \end{figure}
 
+%% ============================================================
+%% 3.2 Шаардлага ба хэрэгжүүлэлтийн зураглал
+%% ============================================================
+\section{Шаардлага ба хэрэгжүүлэлтийн зураглал}
 
-\subsection{UI Layer (Хэрэглэгчийн интерфейсийн давхарга)}
-
-Хэрэглэгчид шууд харж ашиглах 8 дэлгэц, 11 дахин ашиглагдах компонентоос бүрдэнэ:
-
-\textbf{Дэлгэцүүд (Pages):}
-\begin{itemize}
-    \item \texttt{AuthScreen} --- Нэвтрэх / Бүртгүүлэх (Email + Google Sign-In)
-    \item \texttt{InterestsScreen} --- Сонирхол сонгох (6 ангилал)
-    \item \texttt{HomeScreen} --- Мэдээний жагсаалт (хайлт, категори шүүлтүүр, recommendation)
-    \item \texttt{ExploreScreen} --- Мэдээ хайх, категориар шүүх
-    \item \texttt{ArticleDetailScreen} --- Мэдээний дэлгэрэнгүй (parallax hero, like/save, доод хэсгийн санал болгох мэдээнүүд)
-    \item \texttt{SavedScreen} --- Хадгалсан мэдээнүүд
-    \item \texttt{ProfileScreen} --- Хэрэглэгчийн профайл, тохиргоо
-    \item \texttt{AdminScreen} --- Мэдээ CRUD, RSS импорт, ангилал удирдах (зөвхөн админ)
-\end{itemize}
-
-\textbf{Компонентүүд (Components):}
-\begin{itemize}
-    \item \texttt{Header} --- Лого, гарчиг, буцах товч, профайл товч
-    \item \texttt{SearchBar} --- 450мс debounce хайлтын талбар
-    \item \texttt{CategoryFilter} --- Ангилал, feed mode сонгох (All / Recommended)
-    \item \texttt{ArticleCard} --- Мэдээний карт (зураг, гарчиг, товч тайлбар, огноо)
-    \item \texttt{ArticleDetail} --- Parallax hero зурагтай нийтлэл уншигч
-    \item \texttt{NewsFeed} --- FlatList мэдээний жагсаалт (pull-to-refresh)
-    \item \texttt{ProfileCard} --- Хэрэглэгчийн мэдээллийн карт
-    \item \texttt{LoginScreen} --- Нэвтрэлтийн форм
-    \item \texttt{SettingsSection} --- Тохиргоо (хэл солих, гарах)
-\end{itemize}
-
-\subsection{Service Layer (Бизнес логикийн давхарга)}
-
-Програмын гол логик, алгоритмуудыг агуулсан 9 сервис:
+Судалгааны шаардлагыг онолын түвшинд бус, системийн хэрэгжсэн модуль бүртэй холбон тодорхойлсон. Ингэснээр шаардлагын биелэлт нь архитектур болон кодын шийдлээр хэмжигдэх боломжтой болсон.
 
 \begin{table}[H]
 \centering
-\caption{NEWSAP сервисүүдийн жагсаалт}
+\caption{Үндсэн шаардлагууд ба хэрэгжүүлэлтийн хамаарал}
 \small
-\begin{tabular}{|l|p{8cm}|}
+\begin{tabular}{|p{2.1cm}|p{4.9cm}|p{5.2cm}|}
 \hline
-\textbf{Сервис} & \textbf{Үүрэг} \\
+\textbf{Код} & \textbf{Шаардлагын тодорхойлолт} & \textbf{Хэрэгжүүлэлтийн модуль/шийдэл} \\
 \hline
-\texttt{authService} & Email/Password, Google Sign-In нэвтрэлт, сесс сэргээх, админ шалгах \\
+FR-01 & Хэрэглэгчид хувьчилсан мэдээний урсгал үзүүлэх & Мэдээ таталт, эрэмбэлэлт, хэрэглэгчийн түүх болон сонирхолд тулгуурласан recommendation оноолт \\
 \hline
-\texttt{articleService} & Мэдээний CRUD, recommendation scoring, save/like toggle, кэш \\
+FR-02 & Шинэ контентыг хугацаа алдалгүй хүргэх & Firestore realtime сонсогч, тогтмол интервалын импорт шалгалт, foreground сэргэлтийн шалгалт \\
 \hline
-\texttt{newsApiService} & RSS feed импорт, XML парсер, NLP ангилал, зургийн оптимизаци \\
+FR-03 & Offline үед үндсэн үйлдлийг хадгалж, дараа синхрончлох & Local queue хадгалалт, холболт сэргэхэд deferred үйлдлийг retry логикоор flush хийх \\
 \hline
-\texttt{realtimeService} & Firestore onSnapshot, 15 мин polling, AppState listener \\
+FR-04 & Хэрэглэгчийн нэвтрэлт, role удирдлагыг найдвартай хэрэгжүүлэх & Email/Password болон Google нэвтрэлт, хэрэглэгчийн profile синк, admin эрхийн ялгалт \\
 \hline
-\texttt{notificationService} & Push notification, local notification, өдөр тутмын сануулга \\
-\hline
-\texttt{profileService} & Профайл засах, avatar зураг upload (Firebase Storage) \\
-\hline
-\texttt{analyticsService} & Event tracking, AsyncStorage buffer, 5 секундын flush \\
-\hline
-\texttt{offlineQueueService} & Offline үеийн save/like үйлдлийн дараалал \\
-\hline
-\texttt{autoImportService} & Foreground RSS polling, AppState listener \\
+FR-05 & Админ түвшинд контентын удирдлага, импорт хийх & Нийтлэл CRUD, RSS импортын олон стратеги, ангиллын дахин тооцооллын урсгал \\
 \hline
 \end{tabular}
+\label{tab:req-implementation-mapping}
 \end{table}
 
-\subsection{Data Layer (Өгөгдлийн давхарга)}
-
-Firebase Cloud Firestore --- NoSQL баримт бичгийн өгөгдлийн сан. Дараах collection-уудыг ашигласан:
+Функциональ бус шаардлагын хүрээнд хурд, найдвартай байдал, өгөгдлийн нэгдмэл байдал, аюулгүй байдлыг дараах байдлаар загварчилсан:
 
 \begin{table}[H]
 \centering
-\caption{Firestore collection-уудын бүтэц}
+\caption{Функциональ бус шаардлага ба техник баталгаа}
 \small
-\begin{tabular}{|l|p{5cm}|p{4cm}|}
+\begin{tabular}{|p{2.2cm}|p{4.4cm}|p{5.6cm}|}
 \hline
-\textbf{Collection} & \textbf{Талбарууд} & \textbf{Зориулалт} \\
+\textbf{Код} & \textbf{Шаардлага} & \textbf{Техник хэрэгжилт} \\
 \hline
-\texttt{articles} & title, content, categoryId, sourceUrl, imageUrl, publishedAt, source & Мэдээний өгөгдөл \\
+NFR-01 & Хурд, хариу үйлдэл & In-memory cache (TTL), optimistic UI update, дэлгэцийн урсгалын салангид зохион байгуулалт \\
 \hline
-\texttt{users} & name, email, profileImage, interests, isAdmin, language & Хэрэглэгчийн мэдээлэл \\
+NFR-02 & Найдвартай ажиллагаа & Realtime listener + polling + app-state check гэсэн давхар сэргээлтийн механизм \\
 \hline
-\texttt{readArticles} & userId, articleId, readAt & Уншсан түүх \\
+NFR-03 & Өгөгдлийн нэгдмэл байдал & Давхардал шүүх түлхүүр, sync queue, сервер талын timestamp merge стратеги \\
 \hline
-\texttt{likedArticles} & userId, articleId, createdAt & Таалагдсан мэдээ \\
-\hline
-\texttt{likes} & userId, articleId, count & Like тоолуур \\
-\hline
-\texttt{pushTokens} & userId, token, updatedAt & Push notification токен \\
-\hline
-\texttt{notifications} & userId, title, body, data, read & Мэдэгдэлийн түүх \\
+NFR-04 & Аюулгүй байдал & Firestore role-based rule, хэрэглэгч өөрийн өгөгдөлд л write хийх бодлого, default deny загвар \\
 \hline
 \end{tabular}
+\label{tab:nfr-technical-mapping}
 \end{table}
 
 %% ============================================================
-%% 3.3 Use Case Diagram
+%% 3.3 Архитектурын загвар
 %% ============================================================
-\section{Use Case шинжилгээ}
+\section{Системийн архитектур ба өгөгдлийн урсгал}
 
-\begin{table}[H]
+NEWSAP нь давхаргат архитектуртай бөгөөд Presentation, Application Service, Cloud Data гэсэн гурван үндсэн түвшнээр ажиллана.
+
+\begin{figure}[H]
 \centering
-\caption{NEWSAP системийн use case тайлбар}
-\small
-\begin{tabular}{|l|l|p{6cm}|}
-\hline
-\textbf{Актор} & \textbf{Use Case} & \textbf{Тайлбар} \\
-\hline
-Хэрэглэгч & Нэвтрэх/Бүртгүүлэх & Email/Password эсвэл Google Sign-In \\
-\hline
-Хэрэглэгч & Сонирхол сонгох & 6 ангиллаас сонгох (анхны удаа) \\
-\hline
-Хэрэглэгч & Мэдээ үзэх & Жагсаалтаас мэдээ сонгож дэлгэрэнгүй унших \\
-\hline
-Хэрэглэгч & Мэдээ хайх & Гарчиг, агуулгаар хайх (debounce) \\
-\hline
-Хэрэглэгч & Категориар шүүх & 6 ангиллаар шүүж харах \\
-\hline
-Хэрэглэгч & Recommendation & AI санал болгосон мэдээ харах \\
-\hline
-Хэрэглэгч & Like/Save & Мэдээг таалагдсан/хадгалсан гэж тэмдэглэх \\
-\hline
-Хэрэглэгч & Профайл засах & Нэр, зураг солих, хэл солих \\
-\hline
-Хэрэглэгч & Мэдэгдэл хүлээн авах & Push notification \\
-\hline
-\hline
-Админ & Мэдээ CRUD & Мэдээ нэмэх, засах, устгах \\
-\hline
-Админ & RSS импорт & Монголын сайтуудаас мэдээ татах \\
-\hline
-Админ & Re-categorize & Бүх мэдээг дахин ангилах \\
-\hline
-Админ & Мэдэгдэл илгээх & Тест notification илгээх \\
-\hline
-\end{tabular}
-\end{table}
+\begin{tikzpicture}[
+    layerbox/.style={draw, rounded corners, minimum width=12.0cm, minimum height=1.65cm, align=center, font=\small, fill=#1!14},
+    arr/.style={-{Stealth[length=2.4mm]}, thick}
+]
+\node[layerbox=blue] (l1) at (0,4.0) {Presentation layer\\Навигаци, дэлгэцүүд, хэрэглэгчийн үйлдэл, локал төлөв};
+\node[layerbox=orange] (l2) at (0,1.9) {Application Service layer\\Recommendation, RSS импорт, realtime оркестраци, notification, offline queue};
+\node[layerbox=green] (l3) at (0,-0.2) {Cloud Data layer\\Firebase Auth, Firestore, Storage, Cloud Functions, push token registry};
 
-\section{Технологийн орчин ба туршилтын төлөвлөгөө}
+\draw[arr] (l1.south) -- (l2.north);
+\draw[arr] (l2.south) -- (l3.north);
+\draw[arr, dashed] ($(l3.east)+(0.2,0)$) -- ++(1.2,0) |- ($(l1.east)+(0.2,0)$);
+\end{tikzpicture}
+\caption{NEWSAP системийн давхаргат архитектур}
+\label{fig:newsap-layered-architecture}
+\end{figure}
 
-Энэ хэсэгт эх сурвалж PDF-ээс баталгаажуулсан технологийн сонголт болон туршилтын төлөвлөгөөг нэгтгэн оруулав.
-
-\begin{table}[H]
-\centering
-\caption{Үндсэн технологиуд}
-\small
-\begin{tabular}{|l|c|p{5.8cm}|}
-\hline
-\textbf{Технологи} & \textbf{Хувилбар} & \textbf{Зориулалт} \\
-\hline
-React Native & 0.76 & UI framework \\
-\hline
-Expo & 54.0 & Development platform \\
-\hline
-React & 19.1 & Component library \\
-\hline
-Firebase & 12.6 & Backend services \\
-\hline
-react-native-web & 0.21 & Web support \\
-\hline
-\end{tabular}
-\label{tab:core-tech-stack}
-\end{table}
-
-\begin{table}[H]
-\centering
-\caption{Туршилтын төрлүүд ба хүлээгдэж буй үр дүн}
-\small
-\begin{tabular}{|l|p{6cm}|p{3cm}|}
-\hline
-\textbf{Төрөл} & \textbf{Тайлбар} & \textbf{Үр дүн} \\
-\hline
-Unit test & Service функцүүдийг шалгах & Амжилттай \\
-\hline
-Integration test & Firebase холболтыг шалгах & Амжилттай \\
-\hline
-UI test & Дэлгэц рендер шалгах & Амжилттай \\
-\hline
-User test & 5 хэрэглэгчээр туршилт хийх & 85\% сэтгэл ханамж \\
-\hline
-\end{tabular}
-\label{tab:test-plan-summary}
-\end{table}
-
-%% ============================================================
-%% 3.4 Activity Diagram (текстэн тайлбар)
-%% ============================================================
-\section{Програмын ажиллагааны урсгал}
-
-NEWSAP-ийн үндсэн ажиллагааны урсгалыг дараах байдлаар тайлбарлана:
+Архитектурын түвшинд дараах урсгал тогтвортой хэрэгжинэ:
 
 \begin{enumerate}
-    \item \textbf{Апп нээх} $\rightarrow$ AppNavigator ачаална
-    \item \textbf{Сесс шалгах} $\rightarrow$ Firebase Auth-д өмнөх нэвтрэлтийн токен байгаа эсэхийг шалгана. Токен хүчинтэй бол хэрэглэгчийг дахин нууц үг оруулахгүйгээр шууд үргэлжлүүлнэ.
-    \begin{itemize}
-        \item Сесс байхгүй бол $\rightarrow$ AuthScreen (нэвтрэх/бүртгүүлэх)
-        \item Сесс байвал $\rightarrow$ Дуртай ангилал шалгах
-    \end{itemize}
-    \item \textbf{Дуртай ангилал шалгах} $\rightarrow$ Хэрэглэгчийн interests (дуртай ангилал) талбар
-    \begin{itemize}
-        \item Дуртай ангилал тохируулаагүй бол $\rightarrow$ InterestsScreen
-        \item Тохируулсан бол $\rightarrow$ HomeScreen
-    \end{itemize}
-    \item \textbf{RealtimeService эхлэх} $\rightarrow$ Firestore onSnapshot + 15 мин RSS polling + push notification бүртгэл
-    \item \textbf{Мэдээ үзэх} $\rightarrow$ ArticleDetailScreen $\rightarrow$ Уншсан түүхэнд бичигдэнэ
-    \begin{figure}[H]
-    \centering
-    \IfFileExists{Pictures/from_pdf/ss02_article_detail_liked.png}{
-    \includegraphics[width=0.42\textwidth]{Pictures/from_pdf/ss02_article_detail_liked.png}
-    }{
-    \fbox{\parbox{0.75\textwidth}{\centering ss02\_article\_detail\_liked.png файлыг Pictures/from\_pdf/ хавтсанд байршуулна уу.}}
-    }
-    \caption{ArticleDetailScreen дээр like/save үйлдлийн төлөв хадгалагдаж буй жишээ}
-    \label{fig:ui-article-like}
-    \end{figure}
-    \item \textbf{Recommendation шинэчлэгдэнэ} $\rightarrow$ Уншсан түүх, liked түүх, сонирхлоор score тооцоолно
+    \item Хэрэглэгч апп руу нэвтрэхэд сесс сэргээж, role болон сонирхлын төлөвийг инициализац хийнэ.
+    \item Мэдээний урсгалыг Firestore-оос татаж, давхардал шүүж, recommendation оноолтоор эрэмбэлнэ.
+    \item Шинэ мэдээ орж ирэхэд realtime сонсогч UI-г шинэчилж, notification service хүргэлт хийнэ.
+    \item Offline үед хуримтлагдсан save/like зэрэг үйлдлүүд queue-д бичигдэж, сүлжээ сэргээд flush хийнэ.
 \end{enumerate}
 
-%% ============================================================
-%% 3.5 Recommendation алгоритм
-%% ============================================================
-\section{Recommendation алгоритмийн загвар}
-
-NEWSAP-ийн recommendation систем нь \texttt{articleService.scoreArticle()} функцэд суурилан нийтлэл бүрт оноо тооцоолдог. Хэрэглэгч ``Recommended'' горимыг сонгоход мэдээнүүд энэ онооны дарааллаар эрэмбэлэгдэнэ.
-
-\subsection{ArticleDetail хуудасны доорх Recommended news блок}
-
-Хэрэглэгч мэдээг дэлгэрэнгүй унших үед хуудасны доод хэсэгт ижил ангилал болон түлхүүр үгийн хамааралтай \textbf{Recommended news} блок автоматаар харагдана. Энэ блок нь хэрэглэгчийн уншилтын урсгалыг таслахгүйгээр дараагийн мэдээ рүү шилжих боломж олгож, session-ийн дундаж хугацаа болон дахин унших магадлалыг нэмэгдүүлдэг.
+\subsection{Use Case UML (ерөнхий загвар)}
 
 \begin{figure}[H]
 \centering
-\IfFileExists{Pictures/from_pdf/ss01_recommended_feed.png}{
-\includegraphics[width=0.42\textwidth]{Pictures/from_pdf/ss01_recommended_feed.png}
-}{
-\fbox{\parbox{0.75\textwidth}{\centering ss01\_recommended\_feed.png файлыг Pictures/from\_pdf/ хавтсанд байршуулна уу.}}
-}
-\caption{ArticleDetail хуудасны доорх Recommended news блокийн жишээ}
-\label{fig:rec-date-format}
+\includegraphics[width=0.95\textwidth]{Pictures/newsap_system_usecase2.pdf}
+\caption{NEWSAP системийн ерөнхий Use Case UML}
+\label{fig:newsap-usecase-overall}
 \end{figure}
 
-\subsection{Оноо тооцоолох томьёо}
-
-Нийтлэл бүрт дараах оноог нэмж тооцоолно:
-
-\begin{table}[H]
-\centering
-\caption{Recommendation scoring загвар}
-\label{tab:rec-scoring-model}
-\begin{tabular}{|l|c|p{5.5cm}|}
-\hline
-\textbf{Хүчин зүйл} & \textbf{Оноо} & \textbf{Тайлбар} \\
-\hline
-Сонирхлын категори & +4 & Хэрэглэгчийн сонгосон ангилалтай таарвал \\
-\hline
-Уншсан түүх (давтамж) & 0 -- +4 & Тухайн ангиллаас олон уншсан бол илүү оноо \\
-\hline
-Liked түүхтэй ойролцоо байдал & 0 -- +3 & Хэрэглэгчийн like хийсэн мэдээтэй ангилал/түлхүүр үг ойролцоо бол \\
-\hline
-Шинэ байдал (recency) & +3 / цаг & Шинэ мэдээ $\rightarrow$ өндөр оноо \\
-\hline
-Like тоо (popularity) & +$n$ & Олон хэрэглэгч таалагдсан бол \\
-\hline
-Аль хэдийн унших & $-10$ & Уншсан мэдээг доошлуулах \\
-\hline
-\end{tabular}
-\end{table}
-
-\textit{Жишээ:} Хэрэглэгч ``Спорт'', ``Технологи'' төрлийн мэдээ түлхүү уншиж, спортын мэдээнд like хийдэг бол шинэ спортын нийтлэл $4 + 4 + 3 + 3 = 14$ оноо авна. Аль хэдийн уншсан спортын мэдээ $4 + 4 + 3 - 10 = 1$ оноо авч доош эрэмбэлэгдэнэ.
-
-\begin{figure}[H]
-\centering
-\IfFileExists{Pictures/from_pdf/ss07.recommended.png}{
-\includegraphics[width=0.42\textwidth]{Pictures/from_pdf/ss07.recommended.png}
-}{
-\fbox{\parbox{0.75\textwidth}{\centering ss07.recommended.png файлыг Pictures/from\_pdf/ хавтсанд байршуулна уу.}}
-}
-\caption{Recommendation feed: онооны дагуу эрэмбэлэгдсэн мэдээний жишээ}
-\label{fig:rec-ss07}
-\end{figure}
-
-\subsection{Scoring алгоритмийн давуу тал}
-
-\begin{itemize}
-    \item \textbf{Тайлбарлах боломжтой} --- оноо бүрийн шалтгааныг мэднэ
-    \item \textbf{Cold start шийдвэрлэсэн} --- дуртай ангиллаа сонгоход шууд ажиллана
-    \item \textbf{Хурдан} --- тооцоолол $O(n)$, ML загвар шаардлагагүй
-    \item \textbf{Шинэ мэдээг давуу эрхтэй} --- recency оноонд тусгасан
-    \item \textbf{Like-д суурилсан personalization} --- хэрэглэгчийн таалагдсан агуулгыг дараагийн саналд тусгана
-\end{itemize}
-
-%% ============================================================
-%% 3.6 RSS Feed импорт, NLP ангилал
-%% ============================================================
-\section{RSS Feed импорт ба NLP ангилал}
-
-\subsection{RSS импортын процесс}
-
-NEWSAP нь Монголын мэдээний сайтуудаас RSS feed-ээр мэдээг автоматаар импортлодог. Импортын процесс:
+Зураг~\ref{fig:newsap-usecase-overall} нь хэрэглэгчийн өдрийн тутмын хэрэглээ болон сервисийн автоматаар ажиллах дотоод урсгалыг нэг диаграммд нэгтгэн харуулж байна. Дүрслэлийн гол санаа нь хэрэглэгчийн шууд үйлдэл (нэвтрэх, хайх, like/save) болон системийн туслах кейсүүд (recommendation, notification, offline sync) хоорондын хамаарлыг ил тод болгоход оршино.
 
 \begin{enumerate}
-    \item \textbf{RSS XML татах} $\rightarrow$ 3 стратегийн оролдлого:
-    \begin{itemize}
-        \item Шууд fetch (Direct)
-        \item rss2json.com прокси
-        \item allorigins.win CORS прокси
-    \end{itemize}
-    \item \textbf{XML парсинг} $\rightarrow$ Custom XML парсер (гуравдагч сангүйгээр): title, description, content:encoded, media:content, enclosure, pubDate
-    \item \textbf{Давхардал шалгах} $\rightarrow$ In-memory title кэш (1 минутын TTL)
-    \item \textbf{NLP ангилал} $\rightarrow$ \texttt{detectCategory()} функц
-    \item \textbf{Зургийн оптимизаци} $\rightarrow$ \texttt{ensureBestImage()} (URL-аас хэмжээ шалгах, og:image хайх, HEAD probe)
-    \item \textbf{Firestore-д хадгалах}
+    \item \textbf{Нэвтрэх / сесс сэргээх}: шинэ хэрэглэгч болон буцаж орж буй хэрэглэгчийн хоёр урсгалыг нэг кейсээр нэгтгэсэн. Энэ нь app startup үед auth-state шалгалт, profile hydrate, role ялгалт зэрэг ажиллагааг нэг процесс болгон үздэг.
+    \item \textbf{Мэдээний урсгал үзэх}: feed render хийх бүрд recommendation service дуудагдаж, хэрэглэгчийн түүх болон сонирхлын жин дагуу эрэмбэлэгдсэн жагсаалт буцаана.
+    \item \textbf{Хайлт, ангиллаар шүүх}: query болон category filter нь зөвхөн UI шүүлт бус, candidate set-ийг service давхаргад дахин тооцоолдог тул санал болгож буй мэдээний relevance буурахгүй.
+    \item \textbf{Like/Save үйлдэл}: online үед шууд бичигдэж, offline үед queue-д хадгалагдан \texttt{Offline үйлдэл синк} кейсээр дамжин нөхөн бичигддэг.
 \end{enumerate}
 
-\subsection{Тохируулсан RSS feed-үүд}
+Ерөнхий кейсийн энэхүү задлал нь тестийн кейс боловсруулахад шууд ашиглагдсан. Тухайлбал, “feed load \textrightarrow{} recommendation \textrightarrow{} notification” гинжин урсгалд нэг шатанд алдаа гарахад дараагийн шат хэрхэн degrade хийхийг системийн түвшний туршилтаар шалгах суурь сценарийг энэ диаграммаас гаргасан.
+
+\subsection{Use Case UML (админы контент удирдлага)}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{Pictures/newsap_usecase_uml.pdf}
+\caption{NEWSAP админы контент урсгалын Use Case UML}
+\label{fig:newsap-usecase-admin}
+\end{figure}
+
+Админ урсгал нь хэрэглэгчийн feed хэрэглээтэй харьцуулахад контентын чанар болон шинэчлэлтийн тасралтгүй байдлыг хариуцсан backend-ойр ажиллагаануудыг төвлөрүүлдэг. Зураг~\ref{fig:newsap-usecase-admin}-д RSS таталт, ангиллын оноолт, push trigger үүсгэлт, нийтлэл үүсгэх/шинэчлэх зэрэг кейсүүд нэг циклд холбогдож буй нь харагдана.
+
+Энэ урсгалд хамгийн чухал инженерчлэлийн шийдэл нь \textbf{идемпотент импорт} юм. RSS feed-ийн нэг item дахин ирэх үед URL+эх сурвалж+гарчигийн нийлмэл түлхүүрээр давхардлыг алгасах тул админ олон удаа импорт шалгасан ч нийтлэлийн сан бохирдохгүй. Мөн ангиллын логик дахин ажиллах боломжтой загвар тул keyword дүрэм сайжирсан үед хуучин контентыг дахин ангилах боломж нээлттэй байдаг.
+
+Админ кейсийн хоёр дахь онцлог нь notification триггерийг нийтлэл хадгалалтын урсгалаас бүрэн салгасан явдал юм. Контент persistence амжилттай болсон тохиолдолд л push payload үүсэж, хүргэлтийн амжилт/алдаа тусдаа бүртгэгддэг тул нэг модуль доголдлоо ч нөгөө нь бүхэлдээ зогсох эрсдэл буурна.
+
+%% ============================================================
+%% 3.4 Recommendation арга
+%% ============================================================
+\section{Recommendation арга ба тооцооллын загвар}
+
+Төслийн recommendation нь дүрэмт эрэмбэлэлтийн (rule-based ranking) хөнгөн hybrid загвар ашигладаг. Нэг нийтлэлийн нийлмэл оноог дараах илэрхийллээр тодорхойлно:
+
+\begin{equation}
+S(a,u)=4I_c + \min(H_c,4) + \min(L_c,4) + \frac{3}{\max(1,T_h)} + \frac{P_a}{200} - 10R_a
+\end{equation}
+
+энд:
+\begin{itemize}
+    \item $I_c$: нийтлэл хэрэглэгчийн сонирхлын ангилалд таарах эсэх (таарвал 1, үгүй бол 0),
+    \item $H_c$: тухайн ангилалд хэрэглэгчийн уншсан түүхийн давтамж,
+    \item $L_c$: тухайн ангилалд like өгсөн тохиолдлын нөлөөлөл,
+    \item $T_h$: нийтлэл гарснаас хойш өнгөрсөн цаг (шинэ мэдээнд давуу жин өгнө),
+    \item $P_a$: нийт like-ийн суурь popularity үзүүлэлт,
+    \item $R_a$: өмнө нь уншсан эсэхийн торгууль (уншсан бол оноо буурна).
+\end{itemize}
+
+Энэ загварын давуу тал нь:
+
+\begin{itemize}
+    \item cold-start нөхцөлд ч контентыг ангиллын суурь жингээр эрэмбэлэх,
+    \item хэрэглэгчийн зан төлөв (read/like)-ийн бодит дохиог шууд ашиглах,
+    \item өндөр өртөгтэй ML сургалтгүйгээр realtime орчинд хурдан ажиллах.
+\end{itemize}
+
+\subsection{Recommendation жингийн бүрэлдэхүүний инженерчлэлийн тайлбар}
+
+Дээрх томьёо нь тайлбарлах боломжтой (explainable) байх шаардлагад нийцүүлэн сонгогдсон. Хэрэглэгчид яагаад тухайн мэдээ санал болгогдсон шалтгааныг ангиллын тааралт, сүүлийн үйлдэл, шинэ нийтлэлийн давуу жин зэргээр задлан тайлбарлах боломжтой.
 
 \begin{table}[H]
 \centering
-\caption{NEWSAP-д тохируулсан RSS feed эх сурвалжууд}
-\begin{tabular}{|l|l|l|}
-\hline
-\textbf{Эх сурвалж} & \textbf{Feed URL} & \textbf{Ангилал} \\
-\hline
-Ikon.mn & ikon.mn/rss & Бүх ангилал \\
-\hline
-Olloo.mn & olloo.mn/rss & Бүх ангилал \\
-\hline
-Custom URL & Хэрэглэгч оруулсан & Сонгосон ангилал \\
-\hline
-\end{tabular}
-\end{table}
-
-\subsection{NLP түлхүүр үгийн ангилал}
-
-\texttt{detectCategory()} функц нь мэдээний гарчиг, агуулгаас түлхүүр үг хайж, 6 ангилалд оноодог:
-
-\begin{table}[H]
-\centering
-\caption{Ангилал тус бүрийн түлхүүр үгсийн жишээ}
+\caption{Recommendation онооны бүрэлдэхүүн ба нөлөөллийн тайлбар}
 \small
-\begin{tabular}{|l|p{9cm}|}
+\begin{tabular}{|p{2.0cm}|p{2.1cm}|p{5.8cm}|}
 \hline
-\textbf{Ангилал} & \textbf{Түлхүүр үгс (Монгол + Англи)} \\
+\textbf{Бүрэлдэхүүн} & \textbf{Жин/хязгаар} & \textbf{Практик нөлөө} \\
 \hline
-Спорт & хөл бөмбөг, сагсан бөмбөг, тэмцээн, олимп, медаль, football, basketball, champion... \\
+$I_c$ & 4.0 & Хэрэглэгчийн сонирхолтой ангилалд шууд давуу эрх өгч candidate жагсаалтыг тогтворжуулна \\
 \hline
-Эдийн засаг & төгрөг, инфляци, хөрөнгө оруулалт, GDP, банк, economy, stock, investment... \\
+$H_c$ & max 4.0 & Уншсан түүхийг хэт давамгайруулахгүйгээр давтамжийн нөлөөг хязгаартай нэмэгдүүлнэ \\
 \hline
-Улс төр & сонгууль, парламент, ерөнхийлөгч, засгийн газар, election, parliament, president... \\
+$L_c$ & max 4.0 & Explicit preference (like)-ийг тусгаж, passive уншилтаас илүү хүчтэй дохио болгон ашиглана \\
 \hline
-Технологи & хиймэл оюун ухаан, робот, програм, startup, AI, software, app, digital... \\
+$T_h$ & inverse & Шинэ мэдээнд давуу жин өгч feed-ийн freshness-ийг хадгална \\
 \hline
-Эрүүл мэнд & эмнэлэг, вакцин, эмч, өвчин, эрүүл мэнд, hospital, vaccine, health, doctor... \\
+$P_a$ & /200 & Нийт like ихтэй контентыг зөөлөн boost хийж, viral контентын signal ашиглана \\
 \hline
-Дэлхий & НҮБ, НАТО, хилийн чанад, олон улс, UN, NATO, international, global... \\
+$R_a$ & -10 & Өмнө уншсан контентыг шийдэмгийгээр бууруулж давхардсан хэрэглээг багасгана \\
 \hline
 \end{tabular}
+\label{tab:recommendation-weight-rationale}
 \end{table}
 
-Алгоритм нь ангилал бүрт тохирсон түлхүүр үг хэдийг олсноос хамааран оноо тооцоолж, хамгийн өндөр оноотой ангилалд оноодог. ``Дэлхий'' ангилалд илүү хатуу босго (threshold) ашигладаг --- бусад ангилалд тохирохгүй бол default ``Дэлхий'' ангилалд оруулахгүй.
+\subsection{Recommendation жишээ тооцооллын задлал}
+
+Туршилтын нэг жишээнд хэрэглэгчийн сонирхол \textit{Технологи} ангилалд таарч ($I_c=1$), тухайн ангиллын түүхийн уншилт 6 ($H_c=6$), like 2 ($L_c=2$), нийтлэл нийтлэгдээд 3 цаг өнгөрсөн ($T_h=3$), popularity 120 ($P_a=120$), өмнө нь уншаагүй ($R_a=0$) гэж үзвэл:
+
+\begin{equation}
+S = 4(1) + \min(6,4) + \min(2,4) + \frac{3}{3} + \frac{120}{200} - 10(0) = 11.6
+\end{equation}
+
+Харин ижил параметртэй боловч өмнө нь уншсан ($R_a=1$) бол оноо 1.6 болж огцом буурна. Энэ нь feed дээр ижил мэдээг олон дахин түрүүлж гаргахгүй байх практик зорилгыг хангадаг. Ийм тайлбарлагдахуйц тооцоолол нь production орчинд recommendation-ийн зан төлвийг хурдан тохируулахад онцгой давуу талтай.
 
 %% ============================================================
-%% 3.7 Push Notification систем
+%% 3.5 Контент импорт, realtime ба offline
 %% ============================================================
-\section{Push Notification систем}
+\section{Контент импорт, realtime шинэчлэлт ба offline үргэлжлэл}
 
-NEWSAP нь \texttt{expo-notifications} сан ашиглан push болон local notification хүргэдэг:
+\subsection{RSS импорт ба ангилал}
+
+Контент цуглуулалт нь олон эх сурвалжийн RSS урсгалд тулгуурлана. Импортын процесс гурван шаттай fallback стратеги ашигладаг:
+
+\begin{enumerate}
+    \item RSS-ийг шууд XML хэлбэрээр татах,
+    \item боломжгүй үед rss2json proxy ашиглах,
+    \item шаардлагатай тохиолдолд allorigins proxy-р орлуулах.
+\end{enumerate}
+
+Импортлогдсон мэдээг URL болон гарчиг-анги-эх сурвалжийн нийлмэл түлхүүрээр давхардалгүй болгож, дараа нь ангиллын keyword дүрмээр (монгол/англи) categoryId-д хөрвүүлнэ.
+
+\subsection{Realtime import}
+
+Realtime шинэчлэлт нь нэг сувгаас хамаарахгүй, дараах гурван хамгаалалтын давхаргатай хэрэгжинэ:
 
 \begin{itemize}
-    \item \textbf{Android channel-ууд:} default, news (шинэ мэдээ), reminder (сануулга)
-    \item \textbf{Push token бүртгэл:} Expo push token-ыг Firestore \texttt{pushTokens/\{userId\}} дотор хадгална
-    \item \textbf{Шинэ мэдээний мэдэгдэл:} RSS импортоор шинэ мэдээ нэмэгдэхэд автоматаар мэдэгдэл илгээнэ
-    \item \textbf{Өдөр тутмын сануулга:} Өглөөний 9:00 цагт ``Шинэ мэдээ уншаарай'' гэсэн local notification
-    \item \textbf{Foreground + Background:} Апп нээлттэй болон хаалттай аль ч үед мэдэгдэл хүлээн авна
+    \item Firestore \textit{onSnapshot} listener (контент өөрчлөгдөх бүрт шууд шинэчлэх),
+    \item 15 минут тутмын автоматаар импорт шалгах polling,
+    \item App foreground төлөвт буцахад хугацааны босгоор дахин шалгах (staleness guard).
 \end{itemize}
 
 \begin{figure}[H]
 \centering
-\IfFileExists{Pictures/from_pdf/ss03_article_detail_related.png}{
-\includegraphics[width=0.42\textwidth]{Pictures/from_pdf/ss03_article_detail_related.png}
-}{
-\fbox{\parbox{0.75\textwidth}{\centering ss03\_article\_detail\_related.png файлыг Pictures/from\_pdf/ хавтсанд байршуулна уу.}}
-}
-\caption{Push notification-тэй холбоотой дэлгэцийн жишээ}
-\label{fig:push-ss03}
+\begin{tikzpicture}[
+    actor/.style={draw, rounded corners, minimum width=2.5cm, minimum height=0.78cm, fill=blue!8, align=center, font=\small},
+    lifeline/.style={draw, dashed, gray},
+    msg/.style={-{Stealth[length=2mm]}, thick}
+]
+\node[actor] (u) at (0,0) {Хэрэглэгч};
+\node[actor] (app) at (4.1,0) {Mobile App};
+\node[actor] (svc) at (8.2,0) {Service Layer};
+\node[actor] (db) at (12.3,0) {Firestore/Cloud};
+
+\draw[lifeline] (u.south) -- ++(0,-5.1);
+\draw[lifeline] (app.south) -- ++(0,-5.1);
+\draw[lifeline] (svc.south) -- ++(0,-5.1);
+\draw[lifeline] (db.south) -- ++(0,-5.1);
+
+\draw[msg] (0,-1.0) -- (4.1,-1.0) node[midway, above, font=\scriptsize] {Feed хүсэлт};
+\draw[msg] (4.1,-1.8) -- (8.2,-1.8) node[midway, above, font=\scriptsize] {Get/Re-rank};
+\draw[msg] (8.2,-2.6) -- (12.3,-2.6) node[midway, above, font=\scriptsize] {Query + Listener};
+\draw[msg] (12.3,-3.4) -- (8.2,-3.4) node[midway, above, font=\scriptsize] {Live update};
+\draw[msg] (8.2,-4.2) -- (4.1,-4.2) node[midway, above, font=\scriptsize] {UI refresh + notify};
+\draw[msg] (4.1,-5.0) -- (0,-5.0) node[midway, above, font=\scriptsize] {Хувьчилсан урсгал};
+\end{tikzpicture}
+\caption{Realtime контент хүргэлтийн дарааллын загвар}
+\label{fig:realtime-sequence}
 \end{figure}
 
-%% ============================================================
-%% 3.8 Realtime Service
-%% ============================================================
-\section{Бодит цагийн мэдээ хүргэх систем}
+\subsection{Offline үргэлжлэл}
 
-\texttt{realtimeService} нь NEWSAP-ийн үндсэн зангилаа --- бүх бодит цагийн үйлдлүүдийг зохицуулна:
+Offline үед шууд серверт бичих боломжгүй үйлдлийг локал queue-д хадгалж, дараа нь handler-р flush хийдэг. Flush явцад алдаа гарвал тухайн item-ийн retry тоо өсөж, дараагийн давталтад дахин боловсруулах байдлаар тогтвортой үргэлжилнэ. Энэ нь хэрэглэгчийн туршлагыг тасалдуулахгүй байлгах үндсэн арга юм.
 
-\begin{enumerate}
-    \item \textbf{Firestore onSnapshot} --- \texttt{articles} collection-д real-time listener тавьж, шинэ мэдээ нэмэгдэхэд UI автоматаар шинэчлэгдэнэ (сүүлийн 100 мэдээ, \texttt{publishedAt} буурахаар)
-    \item \textbf{Auto-import polling} --- 15 минут тутам RSS feed-ээс шинэ мэдээ автоматаар татна
-    \item \textbf{AppState listener} --- Хэрэглэгч аппыг background-аас foreground руу буцахад шинэ мэдээ шалгана (5 минутын хамгийн бага зай)
-    \item \textbf{Notification listener} --- Push/local notification хүлээн авах, дарахад ArticleDetail руу navigate хийх
-\end{enumerate}
-
-Нэг \texttt{start(userId)} / \texttt{stop()} API-аар удирдагдах бөгөөд HomeScreen нь \texttt{onArticlesChanged(callback)} ашиглан мэдээний жагсаалтыг subscribe хийнэ.
-
-%% ============================================================
-%% 3.9 Authentication систем
-%% ============================================================
-\section{Хэрэглэгчийн нэвтрэлтийн систем}
-
-NEWSAP нь Firebase Authentication ашиглан хоёр аргаар нэвтрэлтийг хангадаг:
-
-\begin{enumerate}
-    \item \textbf{Email/Password:} Стандарт бүртгэл, нэвтрэлт. Имэйл, нууц үгийн validation хийнэ (имэйл формат, 8 тэмдэгтээс дээш нууц үг).
-    \item \textbf{Google Sign-In:} \texttt{@react-native-google-signin/google-signin} сан ашиглан нэг товчлуураар нэвтрэх. Google-ийн OAuth 2.0 протоколоор аюулгүй.
-\end{enumerate}
+\subsection{Үйл ажиллагааны диаграмм (контент боловсруулах урсгал)}
 
 \begin{figure}[H]
 \centering
-\IfFileExists{Pictures/from_pdf/ss05.hereglegcin_nevtrelt.png}{
-\includegraphics[width=0.42\textwidth]{Pictures/from_pdf/ss05.hereglegcin_nevtrelt.png}
-}{
-\fbox{\parbox{0.75\textwidth}{\centering ss05.hereglegcin\_nevtrelt.png файлыг Pictures/from\_pdf/ хавтсанд байршуулна уу.}}
-}
-\caption{Хэрэглэгчийн нэвтрэлтийн дэлгэцийн жишээ}
-\label{fig:auth-ss05}
+\begin{tikzpicture}[
+    node distance=0.95cm,
+    actnode/.style={draw, rounded corners, minimum width=8.0cm, minimum height=0.85cm, align=center, font=\small, fill=blue!6},
+    skipnode/.style={draw, rounded corners, minimum width=4.9cm, minimum height=0.85cm, align=center, font=\small, fill=blue!6},
+    decision/.style={draw, diamond, aspect=2.2, align=center, font=\small, fill=orange!10, inner sep=1.4pt},
+    flow/.style={-{Stealth[length=2mm]}, thick}
+]
+\node[circle, draw, fill=black, minimum size=3.2mm, inner sep=0pt] (start) {};
+\node[actnode, below=of start] (a1) {RSS feed татах};
+\node[actnode, below=of a1] (a2) {XML parse + fallback proxy шалгах};
+\node[decision, below=of a2] (d1) {Шинэ мэдээ\\эсэх};
+\node[actnode, below=1.35cm of d1] (a3) {Давхардлыг шүүж Firestore-д хадгалах};
+\node[actnode, below=of a3] (a4) {Ангилал оноож recommendation candidate шинэчлэх};
+\node[actnode, below=of a4] (a5) {Realtime listener UI шинэчлэх};
+\node[actnode, below=of a5] (a6) {Notification trigger илгээх};
+\node[skipnode, right=2.4cm of d1] (skip) {Алгасах (өмнө импортлогдсон)};
+\node[decision, below=1.0cm of a6] (merge) {};
+\node[circle, draw, fill=black, minimum size=3.2mm, inner sep=0pt, below=0.95cm of merge] (end) {};
+
+\draw[flow] (start) -- (a1);
+\draw[flow] (a1) -- (a2);
+\draw[flow] (a2) -- (d1);
+\draw[flow] (d1) -- node[right, font=\scriptsize] {Тийм} (a3);
+\draw[flow] (a3) -- (a4);
+\draw[flow] (a4) -- (a5);
+\draw[flow] (a5) -- (a6);
+\draw[flow] (d1) -- node[right, font=\scriptsize] {Үгүй} (skip);
+\draw[flow] (skip.south) |- (merge.east);
+\draw[flow] (a6) -- (merge);
+\draw[flow] (merge) -- (end);
+\end{tikzpicture}
+\caption{Контент импорт ба боловсруулалтын үйл ажиллагааны диаграмм}
+\label{fig:newsap-activity-import}
 \end{figure}
-
-Нэвтрэх бүрд Firestore \texttt{users/\{uid\}} баримтыг шинэчлэн хэрэглэгчийн мэдээллийг backend-тэй синхрончлодог. Админ эрхийг имэйл whitelist-ээр тодорхойлдог.
-
-%% ============================================================
-%% 3.10 Offline Queue
-%% ============================================================
-\section{Offline дэмжлэг}
-
-Интернэт холболтгүй үед хэрэглэгчийн like/save үйлдлүүдийг \texttt{offlineQueueService} ашиглан AsyncStorage-д дарааллаар хадгалж, интернэт сэргэхэд автоматаар Firestore руу илгээдэг (flush). UI дээр optimistic update ашигладаг --- хэрэглэгч like дарахад шууд өөрчлөгддөг, алдаа гарвал буцаадаг.
-
-%% ============================================================
-%% 3.11 Аюулгүй байдал
-%% ============================================================
-\section{Аюулгүй байдал}
-
-Firestore Security Rules ашиглан өгөгдлийн аюулгүй байдлыг хангасан:
-
-\begin{itemize}
-    \item \textbf{articles:} Нийтэд нээлттэй унших, зөвхөн админ нэмэх/засах/устгах
-    \item \textbf{users:} Нэвтэрсэн хэрэглэгч унших, зөвхөн өөрийнхөө мэдээлэл засах
-    \item \textbf{readArticles, likedArticles, likes:} Зөвхөн эзэмшигч нь CRUD хийх
-    \item \textbf{Default deny:} Бусад бүх collection хандалтгүй
-    \item \textbf{Admin шалгалт:} \texttt{users/\{uid\}.isAdmin == true} Firestore дотроос шалгана
-\end{itemize}
-
-%% ============================================================
-%% 3.12 Олон хэлний дэмжлэг (i18n)
-%% ============================================================
-\section{Олон хэлний дэмжлэг}
-
-\texttt{src/i18n/strings.js} файлд Монгол (\texttt{mn}) болон Англи (\texttt{en}) хэлний \textasciitilde70 орчуулгын түлхүүр агуулагдана. Хэрэглэгч ProfileScreen-ээс хэл сольж болно. Ангиллын нэрс, UI текстүүд, огнооны формат зэрэг бүгд хоёр хэлний дэмжлэгтэй.
 
 \begin{figure}[H]
 \centering
-\IfFileExists{Pictures/from_pdf/ss06.helniitohirgoo.png}{
-\includegraphics[width=0.42\textwidth]{Pictures/from_pdf/ss06.helniitohirgoo.png}
-}{
-\fbox{\parbox{0.75\textwidth}{\centering ss06.helniitohirgoo.png файлыг Pictures/from\_pdf/ хавтсанд байршуулна уу.}}
-}
-\caption{Олон хэлний дэмжлэг - хэлний тохиргооны дэлгэц}
-\label{fig:i18n-ss06}
+\begin{tikzpicture}[
+    st/.style={draw, rounded corners, minimum width=3.4cm, minimum height=0.95cm, align=center, font=\small, fill=green!9},
+    tr/.style={-{Stealth[length=2mm]}, thick}
+]
+\node[st] (s1) at (0,0) {Импортлогдсон};
+\node[st] (s2) at (4.8,0) {Ангилсан};
+\node[st] (s3) at (9.6,0) {Нийтлэгдсэн};
+\node[st] (s4) at (9.6,-2.6) {Хэрэглэгчид хүрсэн};
+\node[st] (s5) at (4.8,-2.6) {Архивлагдсан};
+
+\draw[tr] (s1) -- node[above, font=\scriptsize, yshift=2pt] {keyword classify} (s2);
+\draw[tr] (s2) -- node[above, font=\scriptsize, yshift=2pt] {save/publish} (s3);
+\draw[tr] (s3) -- node[right, font=\scriptsize, xshift=4pt] {realtime + push} (s4);
+\draw[tr] (s4) -- node[below, font=\scriptsize, yshift=-2pt, align=center] {хугацаа өнгөрөх \\ relevance буурах} (s5);
+\draw[tr] (s5) -- node[left, font=\scriptsize, xshift=-4pt] {re-import/update} (s2);
+\end{tikzpicture}
+\caption{NEWSAP мэдээ нийтлэлийн диаграмм}
+\label{fig:newsap-state-article-lifecycle}
 \end{figure}
 
-%% ============================================================
-%% 3.13 UI/UX дизайн
-%% ============================================================
-\section{UI/UX дизайны шийдэл}
+Контент импортын үйл ажиллагааны диаграмм (Зураг~\ref{fig:newsap-activity-import}) болон нийтлэлийн lifecycle төлвийн диаграмм (Зураг~\ref{fig:newsap-state-article-lifecycle}) нь системийн runtime үед бодитоор үүсдэг төлөв шилжилтийг инженерчлэлийн хэлээр нэгтгэн харуулдаг.
 
-NEWSAP нь dark theme дизайн ашигладаг. Design token систем нь \texttt{src/theme/tokens.js} файлд тодорхойлогдсон.
+Үйл ажиллагааны диаграммын эхний шийдвэрийн цэг болох “шинэ мэдээ эсэх” шалгалт нь өгөгдлийн нэгдмэл байдлын үндсэн хамгаалалт юм. Энэ цэг дээр импортын алдаа гарсан ч доод урсгалын хадгалалт, ангилал, notification trigger автоматаар зогсож, дараагийн polling мөчлөгт дахин оролдох боломж нээлттэй үлдэнэ.
 
-\subsection{Өнгөний палитр}
+Lifecycle диаграмм нь контентын чанарын удирдлагад ашиглагдсан. Нийтлэгдсэн контентын relevance хугацааны явцад буурахад архив төлөвт шилжүүлж, дахин импорт/update үед ангиллын шинэ дүрмээр боловсруулж буцаан идэвхжүүлэх боломжийг дэмжсэн. Энэ нь редакцийн ажиллагааг гар ажиллагаанаас хэт хамаарахгүй байлгах системийн зорилготой нийцдэг.
+
+%% ============================================================
+%% 3.6 Аюулгүй байдал, хандалтын бодлого
+%% ============================================================
+\section{Мэдээллийн аюулгүй байдал ба хандалтын бодлого}
+
+Системийн хамгаалалтыг \textbf{authentication}, \textbf{authorization}, \textbf{token hygiene} гэсэн гурван түвшинд шийдсэн.
 
 \begin{table}[H]
 \centering
-\caption{NEWSAP-ийн дизайн токенууд}
-\begin{tabular}{|l|l|l|}
+\caption{Аюулгүй байдлын арга хэмжээний бүтэц}
+\small
+\begin{tabular}{|p{3.0cm}|p{4.4cm}|p{4.8cm}|}
 \hline
-\textbf{Токен} & \textbf{Утга} & \textbf{Хэрэглээ} \\
+\textbf{Хамгаалалтын түвшин} & \textbf{Хэрэгжүүлэлтийн зарчим} & \textbf{Үр нөлөө} \\
 \hline
-background & \#111827 & Үндсэн дэвсгэр \\
+Authentication & Email/Password болон Google OAuth нэвтрэлт; сесс сэргээх, profile синк & Хэрэглэгчийн тасралтгүй нэвтрэлт, identity тогтвортой байдал \\
 \hline
-surface & \#1f2937 & Карт, modal \\
+Authorization & Firestore rules: admin-only write (articles/categories), owner-based write (likes, read history, token) & Эрхийн зөрчил, дурын write оролдлогыг хязгаарлах \\
 \hline
-primary & \#2563eb & Товч, холбоос, accent \\
-\hline
-text & \#f9fafb & Үндсэн текст \\
-\hline
-textSecondary & \#9ca3af & Туслах текст \\
-\hline
-border & \#374151 & Хүрээ, хуваагч \\
-\hline
-error & \#ef4444 & Алдааны мэдэгдэл \\
+Push token hygiene & Expo push receipt шалгалт, invalid token автоматаар цэвэрлэх & Хүргэлтийн найдвартай байдал, dead token хуримтлалаас сэргийлэх \\
 \hline
 \end{tabular}
+\label{tab:security-controls}
 \end{table}
 
-\subsection{Типографи}
+Cloud талд нийтлэл үүсэх event болон тогтмол хуваарьт ажлаар push мэдэгдлийг илгээж, DeviceNotRegistered төлөвтэй token-уудыг receipt шалгалтаар системээс автоматаар цэвэрлэдэг.
+
+\section{Олон хэлний дэмжлэгийн хэрэгжүүлэлтийн арга}
+
+NEWSAP системийн олон хэлний дэмжлэг нь UI түвшинд \textbf{түлхүүрт суурилсан орчуулгын загвар} (key-based localization) ашигладаг. Хэрэгжүүлэлт нь хоёр түвшинд хуваагдана:
+
+\begin{itemize}
+    \item \textbf{Нөөцийн түвшин}: \texttt{i18n/strings.js} дотор \texttt{mn}, \texttt{en} хэлний толь хадгалах,
+    \item \textbf{Хэрэглээний түвшин}: дэлгэц, компонент бүр дээр \texttt{t(language, key)} болон ангиллын орчуулгад \texttt{translateCategory(...)} ашиглах.
+\end{itemize}
+
+Орчуулгын функц нь хүссэн түлхүүр тухайн хэл дээр байхгүй үед \textbf{англи хэл рүү fallback} хийх зарчимтай. Энэ нь partial translation нөхцөлд UI тасалдах эрсдэлийг бууруулж, системийн найдвартай байдлыг нэмэгдүүлдэг.
+
+Хэлний тохиргооны өөрчлөлт нь хэрэглэгчийн profile өгөгдөлтэй синхрончлогдоно. Профайл дэлгэц дээр хэл солигдох үед:
+
+\begin{enumerate}
+    \item локал төлөв шинэчлэгдэж, \texttt{onLanguageChange} callback-аар UI дахин рэндэрлэнэ,
+    \item хэрэглэгчийн \texttt{users/{uid}} баримт дээр \texttt{language} утгыг серверийн timestamp-тай хамт хадгална,
+    \item дараагийн session restore үед профайлаас хэлний утга сэргээгдэн хэрэглэгчийн сүүлчийн сонголт тогтвортой хадгалагдана.
+\end{enumerate}
+
+Энэхүү арга нь \textbf{state persistence} ба \textbf{cross-screen consistency}-г зэрэг хангаж, Home, Profile, Settings зэрэг дэлгэцүүдэд нэгэн ижил хэлний төлөвөөр интерфэйсийг үзүүлэх боломж бүрдүүлдэг. Ялангуяа мэдээний ангиллын шүүлтүүрт категорийн нэрийг хэл тус бүрээр хөрвүүлэх функц нь recommendation болон feed навигацийн ойлгомжтой байдлыг нэмэгдүүлдэг.
 
 \begin{table}[H]
 \centering
-\caption{Типографийн хэмжээсүүд}
-\begin{tabular}{|l|c|l|}
+\caption{Олон хэлний дэмжлэгийн арга зүйн зураглал}
+\small
+\begin{tabular}{|p{3.1cm}|p{4.2cm}|p{5.0cm}|}
 \hline
-\textbf{Түвшин} & \textbf{Хэмжээ (px)} & \textbf{Хэрэглээ} \\
+\textbf{Түвшин} & \textbf{Хэрэгжилт} & \textbf{Зорилго} \\
 \hline
-h1 & 28 & Дэлгэцийн гарчиг \\
+Нөөцийн сан & \texttt{mn}/\texttt{en} хэлний толь, түлхүүрт өгөгдөл & UI текстийг хэлээс хамааралгүй нэг загвараар удирдах \\
 \hline
-h2 & 22 & Section гарчиг \\
+Орчуулгын логик & \texttt{t(language,key)} + англи fallback & Түлхүүр дутуу үед UI алдаа үүсгэхгүй тогтвортой ажиллуулах \\
 \hline
-h3 & 18 & Card гарчиг \\
+Профайл синк & \texttt{language} талбарыг Firestore-д хадгалах/сэргээх & Хэрэглэгчийн хэлний сонголтыг session хооронд хадгалах \\
 \hline
-body & 16 & Үндсэн текст \\
-\hline
-bodySmall & 14 & Туслах текст \\
-\hline
-caption & 12 & Огноо, эх сурвалж \\
+Дэлгэцийн хэрэглээ & Header, feed, category, settings, profile дээр нэгдмэл ашиглалт & Бүх урсгалд хэлний нэг төлөвийг баримтлах \\
 \hline
 \end{tabular}
+\label{tab:i18n-method-mapping}
 \end{table}
 
-\subsection{Тусгай дизайны элементүүд}
+%% ============================================================
+%% 3.7 Баталгаажуулалтын арга
+%% ============================================================
+\section{Баталгаажуулалтын арга ба хэмжилтийн загвар}
 
-\begin{itemize}
-    \item \textbf{Parallax hero зураг:} ArticleDetail дэлгэцэд scroll хийхэд зурагны тунгалагжилт өөрчлөгдөнө (interpolation)
-    \item \textbf{Drop cap:} Нийтлэлийн эхний үсэг томоор бичигдэнэ
-    \item \textbf{Уншсан хугацааны тооцоо:} 200 WPM (үг/минут)-аар тооцоолж ``3 мин унших'' гэж харуулна
-    \item \textbf{Харьцангуй огноо (тухайн өдөр):} Зөвхөн тухайн өдөр нийтлэгдсэн мэдээнд ``3 минутын өмнө'', ``2 цагийн өмнө'' гэж харуулж, түүнээс өмнөх огноонд энгийн огнооны форматыг хэрэглэнэ
-    \item \textbf{Дэлгэрэнгүй хуудасны санал болголт:} ArticleDetail-ийн доод хэсэгт ижил сэдэвтэй мэдээнүүдийг жагсааж дараагийн уншилтыг дэмжинэ
-\end{itemize}
+Энэ хувилбарын төсөлд тусгай unit-test framework script тодорхойлоогүй тул баталгаажуулалтыг \textbf{компонент түвшний логик шалгалт}, \textbf{интеграцийн урсгалын шалгалт}, \textbf{системийн сценарийн туршилт} гэсэн гурван давхар аргаар гүйцэтгэсэн.
 
+\begin{table}[H]
+\centering
+\caption{Баталгаажуулалтын түвшин ба шалгах объект}
+\small
+\begin{tabular}{|p{2.7cm}|p{5.1cm}|p{4.6cm}|}
+\hline
+\textbf{Түвшин} & \textbf{Шалгасан хүрээ} & \textbf{Амжилтын шалгуур} \\
+\hline
+Компонент түвшин & Recommendation оноолт, ангиллын хөрвүүлэлт, давхардал шүүлт, queue flush логик & Алгоритмын дүрэм зөрчихгүй, хил хязгаарын тохиолдолд тогтвортой ажиллах \\
+\hline
+Интеграцийн түвшин & Auth, Firestore, RSS импорт, realtime listener, notification уялдаа & Дэд системүүдийн хооронд өгөгдөл алдагдалгүй дамжих \\
+\hline
+Системийн түвшин & Нэвтрэх, контент унших, like/save, recommendation, admin урсгал, push хүлээн авах & Гол хэрэглээний сценарууд тасралтгүй хэрэгжих \\
+\hline
+\end{tabular}
+\label{tab:validation-levels}
+\end{table}
 
+Гүйцэтгэлийн хэмжилтийн хүрээнд дараах үзүүлэлтүүдийг ашигласан: feed ачааллын хугацаа, recommendation тооцооллын хугацаа, notification хүргэлтийн хоцрогдол, RSS импортын амжилт/алгасалтын тоо, offline queue-ийн үлдэгдлийн хэмжээ.
 
+\section{Арга зүйн хэрэгжилтийн эрсдэл ба бууруулах стратеги}
+
+Арга зүйн түвшинд систем тогтвортой ажиллах эсэхийг зөвхөн зөв алгоритм сонгосноор хэмжихгүй; харин бодит орчинд гарч болох эрсдлийг урьдчилан тодорхойлж, бууруулах механизм архитектурт шингээсэн эсэхээр үнэлнэ. NEWSAP төслийн хэрэгжилтэд дараах үндсэн эрсдлүүд ажиглагдсан.
+
+\begin{table}[H]
+\centering
+\caption{Арга зүйн хэрэгжилтийн гол эрсдэл ба бууруулах арга}
+\small
+\begin{tabular}{|p{3.1cm}|p{4.0cm}|p{4.8cm}|}
+\hline
+\textbf{Эрсдэл} & \textbf{Нөлөөлөл} & \textbf{Бууруулах стратеги} \\
+\hline
+RSS эх сурвалж тасалдах & Шинэ контентын урсгал саатах & Fallback proxy, polling интервал, foreground сэргэлтийн шалгалт \\
+\hline
+Давхардсан контент & Feed чанар буурах, контентын хамаарал сулрах & Composite key dedup, import үеийн алгасалтын лог, дахин шалгах давталт \\
+\hline
+Push token хуучрах & Мэдэгдлийн хүргэлт муудах & Receipt шалгалт, invalid token автоматаар цэвэрлэх, retry бодлого \\
+\hline
+Offline үйлдэл хуримтлагдах & Data sync хоцрох, state зөрөх & Queue flush backoff, retry counter, merge timestamp бодлого \\
+\hline
+Recommendation bias & Нэг төрлийн контент давамгайлах & Weight cap, recency factor, read-penalty, давтамжийн хязгаарлалт \\
+\hline
+\end{tabular}
+\label{tab:method-risk-mitigation}
+\end{table}
+
+Энэхүү эрсдэлийн хүснэгтийн гол ач холбогдол нь дараагийн хөгжүүлэлтийн спринтүүдэд техникийн өрийг хэмжигдэхүйц хэлбэрээр удирдах боломж бүрдүүлсэнд оршино. Тухайлбал, RSS тасалдал болон push token асуудлыг production лог дээр “severity-high” ангиллаар хянаж, recommendation bias-ийг session-level metric болон эрэмбэлэлтийн хамаарлын үзүүлэлттэй хамтатган үнэлэх төлөвлөгөөг тусгасан.
+
+Ингэснээр арга зүй нь зөвхөн “хэрхэн хэрэгжүүлсэн” тайлбар биш, харин “яагаад энэ шийдэл найдвартай ажиллах ёстой вэ” гэсэн баталгаажуулалтын суурь баримт бичиг болж өргөжсөн.

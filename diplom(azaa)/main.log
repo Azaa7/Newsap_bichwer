@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999995 (MiKTeX 24.1) (preloaded format=xelatex 2026.3.18)  24 MAR 2026 17:20
+This is XeTeX, Version 3.141592653-2.6-0.999995 (MiKTeX 24.1) (preloaded format=xelatex 2026.3.18)  17 APR 2026 10:38
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -354,6 +354,34 @@ Package: siunitx 2025-07-09 v3.4.14 A comprehensive (SI) units package
 \l__siunitx_angle_marker_box=\box63
 \l__siunitx_angle_unit_box=\box64
 \l__siunitx_compound_count_int=\count319
+
+(C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/translations\translation
+s.sty
+Package: translations 2022/02/05 v1.12 internationalization of LaTeX2e packages
+ (CN)
+
+(C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty
+Package: etoolbox 2020/10/05 v2.5k e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count320
+)
+(C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexcmds.
+sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+(C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarerr.st
+y
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+) (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty
+Package: iftex 2022/02/03 v1.0f TeX engine tests
+)
+(C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode not found.
+))
 \l__siunitx_table_tmp_box=\box65
 \l__siunitx_table_tmp_dim=\dimen198
 \l__siunitx_table_column_width_dim=\dimen199
@@ -364,44 +392,42 @@ Package: siunitx 2025-07-09 v3.4.14 A comprehensive (SI) units package
 \l__siunitx_table_after_box=\box70
 \l__siunitx_table_before_dim=\dimen256
 \l__siunitx_table_carry_dim=\dimen257
-\l__siunitx_unit_tmp_int=\count320
-\l__siunitx_unit_position_int=\count321
-\l__siunitx_unit_total_int=\count322
-)
-(C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/jknappen\mathrsfs.sty
+\l__siunitx_unit_tmp_int=\count321
+\l__siunitx_unit_position_int=\count322
+\l__siunitx_unit_total_int=\count323
+) (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/jknappen\mathrsfs.sty
 Package: mathrsfs 1996/01/01 Math RSFS package v1.0 (jk)
 \symrsfs=\mathgroup6
-)
-(C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/blindtext\blindtext.sty
+) (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/blindtext\blindtext.st
+y
 Package: blindtext 2012/01/06 V2.0 blindtext-Package
-\c@blindtext=\count323
-\c@Blindtext=\count324
-\c@blind@countparstart=\count325
-\blind@countxx=\count326
-\blindtext@numBlindtext=\count327
-\blind@countyy=\count328
-\c@blindlist=\count329
-\c@blindlistlevel=\count330
-\c@blindlist@level=\count331
-\blind@listitem=\count332
-\c@blind@listcount=\count333
-\c@blind@levelcount=\count334
-\blind@mathformula=\count335
-\blind@Mathformula=\count336
-\c@blind@randomcount=\count337
-\c@blind@randommax=\count338
-\c@blind@pangramcount=\count339
-\c@blind@pangrammax=\count340
+\c@blindtext=\count324
+\c@Blindtext=\count325
+\c@blind@countparstart=\count326
+\blind@countxx=\count327
+\blindtext@numBlindtext=\count328
+\blind@countyy=\count329
+\c@blindlist=\count330
+\c@blindlistlevel=\count331
+\c@blindlist@level=\count332
+\blind@listitem=\count333
+\c@blind@listcount=\count334
+\c@blind@levelcount=\count335
+\blind@mathformula=\count336
+\blind@Mathformula=\count337
+\c@blind@randomcount=\count338
+\c@blind@randommax=\count339
+\c@blind@pangramcount=\count340
+\c@blind@pangrammax=\count341
 ) (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/titlepic\titlepic.sty
 Package: titlepic 2017/03/14 1.2 Package to display a picture on the title page
 
-)
-(C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/natbib\natbib.sty
+) (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/natbib\natbib.sty
 Package: natbib 2010/09/13 8.31b (PWD, AO)
 \bibhang=\skip79
 \bibsep=\skip80
 LaTeX Info: Redefining \cite on input line 694.
-\c@NAT@ctr=\count341
+\c@NAT@ctr=\count342
 )
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/lm\lmodern.sty
 Package: lmodern 2015/05/01 v1.6.1 Latin Modern Fonts
@@ -444,17 +470,17 @@ Package: longtable 2023-11-01 v4.19 Multi-page Table package (DPC)
 \LTright=\skip82
 \LTpre=\skip83
 \LTpost=\skip84
-\LTchunksize=\count342
+\LTchunksize=\count343
 \LTcapwidth=\dimen258
 \LT@head=\box71
 \LT@firsthead=\box72
 \LT@foot=\box73
 \LT@lastfoot=\box74
 \LT@gbox=\box75
-\LT@cols=\count343
-\LT@rows=\count344
-\c@LT@tables=\count345
-\c@LT@chunks=\count346
+\LT@cols=\count344
+\LT@rows=\count345
+\c@LT@tables=\count346
+\c@LT@chunks=\count347
 \LT@p@ftn=\toks39
 )
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/tocloft\tocloft.sty
@@ -489,8 +515,8 @@ Package tocloft Info: The document has chapter divisions on input line 51.
 \cftbeforefigskip=\skip111
 \cftfigindent=\skip112
 \cftfignumwidth=\skip113
-\c@lofdepth=\count347
-\c@lotdepth=\count348
+\c@lofdepth=\count348
+\c@lotdepth=\count349
 \cftbeforelottitleskip=\skip114
 \cftafterlottitleskip=\skip115
 \cftbeforetabskip=\skip116
@@ -511,7 +537,7 @@ Package: xkeyval 2022/06/16 v2.9 package option processing (HA)
 \XKV@toks=\toks40
 \XKV@tempa@toks=\toks41
 )
-\XKV@depth=\count349
+\XKV@depth=\count350
 File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
 )) (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/adjustbox\adjcalc.sty
 Package: adjcalc 2012/05/16 v1.1 Provides advanced setlength with multiple back
@@ -541,16 +567,18 @@ File: tc-xetex.def 2019/01/04 v2.2 Clipping driver for xetex
 \adjbox@pheight=\dimen268
 \adjbox@pdepth=\dimen269
 \adjbox@ptotalheight=\dimen270
-) (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
+(C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/ifoddpage\ifoddpage.sty
+Package: ifoddpage 2022/10/18 v1.2 Conditionals for odd/even page detection
+\c@checkoddpage=\count351
+) (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/varwidth\varwidth.sty
+Package: varwidth 2009/03/30 ver 0.92;  Variable-width minipages
+\@vwid@box=\box77
+\sift@deathcycles=\count352
+\@vwid@loff=\dimen271
+\@vwid@roff=\dimen272
+)) (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
 Package: hyperref 2023-11-26 v7.01g Hypertext links for LaTeX
 
-(C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty
-Package: iftex 2022/02/03 v1.0f TeX engine tests
-)
-(C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarerr.st
-y
-Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
-)
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty
 Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
 )
@@ -561,18 +589,7 @@ Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescape.st
 y
 Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
- (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty
-Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
-)
-(C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexcmds.
-sty
-Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
-)
-Package pdftexcmds Info: \pdf@primitive is available.
-Package pdftexcmds Info: \pdf@ifprimitive is available.
-Package pdftexcmds Info: \pdfdraftmode not found.
-))
-(C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty
+) (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty
 Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
 )
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/letltxmacro\letltxmacro.
@@ -593,21 +610,18 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty
 Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
 ))
-\c@section@level=\count350
-) (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty
-Package: etoolbox 2020/10/05 v2.5k e-TeX tools for LaTeX (JAW)
-\etb@tempcnta=\count351
+\c@section@level=\count353
 )
-\@linkdim=\dimen271
-\Hy@linkcounter=\count352
-\Hy@pagecounter=\count353
+\@linkdim=\dimen273
+\Hy@linkcounter=\count354
+\Hy@pagecounter=\count355
  (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
 File: pd1enc.def 2023-11-26 v7.01g Hyperref: PDFDocEncoding definition (HO)
 )
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
-\Hy@SavedSpaceFactor=\count354
+\Hy@SavedSpaceFactor=\count356
 
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def
 File: puenc.def 2023-11-26 v7.01g Hyperref: PDF Unicode definition (HO)
@@ -627,14 +641,14 @@ Package hyperref Info: Plain pages OFF on input line 4196.
 Package hyperref Info: Backreferencing OFF on input line 4201.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4448.
-\c@Hy@tempcnt=\count355
+\c@Hy@tempcnt=\count357
 
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
 \Urlmuskip=\muskip17
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
 LaTeX Info: Redefining \url on input line 4786.
-\XeTeXLinkMargin=\dimen272
+\XeTeXLinkMargin=\dimen274
 
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
@@ -644,9 +658,9 @@ sty
 Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
 )
 ))
-\Fld@menulength=\count356
-\Field@Width=\dimen273
-\Fld@charsize=\dimen274
+\Fld@menulength=\count358
+\Field@Width=\dimen275
+\Fld@charsize=\dimen276
 Package hyperref Info: Hyper figures OFF on input line 6065.
 Package hyperref Info: Link nesting OFF on input line 6070.
 Package hyperref Info: Hyper index ON on input line 6073.
@@ -659,9 +673,9 @@ Package hyperref Info: PDF/A mode OFF on input line 6095.
 Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
 package with kernel methods
 )
-\Hy@abspage=\count357
-\c@Item=\count358
-\c@Hfootnote=\count359
+\Hy@abspage=\count359
+\c@Item=\count360
+\c@Hfootnote=\count361
 )
 Package hyperref Info: Driver (autodetected): hxetex.
 
@@ -673,11 +687,11 @@ y
 Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
 )
 )
-\pdfm@box=\box77
-\c@Hy@AnnotLevel=\count360
-\HyField@AnnotCount=\count361
-\Fld@listcount=\count362
-\c@bookmark@seq@number=\count363
+\pdfm@box=\box78
+\c@Hy@AnnotLevel=\count362
+\HyField@AnnotCount=\count363
+\Fld@listcount=\count364
+\c@bookmark@seq@number=\count365
 
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfile
 check.sty
@@ -700,8 +714,8 @@ Package: suffix 2006/07/15 1.5a Variant command support
 )
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/xstring\xstring.sty
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/xstring\xstring.tex
-\xs_counta=\count364
-\xs_countb=\count365
+\xs_counta=\count366
+\xs_countb=\count367
 )
 Package: xstring 2023/08/22 v1.86 String manipulations (CT)
 )
@@ -710,11 +724,11 @@ Package: xstring 2023/08/22 v1.86 String manipulations (CT)
 Package: vmargin 2004/07/15 V2.5 set document margins (VK)
 
 Package: vmargin 2004/07/15 V2.5 set document margins (VK)
-\PaperWidth=\dimen275
-\PaperHeight=\dimen276
+\PaperWidth=\dimen277
+\PaperHeight=\dimen278
 )
 Package hyperref Info: Option `colorlinks' set `true' on input line 77.
-\c@dummy=\count366
+\c@dummy=\count368
 ) (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/fontspec\fontspec.sty
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/l3packages/xparse\xparse
 .sty (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\expl3.sty
@@ -723,9 +737,9 @@ Package: expl3 2026-01-19 L3 programming layer (loader)
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-xete
 x.def
 File: l3backend-xetex.def 2025-10-09 L3 backend support: XeTeX
-\g__graphics_track_int=\count367
-\g__pdfannot_backend_int=\count368
-\g__pdfannot_backend_link_int=\count369
+\g__graphics_track_int=\count369
+\g__pdfannot_backend_int=\count370
+\g__pdfannot_backend_link_int=\count371
 ))
 Package: xparse 2025-10-09 L3 Experimental document command parser
 )
@@ -735,20 +749,20 @@ Package: fontspec 2022/01/15 v2.8a Font selection for XeLaTeX and LuaLaTeX
 sty
 Package: fontspec-xetex 2022/01/15 v2.8a Font selection for XeLaTeX and LuaLaTe
 X
-\l__fontspec_script_int=\count370
-\l__fontspec_language_int=\count371
-\l__fontspec_strnum_int=\count372
-\l__fontspec_tmp_int=\count373
-\l__fontspec_tmpa_int=\count374
-\l__fontspec_tmpb_int=\count375
-\l__fontspec_tmpc_int=\count376
-\l__fontspec_em_int=\count377
-\l__fontspec_emdef_int=\count378
-\l__fontspec_strong_int=\count379
-\l__fontspec_strongdef_int=\count380
-\l__fontspec_tmpa_dim=\dimen277
-\l__fontspec_tmpb_dim=\dimen278
-\l__fontspec_tmpc_dim=\dimen279
+\l__fontspec_script_int=\count372
+\l__fontspec_language_int=\count373
+\l__fontspec_strnum_int=\count374
+\l__fontspec_tmp_int=\count375
+\l__fontspec_tmpa_int=\count376
+\l__fontspec_tmpb_int=\count377
+\l__fontspec_tmpc_int=\count378
+\l__fontspec_em_int=\count379
+\l__fontspec_emdef_int=\count380
+\l__fontspec_strong_int=\count381
+\l__fontspec_strongdef_int=\count382
+\l__fontspec_tmpa_dim=\dimen279
+\l__fontspec_tmpb_dim=\dimen280
+\l__fontspec_tmpc_dim=\dimen281
  (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
 Package: fontenc 2021/04/29 v2.0v Standard LaTeX package
 )
@@ -864,7 +878,7 @@ Space,Scale=0.9].
 sty
 Package: polyglossia 2025/12/01 v2.9 Modern multilingual typesetting with XeLaT
 eX and LuaLaTeX
-\l_xpg_alias_keyvals_int=\count381
+\l_xpg_alias_keyvals_int=\count383
 
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/polyglossia\gloss-latex.
 ldf
@@ -894,48 +908,47 @@ h.ldf
 File: gloss-english.ldf polyglossia: module for English
 )
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/wrapfig\wrapfig.sty
-\wrapoverhang=\dimen280
-\WF@size=\dimen281
-\c@WF@wrappedlines=\count382
-\WF@box=\box78
+\wrapoverhang=\dimen282
+\WF@size=\dimen283
+\c@WF@wrappedlines=\count384
+\WF@box=\box79
 \WF@everypar=\toks43
 Package: wrapfig 2003/01/31  v 3.6
 )
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/multirow\multirow.sty
 Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
 \multirow@colwidth=\skip120
-\multirow@cntb=\count383
+\multirow@cntb=\count385
 \multirow@dima=\skip121
-\bigstrutjot=\dimen282
+\bigstrutjot=\dimen284
 )
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/tools\indentfirst.sty
 Package: indentfirst 2023/07/02 v1.03 Indent first paragraph (DPC)
 )
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/tools\multicol.sty
 Package: multicol 2023/03/30 v1.9f multicolumn formatting (FMi)
-\c@tracingmulticols=\count384
-\mult@box=\box79
-\multicol@leftmargin=\dimen283
-\c@unbalance=\count385
-\c@collectmore=\count386
-\doublecol@number=\count387
-\multicoltolerance=\count388
-\multicolpretolerance=\count389
-\full@width=\dimen284
-\page@free=\dimen285
-\premulticols=\dimen286
-\postmulticols=\dimen287
+\c@tracingmulticols=\count386
+\mult@box=\box80
+\multicol@leftmargin=\dimen285
+\c@unbalance=\count387
+\c@collectmore=\count388
+\doublecol@number=\count389
+\multicoltolerance=\count390
+\multicolpretolerance=\count391
+\full@width=\dimen286
+\page@free=\dimen287
+\premulticols=\dimen288
+\postmulticols=\dimen289
 \multicolsep=\skip122
 \multicolbaselineskip=\skip123
-\partial@page=\box80
-\last@line=\box81
-\mc@boxedresult=\box82
-\maxbalancingoverflow=\dimen288
-\mult@rightbox=\box83
-\mult@grightbox=\box84
-\mult@firstbox=\box85
-\mult@gfirstbox=\box86
-\@tempa=\box87
+\partial@page=\box81
+\last@line=\box82
+\mc@boxedresult=\box83
+\maxbalancingoverflow=\dimen290
+\mult@rightbox=\box84
+\mult@grightbox=\box85
+\mult@firstbox=\box86
+\mult@gfirstbox=\box87
 \@tempa=\box88
 \@tempa=\box89
 \@tempa=\box90
@@ -971,15 +984,16 @@ Package: multicol 2023/03/30 v1.9f multicolumn formatting (FMi)
 \@tempa=\box120
 \@tempa=\box121
 \@tempa=\box122
-\c@minrows=\count390
-\c@columnbadness=\count391
-\c@finalcolumnbadness=\count392
-\last@try=\dimen289
-\multicolovershoot=\dimen290
-\multicolundershoot=\dimen291
-\mult@nat@firstbox=\box123
-\colbreak@box=\box124
-\mc@col@check@num=\count393
+\@tempa=\box123
+\c@minrows=\count392
+\c@columnbadness=\count393
+\c@finalcolumnbadness=\count394
+\last@try=\dimen291
+\multicolovershoot=\dimen292
+\multicolundershoot=\dimen293
+\mult@nat@firstbox=\box124
+\colbreak@box=\box125
+\mc@col@check@num=\count395
 )
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\tikz.s
 ty
@@ -989,12 +1003,12 @@ ty
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil-
 common.tex
 \pgfutil@everybye=\toks44
-\pgfutil@tempdima=\dimen292
-\pgfutil@tempdimb=\dimen293
+\pgfutil@tempdima=\dimen294
+\pgfutil@tempdimb=\dimen295
 )
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil-
 latex.def
-\pgfutil@abb=\box125
+\pgfutil@abb=\box126
 )
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfrcs.c
 ode.tex
@@ -1020,26 +1034,26 @@ code.tex
 ibraryfiltered.code.tex
 \pgfkeys@tmptoks=\toks47
 ))
-\pgf@x=\dimen294
-\pgf@y=\dimen295
-\pgf@xa=\dimen296
-\pgf@ya=\dimen297
-\pgf@xb=\dimen298
-\pgf@yb=\dimen299
-\pgf@xc=\dimen300
-\pgf@yc=\dimen301
-\pgf@xd=\dimen302
-\pgf@yd=\dimen303
+\pgf@x=\dimen296
+\pgf@y=\dimen297
+\pgf@xa=\dimen298
+\pgf@ya=\dimen299
+\pgf@xb=\dimen300
+\pgf@yb=\dimen301
+\pgf@xc=\dimen302
+\pgf@yc=\dimen303
+\pgf@xd=\dimen304
+\pgf@yd=\dimen305
 \w@pgf@writea=\write3
 \r@pgf@reada=\read2
-\c@pgf@counta=\count394
-\c@pgf@countb=\count395
-\c@pgf@countc=\count396
-\c@pgf@countd=\count397
+\c@pgf@counta=\count396
+\c@pgf@countb=\count397
+\c@pgf@countc=\count398
+\c@pgf@countd=\count399
 \t@pgf@toka=\toks48
 \t@pgf@tokb=\toks49
 \t@pgf@tokc=\toks50
-\pgf@sys@id@count=\count398
+\pgf@sys@id@count=\count400
 
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgf.cf
 g
@@ -1059,13 +1073,13 @@ File: pgfsys-dvipdfmx.def 2023-01-15 v3.1.10 (3.1.10)
 -common-pdf.def
 File: pgfsys-common-pdf.def 2023-01-15 v3.1.10 (3.1.10)
 )
-\pgfsys@objnum=\count399
+\pgfsys@objnum=\count401
 )))
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsys
 softpath.code.tex
 File: pgfsyssoftpath.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfsyssoftpath@smallbuffer@items=\count400
-\pgfsyssoftpath@bigbuffer@items=\count401
+\pgfsyssoftpath@smallbuffer@items=\count402
+\pgfsyssoftpath@bigbuffer@items=\count403
 )
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsys
 protocol.code.tex
@@ -1099,9 +1113,9 @@ tex
 ode.tex)
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathparser
 .code.tex
-\pgfmath@dimen=\dimen304
-\pgfmath@count=\count402
-\pgfmath@box=\box126
+\pgfmath@dimen=\dimen306
+\pgfmath@count=\count404
+\pgfmath@box=\box127
 \pgfmath@toks=\toks51
 \pgfmath@stack@operand=\toks52
 \pgfmath@stack@operation=\toks53
@@ -1128,59 +1142,59 @@ ons.integerarithmetics.code.tex)
 ode.tex)
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfloat.
 code.tex
-\c@pgfmathroundto@lastzeros=\count403
+\c@pgfmathroundto@lastzeros=\count405
 ))
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfint.code.t
 ex)
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcore
 points.code.tex
 File: pgfcorepoints.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@picminx=\dimen305
-\pgf@picmaxx=\dimen306
-\pgf@picminy=\dimen307
-\pgf@picmaxy=\dimen308
-\pgf@pathminx=\dimen309
-\pgf@pathmaxx=\dimen310
-\pgf@pathminy=\dimen311
-\pgf@pathmaxy=\dimen312
-\pgf@xx=\dimen313
-\pgf@xy=\dimen314
-\pgf@yx=\dimen315
-\pgf@yy=\dimen316
-\pgf@zx=\dimen317
-\pgf@zy=\dimen318
+\pgf@picminx=\dimen307
+\pgf@picmaxx=\dimen308
+\pgf@picminy=\dimen309
+\pgf@picmaxy=\dimen310
+\pgf@pathminx=\dimen311
+\pgf@pathmaxx=\dimen312
+\pgf@pathminy=\dimen313
+\pgf@pathmaxy=\dimen314
+\pgf@xx=\dimen315
+\pgf@xy=\dimen316
+\pgf@yx=\dimen317
+\pgf@yy=\dimen318
+\pgf@zx=\dimen319
+\pgf@zy=\dimen320
 )
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcore
 pathconstruct.code.tex
 File: pgfcorepathconstruct.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@path@lastx=\dimen319
-\pgf@path@lasty=\dimen320
+\pgf@path@lastx=\dimen321
+\pgf@path@lasty=\dimen322
 )
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcore
 pathusage.code.tex
 File: pgfcorepathusage.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@shorten@end@additional=\dimen321
-\pgf@shorten@start@additional=\dimen322
+\pgf@shorten@end@additional=\dimen323
+\pgf@shorten@start@additional=\dimen324
 )
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcore
 scopes.code.tex
 File: pgfcorescopes.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfpic=\box127
-\pgf@hbox=\box128
-\pgf@layerbox@main=\box129
-\pgf@picture@serial@count=\count404
+\pgfpic=\box128
+\pgf@hbox=\box129
+\pgf@layerbox@main=\box130
+\pgf@picture@serial@count=\count406
 )
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcore
 graphicstate.code.tex
 File: pgfcoregraphicstate.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgflinewidth=\dimen323
+\pgflinewidth=\dimen325
 )
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcore
 transformations.code.tex
 File: pgfcoretransformations.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@pt@x=\dimen324
-\pgf@pt@y=\dimen325
-\pgf@pt@temp=\dimen326
+\pgf@pt@x=\dimen326
+\pgf@pt@y=\dimen327
+\pgf@pt@temp=\dimen328
 )
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcore
 quick.code.tex
@@ -1197,14 +1211,14 @@ File: pgfcorepathprocessing.code.tex 2023-01-15 v3.1.10 (3.1.10)
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcore
 arrows.code.tex
 File: pgfcorearrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfarrowsep=\dimen327
+\pgfarrowsep=\dimen329
 )
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcore
 shade.code.tex
 File: pgfcoreshade.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@max=\dimen328
-\pgf@sys@shading@range@num=\count405
-\pgf@shadingcount=\count406
+\pgf@max=\dimen330
+\pgf@sys@shading@range@num=\count407
+\pgf@shadingcount=\count408
 )
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcore
 image.code.tex
@@ -1213,7 +1227,7 @@ File: pgfcoreimage.code.tex 2023-01-15 v3.1.10 (3.1.10)
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcore
 external.code.tex
 File: pgfcoreexternal.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfexternal@startupbox=\box130
+\pgfexternal@startupbox=\box131
 )
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcore
 layers.code.tex
@@ -1234,7 +1248,7 @@ File: pgfcorerdf.code.tex 2023-01-15 v3.1.10 (3.1.10)
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodules
 hapes.code.tex
 File: pgfmoduleshapes.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfnodeparttextbox=\box131
+\pgfnodeparttextbox=\box132
 )
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodulep
 lot.code.tex
@@ -1243,8 +1257,8 @@ File: pgfmoduleplot.code.tex 2023-01-15 v3.1.10 (3.1.10)
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfcom
 p-version-0-65.sty
 Package: pgfcomp-version-0-65 2023-01-15 v3.1.10 (3.1.10)
-\pgf@nodesepstart=\dimen329
-\pgf@nodesepend=\dimen330
+\pgf@nodesepstart=\dimen331
+\pgf@nodesepend=\dimen332
 )
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfcom
 p-version-1-18.sty
@@ -1262,8 +1276,8 @@ tex))
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgffor.c
 ode.tex
 Package: pgffor 2023-01-15 v3.1.10 (3.1.10)
-\pgffor@iter=\dimen331
-\pgffor@skip=\dimen332
+\pgffor@iter=\dimen333
+\pgffor@skip=\dimen334
 \pgffor@stack=\toks54
 \pgffor@toks=\toks55
 ))
@@ -1274,34 +1288,34 @@ Package: tikz 2023-01-15 v3.1.10 (3.1.10)
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibra
 ryplothandlers.code.tex
 File: pgflibraryplothandlers.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@plot@mark@count=\count407
-\pgfplotmarksize=\dimen333
+\pgf@plot@mark@count=\count409
+\pgfplotmarksize=\dimen335
 )
-\tikz@lastx=\dimen334
-\tikz@lasty=\dimen335
-\tikz@lastxsaved=\dimen336
-\tikz@lastysaved=\dimen337
-\tikz@lastmovetox=\dimen338
-\tikz@lastmovetoy=\dimen339
-\tikzleveldistance=\dimen340
-\tikzsiblingdistance=\dimen341
-\tikz@figbox=\box132
-\tikz@figbox@bg=\box133
-\tikz@tempbox=\box134
-\tikz@tempbox@bg=\box135
-\tikztreelevel=\count408
-\tikznumberofchildren=\count409
-\tikznumberofcurrentchild=\count410
-\tikz@fig@count=\count411
+\tikz@lastx=\dimen336
+\tikz@lasty=\dimen337
+\tikz@lastxsaved=\dimen338
+\tikz@lastysaved=\dimen339
+\tikz@lastmovetox=\dimen340
+\tikz@lastmovetoy=\dimen341
+\tikzleveldistance=\dimen342
+\tikzsiblingdistance=\dimen343
+\tikz@figbox=\box133
+\tikz@figbox@bg=\box134
+\tikz@tempbox=\box135
+\tikz@tempbox@bg=\box136
+\tikztreelevel=\count410
+\tikznumberofchildren=\count411
+\tikznumberofcurrentchild=\count412
+\tikz@fig@count=\count413
 
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodulem
 atrix.code.tex
 File: pgfmodulematrix.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfmatrixcurrentrow=\count412
-\pgfmatrixcurrentcolumn=\count413
-\pgf@matrix@numberofcolumns=\count414
+\pgfmatrixcurrentrow=\count414
+\pgfmatrixcurrentcolumn=\count415
+\pgf@matrix@numberofcolumns=\count416
 )
-\tikz@expandcount=\count415
+\tikz@expandcount=\count417
 
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz
 /libraries\tikzlibrarytopaths.code.tex
@@ -1311,7 +1325,7 @@ File: tikzlibrarytopaths.code.tex 2023-01-15 v3.1.10 (3.1.10)
 Package: colortbl 2024/10/29 v1.0k Color table columns (DPC)
 \everycr=\toks56
 \minrowclearance=\skip124
-\rownum=\count416
+\rownum=\count418
 )
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz
 /libraries\tikzlibrarypositioning.code.tex
@@ -1320,10 +1334,10 @@ File: tikzlibrarypositioning.code.tex 2023-01-15 v3.1.10 (3.1.10)
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibra
 ryarrows.meta.code.tex
 File: pgflibraryarrows.meta.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfarrowinset=\dimen342
-\pgfarrowlength=\dimen343
-\pgfarrowwidth=\dimen344
-\pgfarrowlinewidth=\dimen345
+\pgfarrowinset=\dimen344
+\pgfarrowlength=\dimen345
+\pgfarrowwidth=\dimen346
+\pgfarrowlinewidth=\dimen347
 )
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz
 /libraries\tikzlibraryshapes.geometric.code.tex
@@ -1344,8 +1358,8 @@ File: tikzlibrarycalc.code.tex 2023-01-15 v3.1.10 (3.1.10)
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz
 /libraries\tikzlibrarybackgrounds.code.tex
 File: tikzlibrarybackgrounds.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@layerbox@background=\box136
-\pgf@layerboxsaved@background=\box137
+\pgf@layerbox@background=\box137
+\pgf@layerboxsaved@background=\box138
 )
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz
 /libraries\tikzlibrarydecorations.pathreplacing.code.tex
@@ -1353,16 +1367,16 @@ File: tikzlibrarybackgrounds.code.tex 2023-01-15 v3.1.10 (3.1.10)
 /libraries\tikzlibrarydecorations.code.tex
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmoduled
 ecorations.code.tex
-\pgfdecoratedcompleteddistance=\dimen346
-\pgfdecoratedremainingdistance=\dimen347
-\pgfdecoratedinputsegmentcompleteddistance=\dimen348
-\pgfdecoratedinputsegmentremainingdistance=\dimen349
-\pgf@decorate@distancetomove=\dimen350
-\pgf@decorate@repeatstate=\count417
-\pgfdecorationsegmentamplitude=\dimen351
-\pgfdecorationsegmentlength=\dimen352
+\pgfdecoratedcompleteddistance=\dimen348
+\pgfdecoratedremainingdistance=\dimen349
+\pgfdecoratedinputsegmentcompleteddistance=\dimen350
+\pgfdecoratedinputsegmentremainingdistance=\dimen351
+\pgf@decorate@distancetomove=\dimen352
+\pgf@decorate@repeatstate=\count419
+\pgfdecorationsegmentamplitude=\dimen353
+\pgfdecorationsegmentlength=\dimen354
 )
-\tikz@lib@dec@box=\box138
+\tikz@lib@dec@box=\box139
 )
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/decorati
 ons\pgflibrarydecorations.pathreplacing.code.tex))
@@ -1390,9 +1404,9 @@ code.tex
 \t@pgfplots@toka=\toks57
 \t@pgfplots@tokb=\toks58
 \t@pgfplots@tokc=\toks59
-\pgfplots@tmpa=\dimen353
-\c@pgfplots@coordindex=\count418
-\c@pgfplots@scanlineindex=\count419
+\pgfplots@tmpa=\dimen355
+\c@pgfplots@coordindex=\count420
+\c@pgfplots@scanlineindex=\count421
 
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/sys\pgfplotss
 ysgeneric.code.tex))
@@ -1417,13 +1431,13 @@ util.code.tex
 \pgfplotsliststructureext.code.tex)
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststructure
 \pgfplotsarray.code.tex
-\c@pgfplotsarray@tmp=\count420
+\c@pgfplotsarray@tmp=\count422
 )
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststructure
 \pgfplotsmatrix.code.tex)
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/numtable\pgfp
 lotstableshared.code.tex
-\c@pgfplotstable@counta=\count421
+\c@pgfplotstable@counta=\count423
 \t@pgfplotstable@a=\toks63
 )
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststructure
@@ -1436,13 +1450,13 @@ binary.data.code.tex))
 util.verb.code.tex)
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\pgflibra
 rypgfplots.surfshading.code.tex
-\c@pgfplotslibrarysurf@no=\count422
+\c@pgfplotslibrarysurf@no=\count424
 
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/sys\pgflibrar
 ypgfplots.surfshading.pgfsys-xetex.def
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/sys\pgflibrar
 ypgfplots.surfshading.pgfsys-dvipdfmx.def
-\c@pgfplotslibrarysurf@streamlen=\count423
+\c@pgfplotslibrarysurf@streamlen=\count425
 ))))
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfplots
 colormap.code.tex
@@ -1474,13 +1488,13 @@ s.code.tex)
 ons\pgflibrarydecorations.pathmorphing.code.tex))
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\tikzlibr
 arypgfplots.contourlua.code.tex)
-\pgfplots@numplots=\count424
-\pgfplots@xmin@reg=\dimen354
-\pgfplots@xmax@reg=\dimen355
-\pgfplots@ymin@reg=\dimen356
-\pgfplots@ymax@reg=\dimen357
-\pgfplots@zmin@reg=\dimen358
-\pgfplots@zmax@reg=\dimen359
+\pgfplots@numplots=\count426
+\pgfplots@xmin@reg=\dimen356
+\pgfplots@xmax@reg=\dimen357
+\pgfplots@ymin@reg=\dimen358
+\pgfplots@ymax@reg=\dimen359
+\pgfplots@zmin@reg=\dimen360
+\pgfplots@zmax@reg=\dimen361
 )
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz
 /libraries\tikzlibraryplotmarks.code.tex
@@ -1498,7 +1512,7 @@ kzlibraryfillbetween.code.tex
 /libraries\tikzlibraryintersections.code.tex
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibra
 ryintersections.code.tex
-\pgf@intersect@solutions=\count425
+\pgf@intersect@solutions=\count427
 ))
 (C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/pgfcontrib\ti
 kzlibrarydecorations.softclip.code.tex
@@ -1570,7 +1584,7 @@ LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 51.
 LaTeX Font Info:    ... okay on input line 51.
 LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 51.
 LaTeX Font Info:    ... okay on input line 51.
-\c@lstlisting=\count426
+\c@lstlisting=\count428
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: float package is loaded.
 Package caption Info: hyperref package is loaded.
@@ -1582,9 +1596,18 @@ Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
 Package caption Info: threeparttable package is loaded.
 Package caption Info: wrapfig package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring ON on input line 51.
+Package translations Info: no dictionary file `translations-basic-dictionary-mo
+ngolian.trsl' found. on input line 51.
 
-(main.out) (main.out)
+(C:\Users\AZAA\AppData\Local\Programs\MiKTeX\tex/latex/translations/dicts\trans
+lations-basic-dictionary-english.trsl
+File: translations-basic-dictionary-english.trsl (english translation file `tra
+nslations-basic-dictionary')
+)
+Package translations Info: loading dictionary `translations-basic-dictionary' f
+or `english'. on input line 51.
+Package hyperref Info: Link coloring ON on input line 51.
+ (main.out) (main.out)
 \@outlinefile=\write4
 \openout4 = `main.out'.
 
@@ -1664,20 +1687,20 @@ Underfull \hbox (badness 10000) in paragraph at lines 43--45
 [1
 
 ]) (Chapters/TitlePage.tex [1]) (Chapters/Abstract.tex
-Underfull \hbox (badness 10000) in paragraph at lines 20--21
+Underfull \hbox (badness 3930) in paragraph at lines 20--21
 \TU/TimesNewRoman(1)/m/it/10.95 Түлхүүр үгс: \TU/TimesNewRoman(1)/m/n/10.95 мэд
-ээний аппликейшн, персоналжуулалт, React Native, Firebase, RSS feed,
+ээний апп, персоналжуулалт, React Native, Firebase, RSS мэдээний урсгал,
  []
 
 ) [1] [2]
 ------------------------------------------------------------------------------
  Table of Contents
 ------------------------------------------------------------------------------
-(main.toc [3])
+(main.toc)
 \tf@toc=\write5
 \openout5 = `main.toc'.
 
- [4] (Chapters/acrolist.tex) [5
+ [3] [4] (Chapters/acrolist.tex) [5
 
 
 ]
@@ -1702,29 +1725,19 @@ Underfull \hbox (badness 10000) in paragraph at lines 20--21
 
 ] (Chapters/plan.tex
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 12.
+(Font)              <9> on input line 28.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 12.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 12.
-
-Underfull \hbox (badness 3019) in paragraph at lines 54--55
-[]|\TU/TimesNewRoman(1)/m/n/10 Урьдчилсан хамгаалалтын танилцуулга, демонстраци
-йн материалыг
- []
-
-
-Underfull \hbox (badness 1303) in paragraph at lines 60--61
-[]|\TU/TimesNewRoman(1)/m/n/10 Танилцуулгын бүтэц, илтгэлийн текст, асуулт-хари
-ултын бэлтгэлийг
- []
-
+(Font)              <5> on input line 28.
 ) (Chapters/Chapter1_Introduction.tex [1]
 Бүлэг 2.
 [2
 
 ]) (Chapters/Chapter2_Literature.tex [3]
 Бүлэг 3.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10> on input line 27.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <7> on input line 27.
 
 Underfull \hbox (badness 4120) in paragraph at lines 54--55
 []\TU/TimesNewRoman(1)/m/n/10.95 Зөвхөн \TU/TimesNewRoman(1)/b/n/10.95 19% \TU/
@@ -1743,20 +1756,76 @@ Underfull \hbox (badness 1205) in paragraph at lines 94--95
 
 [4
 
-] [5]
+] [5] [6]) (Chapters/Chapter3_Methodology.tex [7]
+Бүлэг 4.
 
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-[6]
-Underfull \hbox (badness 1107) in paragraph at lines 258--259
-[]\TU/TimesNewRoman(1)/b/n/10.95 RSS feed + NLP keyword \TU/TimesNewRoman(1)/m/
-n/10.95 хослол нь мэдээ автоматаар цуглуулж ангилахад үр ашигтай,
+Underfull \hbox (badness 10000) in paragraph at lines 56--57
+[]|\TU/TimesNewRoman(1)/b/n/10 Хэрэгжүүлэлтийн модуль/ший-
  []
 
-[7]) (Chapters/Chapter3_Methodology.tex [8]
-Бүлэг 4.
+
+Underfull \hbox (badness 1107) in paragraph at lines 58--58
+[]|\TU/TimesNewRoman(1)/m/n/10 Хэрэглэгчид хувьчилсан мэдээ-
+ []
+
+
+Underfull \hbox (badness 1596) in paragraph at lines 58--59
+[]|\TU/TimesNewRoman(1)/m/n/10 Мэдээ таталт, эрэмбэлэлт, хэрэг-
+ []
+
+
+Underfull \hbox (badness 6708) in paragraph at lines 60--61
+[]|\TU/TimesNewRoman(1)/m/n/10 Firestore realtime сонсогч, тогт-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 62--63
+[]|\TU/TimesNewRoman(1)/m/n/10 Local queue хадгалалт, холболт
+ []
+
+
+Underfull \hbox (badness 3657) in paragraph at lines 62--63
+\TU/TimesNewRoman(1)/m/n/10 сэргэхэд deferred үйлдлийг retry
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 64--64
+[]|\TU/TimesNewRoman(1)/m/n/10 Хэрэглэгчийн нэвтрэлт,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 64--64
+\TU/TimesNewRoman(1)/m/n/10 role удирдлагыг найдвартай
+ []
+
+
+Underfull \hbox (badness 5260) in paragraph at lines 64--65
+\TU/TimesNewRoman(1)/m/n/10 рэлт, хэрэглэгчийн profile синк,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 66--66
+[]|\TU/TimesNewRoman(1)/m/n/10 Админ түвшинд контентын
+ []
+
+
+Underfull \hbox (badness 4072) in paragraph at lines 66--67
+[]|\TU/TimesNewRoman(1)/m/n/10 Нийтлэл CRUD, RSS импортын
+ []
+
+
+Underfull \hbox (badness 6188) in paragraph at lines 66--67
+\TU/TimesNewRoman(1)/m/n/10 олон стратеги, ангиллын дахин
+ []
+
+[8
+
+] [9]
+File: Pictures/newsap_system_usecase2.pdf Graphic file (type pdf)
+<use Pictures/newsap_system_usecase2.pdf>
+ [10]
 LaTeX Font Info:    Font shape `TU/Consolas(0)/m/n' will be
-(Font)              scaled to size 9.85492pt on input line 59.
+(Font)              scaled to size 9.85492pt on input line 143.
 
 Package fontspec Info: Font family 'Consolas(1)' created for font 'Consolas'
 (fontspec)             with options
@@ -1800,183 +1869,551 @@ Space,Scale=0.9,Script=Cyrillic].
 (fontspec)             \tex_hyphenchar:D \font =-1\scan_stop: 
 
 LaTeX Font Info:    Font shape `TU/Consolas(1)/m/n' will be
-(Font)              scaled to size 9.85492pt on input line 59.
-[9
-
-]
-LaTeX Font Info:    Font shape `TU/Consolas(0)/m/n' will be
-(Font)              scaled to size 8.99994pt on input line 94.
-LaTeX Font Info:    Font shape `TU/Consolas(1)/m/n' will be
-(Font)              scaled to size 8.99994pt on input line 94.
-
-Underfull \hbox (badness 10000) in paragraph at lines 129--129
-[]|\TU/TimesNewRoman(1)/m/n/10 name, email, profileImage,
+(Font)              scaled to size 9.85492pt on input line 143.
+File: Pictures/newsap_usecase_uml.pdf Graphic file (type pdf)
+<use Pictures/newsap_usecase_uml.pdf>
+ [11] [12]
+Underfull \hbox (badness 3108) in paragraph at lines 204--205
+[]|\TU/TimesNewRoman(1)/m/n/10 Хэрэглэгчийн сонирхолтой ангилалд
  []
 
-[10] [11]
-File: Pictures/from_pdf/ss02_article_detail_liked.png Graphic file (type bmp)
-<Pictures/from_pdf/ss02_article_detail_liked.png>
- [12]
-Underfull \hbox (badness 1152) in paragraph at lines 276--277
-\TU/TimesNewRoman(1)/m/n/10.95 үгийн хамааралтай \TU/TimesNewRoman(1)/b/n/10.95
- Recommended news \TU/TimesNewRoman(1)/m/n/10.95 блок автоматаар харагдана. Энэ
- блок нь хэрэглэгчийн
+
+Underfull \hbox (badness 3492) in paragraph at lines 208--209
+[]|\TU/TimesNewRoman(1)/m/n/10 Explicit preference (like)-ийг тусгаж,
  []
 
-File: Pictures/from_pdf/ss01_recommended_feed.png Graphic file (type bmp)
-<Pictures/from_pdf/ss01_recommended_feed.png>
-[13]
-Underfull \hbox (badness 1694) in paragraph at lines 303--304
-[]|\TU/TimesNewRoman(1)/m/n/10.95 Тухайн ангиллаас олон уншсан
+
+Underfull \hbox (badness 2503) in paragraph at lines 214--215
+\TU/TimesNewRoman(1)/m/n/10 гээр бууруулж давхардсан хэрэглээг
  []
 
-File: Pictures/from_pdf/ss07.recommended.png Graphic file (type bmp)
-<Pictures/from_pdf/ss07.recommended.png>
-[14] [15]
-Underfull \hbox (badness 10000) in paragraph at lines 402--403
-[]|\TU/TimesNewRoman(1)/m/n/10 НҮБ, НАТО, хилийн чанад, олон улс, UN, NATO,
+[13] [14] [15] [16]
+Underfull \hbox (badness 10000) in paragraph at lines 369--369
+[]|\TU/TimesNewRoman(1)/b/n/10 Хамгаалалтын
  []
 
-[16]
-File: Pictures/from_pdf/ss03_article_detail_related.png Graphic file (type bmp)
 
-<Pictures/from_pdf/ss03_article_detail_related.png>
+Underfull \hbox (badness 10000) in paragraph at lines 373--373
+[]|\TU/TimesNewRoman(1)/m/n/10 Firestore rules: admin-only
+ []
 
-Underfull \hbox (badness 10000) in paragraph at lines 449--450
-[]\TU/TimesNewRoman(1)/m/n/10.95 Нэг \TU/Consolas(1)/m/n/10.95 start(userId) \T
-U/TimesNewRoman(1)/m/n/10.95 / \TU/Consolas(1)/m/n/10.95 stop() \TU/TimesNewRom
-an(1)/m/n/10.95 API-аар удирдагдах бөгөөд HomeScreen нь
+
+Underfull \hbox (badness 10000) in paragraph at lines 373--373
+\TU/TimesNewRoman(1)/m/n/10 write (articles/categories),
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 373--374
+[]|\TU/TimesNewRoman(1)/m/n/10 Эрхийн зөрчил, дурын write
+ []
+
+
+Underfull \hbox (badness 4699) in paragraph at lines 375--375
+[]|\TU/TimesNewRoman(1)/m/n/10 Expo push receipt шалгалт,
  []
 
 [17]
-File: Pictures/from_pdf/ss05.hereglegcin_nevtrelt.png Graphic file (type bmp)
-<Pictures/from_pdf/ss05.hereglegcin_nevtrelt.png>
-File: Pictures/from_pdf/ss06.helniitohirgoo.png Graphic file (type bmp)
-<Pictures/from_pdf/ss06.helniitohirgoo.png>
- [18] [19]) (Chapters/Chapter4_Results.tex [20]
+LaTeX Font Info:    Font shape `TU/Consolas(0)/m/n' will be
+(Font)              scaled to size 8.99994pt on input line 412.
+LaTeX Font Info:    Font shape `TU/Consolas(1)/m/n' will be
+(Font)              scaled to size 8.99994pt on input line 412.
+
+Underfull \hbox (badness 10000) in paragraph at lines 414--414
+[]|\TU/Consolas(1)/m/n/10 t(language,key) \TU/TimesNewRoman(1)/m/n/10 + англи
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 416--416
+[]|\TU/Consolas(1)/m/n/10 language \TU/TimesNewRoman(1)/m/n/10 талбарыг
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 418--418
+[]|\TU/TimesNewRoman(1)/m/n/10 Header, feed, category,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 439--439
+[]|\TU/TimesNewRoman(1)/m/n/10 Компонент
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 439--439
+[]|\TU/TimesNewRoman(1)/m/n/10 Recommendation оноолт,
+ []
+
+
+Underfull \hbox (badness 1281) in paragraph at lines 439--439
+\TU/TimesNewRoman(1)/m/n/10 ангиллын хөрвүүлэлт, давхардал
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 439--440
+\TU/TimesNewRoman(1)/m/n/10 хил хязгаарын тохиолдолд
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 441--441
+[]|\TU/TimesNewRoman(1)/m/n/10 Auth, Firestore, RSS импорт,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 441--441
+\TU/TimesNewRoman(1)/m/n/10 realtime listener, notification
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 441--442
+[]|\TU/TimesNewRoman(1)/m/n/10 Дэд системүүдийн хооронд
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 443--443
+[]|\TU/TimesNewRoman(1)/m/n/10 Системийн
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 443--443
+\TU/TimesNewRoman(1)/m/n/10 recommendation, admin урсгал,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 443--444
+[]|\TU/TimesNewRoman(1)/m/n/10 Гол хэрэглээний сценарууд
+ []
+
+[18]
+Underfull \hbox (badness 7116) in paragraph at lines 463--463
+[]|\TU/TimesNewRoman(1)/m/n/10 Шинэ контентын урсгал
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 465--466
+[]|\TU/TimesNewRoman(1)/m/n/10 Composite key dedup, import
+ []
+
+
+Underfull \hbox (badness 5548) in paragraph at lines 465--466
+\TU/TimesNewRoman(1)/m/n/10 үеийн алгасалтын лог, дахин
+ []
+
+
+Underfull \hbox (badness 2941) in paragraph at lines 467--468
+[]|\TU/TimesNewRoman(1)/m/n/10 Receipt шалгалт, invalid token
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 469--469
+[]|\TU/TimesNewRoman(1)/m/n/10 Offline үйлдэл
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 469--470
+[]|\TU/TimesNewRoman(1)/m/n/10 Queue flush backoff, retry
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 469--470
+\TU/TimesNewRoman(1)/m/n/10 counter, merge timestamp
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 471--471
+[]|\TU/TimesNewRoman(1)/m/n/10 Recommendation
+ []
+
+
+Underfull \hbox (badness 1533) in paragraph at lines 471--471
+[]|\TU/TimesNewRoman(1)/m/n/10 Нэг төрлийн контент да-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 471--472
+[]|\TU/TimesNewRoman(1)/m/n/10 Weight cap, recency factor,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 471--472
+\TU/TimesNewRoman(1)/m/n/10 read-penalty, давтамжийн
+ []
+
+
+Underfull \hbox (badness 1158) in paragraph at lines 477--478
+\TU/TimesNewRoman(1)/m/n/10.95 RSS тасалдал болон push token асуудлыг productio
+n лог дээр “severity-high” ангиллаар хянаж,
+ []
+
+) (Chapters/Chapter4_Results.tex [19]
 Бүлэг 5.
 File: Pictures/from_pdf/newsap_project_structure_v2.pdf Graphic file (type pdf)
 
 <use Pictures/from_pdf/newsap_project_structure_v2.pdf>
-[21
+[20
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 112--113
+Underfull \hbox (badness 4621) in paragraph at lines 94--95
+[]|\TU/TimesNewRoman(1)/m/n/10 бодит цагийн шинэч-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 104--105
 []|\TU/TimesNewRoman(1)/m/n/10 Read + liked
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 112--113
+Underfull \hbox (badness 10000) in paragraph at lines 104--105
 \TU/TimesNewRoman(1)/m/n/10 түүхийн score-аар
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 118--119
+Underfull \hbox (badness 10000) in paragraph at lines 110--111
 []|\TU/TimesNewRoman(1)/m/n/10 Foreground +
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 128--129
+Underfull \hbox (badness 10000) in paragraph at lines 120--121
 []|\TU/TimesNewRoman(1)/m/n/10 Ижил ангилал/ойрол-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 128--129
+Underfull \hbox (badness 10000) in paragraph at lines 120--121
 \TU/TimesNewRoman(1)/m/n/10 цоо контент санал
  []
 
 
-Underfull \hbox (badness 4886) in paragraph at lines 130--131
+Underfull \hbox (badness 4886) in paragraph at lines 122--123
 []|\TU/TimesNewRoman(1)/m/n/10 “X минут/цагийн өм-
  []
 
 
-Underfull \hbox (badness 2980) in paragraph at lines 132--133
+Underfull \hbox (badness 2980) in paragraph at lines 124--125
 []|\TU/TimesNewRoman(1)/m/n/10 Тухайн өдрөөс өмнөх
  []
 
 
-Underfull \hbox (badness 6542) in paragraph at lines 132--133
+Underfull \hbox (badness 6542) in paragraph at lines 124--125
 \TU/TimesNewRoman(1)/m/n/10 мэдээнд стандарт ог-
  []
 
-[22] [23]
-Underfull \hbox (badness 1005) in paragraph at lines 224--225
+[21] [22]
+Underfull \hbox (badness 1005) in paragraph at lines 270--271
 []\TU/TimesNewRoman(1)/m/n/10.95 Спорт, Технологийн ангиллын нарийвчлал хамгийн
  өндөр (93–96%) — учир нь тухайн
  []
 
 
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-[24]
-Underfull \hbox (badness 10000) in paragraph at lines 297--298
+Underfull \hbox (badness 10000) in paragraph at lines 291--292
 []|\TU/Consolas(1)/m/n/10 ensureBestImage() \TU/TimesNewRoman(1)/m/n/10 — og:im
 age
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 303--303
+Underfull \hbox (badness 10000) in paragraph at lines 297--297
 []|\TU/TimesNewRoman(1)/m/n/10 Google Sign-In
  []
 
-
-Underfull \hbox (badness 4193) in paragraph at lines 324--324
-[]|\TU/TimesNewRoman(1)/m/n/10.95 Hybrid recommendation алгоритм бо-
+[23]) (Chapters/Chapter5_Conclusion.tex [24] [25]) (Chapters/Bibliography.tex
+[26]
+Underfull \hbox (badness 10000) in paragraph at lines 35--36
+[]\TU/TimesNewRoman(1)/m/n/10.95 Google. \TU/TimesNewRoman(1)/b/n/10.95 (2025a)
+\TU/TimesNewRoman(1)/m/n/10.95 . \TU/TimesNewRoman(1)/m/it/10.95 Firebase Cloud
+ Messaging\TU/TimesNewRoman(1)/m/n/10.95 . URL: [][]$[][][][][] [] [] [] [][][]
+[][][][][] [] [][][][][][] [] [][][] [] [][][][] []
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 326--326
-[]|\TU/TimesNewRoman(1)/m/n/10.95 Бүрэн ажиллагаатай мобайл
- []
-
-) (Chapters/Chapter5_Conclusion.tex [25]
-Бүлэг 6.
-
-Underfull \hbox (badness 1406) in paragraph at lines 17--18
-[]\TU/TimesNewRoman(1)/m/n/10.95 Content-based filtering болон history-based ал
-горитмуудын хослол ашиглан хэрэглэгч бүрт
- []
-
-[26
-
-]) (Chapters/Bibliography.tex (main.bbl [27]
-Underfull \hbox (badness 7151) in paragraph at lines 15--19
-[]\TU/TimesNewRoman(1)/m/n/10.95 DataReportal.  Digital 2025: Mongolia, 2025.  
-URL [][]$[][][][][] [] [] [] [][][][][][][][][][][][] [] [][][] [] [][][][][][]
-[] []
+Underfull \hbox (badness 10000) in paragraph at lines 41--42
+[]\TU/TimesNewRoman(1)/m/n/10.95 Google. \TU/TimesNewRoman(1)/b/n/10.95 (2025c)
+\TU/TimesNewRoman(1)/m/n/10.95 . \TU/TimesNewRoman(1)/m/it/10.95 Cloud Firestor
+e Documentation\TU/TimesNewRoman(1)/m/n/10.95 . URL: [][]$[][][][][] [] [] [] [
+][][][][][][][] [] [][][][][][] [] [][][] [] [][][][] []
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 27--30
-[]\TU/TimesNewRoman(1)/m/n/10.95 Google.  Firebase cloud messaging, 2025a.  URL
- [][]$[][][][][] [] [] [] [][][][][][][][] [] [][][][][][] [] [][][] [] [][][][
-] []
+Underfull \hbox (badness 1694) in paragraph at lines 68--69
+\TU/TimesNewRoman(1)/m/n/10.95 оны 3 сар. URL: [][]$[][][][][] [] [] [] [][][][
+][][][][][][][][][][][][] [] [][][][][][][][] [] [][] [] [][] [] [][] [] [][][]
+[][][][][][][][][][][][][][][][][][] []
  []
 
-)) (Chapters/appendix.tex [28
+) (Chapters/Talarhal.tex [27
+
+]) [28
+
+] (Chapters/Tovchlol.tex
+Underfull \hbox (badness 10000) in paragraph at lines 32--33
+[]\TU/TimesNewRoman(1)/m/n/10.95 Энэхүү судалгааны онолын суурь
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 32--33
+\TU/TimesNewRoman(1)/m/n/10.95 нь персоналжуулсан мэдээллийн систем,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 32--33
+\TU/TimesNewRoman(1)/m/n/10.95 хэрэглэгддэг. Content-based нь нийтлэлийн
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 36--37
+[]\TU/TimesNewRoman(1)/m/n/10.95 Одоогийн түвшний шинжилгээгээр
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 36--37
+\TU/TimesNewRoman(1)/m/n/10.95 шаардлагатай. Гуравдугаарт, хэрэглэгчдийн
+ []
+
+
+Underfull \hbox (badness 6125) in paragraph at lines 36--37
+\TU/TimesNewRoman(1)/m/n/10.95 хэрэглээ тасралтгүй биш тул ”түр унтраад
+ []
+
+
+Overfull \hbox (6.2047pt too wide) in paragraph at lines 42--42
+[]|\TU/TimesNewRoman(1)/b/n/10 Хандлага| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 42--43
+[]|\TU/TimesNewRoman(1)/b/n/10 NEWSAP-д
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 42--43
+\TU/TimesNewRoman(1)/b/n/10 хэрэгжүүлсэн
+ []
+
+
+Overfull \hbox (2.51329pt too wide) in paragraph at lines 44--44
+[]|\TU/TimesNewRoman(1)/m/n/10 Агуулгад
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 44--44
+\TU/TimesNewRoman(1)/m/n/10 суурил-
+ []
+
+
+Overfull \hbox (4.79736pt too wide) in paragraph at lines 44--44
+[]|\TU/TimesNewRoman(1)/m/n/10 Тайлбарлахад
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 44--44
+\TU/TimesNewRoman(1)/m/n/10 ойлгомж-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 44--44
+\TU/TimesNewRoman(1)/m/n/10 той, шинэ
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 44--44
+\TU/TimesNewRoman(1)/m/n/10 контентод
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 44--44
+\TU/TimesNewRoman(1)/m/n/10 хурдан
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 44--45
+[]|\TU/TimesNewRoman(1)/m/n/10 Ангилал,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 44--45
+\TU/TimesNewRoman(1)/m/n/10 түлхүүр
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 44--45
+\TU/TimesNewRoman(1)/m/n/10 үг, сэдэвт
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 44--45
+\TU/TimesNewRoman(1)/m/n/10 суурилсан
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 46--46
+[]|\TU/TimesNewRoman(1)/m/n/10 Хамтын
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 46--46
+\TU/TimesNewRoman(1)/m/n/10 шүүл-
+ []
+
+
+Underfull \hbox (badness 6526) in paragraph at lines 46--46
+\TU/TimesNewRoman(1)/m/n/10 маарал гар-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 46--47
+[]|\TU/TimesNewRoman(1)/m/n/10 Дараагийн
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 46--47
+\TU/TimesNewRoman(1)/m/n/10 шатанд нэмэх
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 46--47
+\TU/TimesNewRoman(1)/m/n/10 суурь өгөгдөл
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 48--48
+\TU/TimesNewRoman(1)/m/n/10 зүйлийг
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 48--48
+\TU/TimesNewRoman(1)/m/n/10 тэнцвэр-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 48--48
+\TU/TimesNewRoman(1)/m/n/10 жүүлдэг,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 48--48
+\TU/TimesNewRoman(1)/m/n/10 бодит
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 48--48
+\TU/TimesNewRoman(1)/m/n/10 хэрэглээнд
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 48--49
+[]|\TU/TimesNewRoman(1)/m/n/10 Үндсэн
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 48--49
+\TU/TimesNewRoman(1)/m/n/10 recommendation
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 48--49
+\TU/TimesNewRoman(1)/m/n/10 хөдөлгүүр
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 48--49
+\TU/TimesNewRoman(1)/m/n/10 болгон
+ []
+
+[29
 
 ]
-Хавсралт A.
-) (Chapters/Talarhal.tex [29
+Underfull \hbox (badness 5490) in paragraph at lines 61--62
+[]\TU/TimesNewRoman(1)/m/n/10.95 Мөн өгөгдлийн урсгалын тогтвортой
+ []
 
-]) [30
 
-] (main.aux)
+Underfull \hbox (badness 10000) in paragraph at lines 61--62
+\TU/TimesNewRoman(1)/m/n/10.95 байдлыг хангах зорилгоор realtime listener,
+ []
+
+
+Underfull \hbox (badness 7540) in paragraph at lines 61--62
+\TU/TimesNewRoman(1)/m/n/10.95 механизмуудыг арга зүйн түвшинд нэгтгэн
+ []
+
+[30]
+Underfull \hbox (badness 5817) in paragraph at lines 87--88
+[]\TU/TimesNewRoman(1)/m/n/10.95 Найдвартай ажиллагааны туршилтаар
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 89--90
+[]\TU/TimesNewRoman(1)/m/n/10.95 Үр дүнгийн нэгтгэлээс харахад
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 92--93
+[]\TU/TimesNewRoman(1)/m/n/10.95 Персоналжуулсан recommendation-оор
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 96--97
+[]\TU/TimesNewRoman(1)/m/n/10.95 Гэсэн хэдий ч цаашдын судалгаанд
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 106--107
+[][]$[][][][][] [] [] [] [][][][][][][][][][][][] [] [][][] [] [][][][][][][] [
+]
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 106--107
+[][][][][][][][][][][][][][][][][][][][][][][]$[][]\TU/TimesNewRoman(1)/m/n/10.
+95 . Accessed:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 112--113
+[][]$[][][][][] [] [] [] [][][][][][][][] [] [][][][][][] [] [][][] [] [][][][]
+ []
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 115--116
+[][]$[][][][][] [] [] [] [][][][][][][][] [] [][][][][][] [] [][][] [] [][][][]
+$[][]\TU/TimesNewRoman(1)/m/n/10.95 .
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 118--119
+[]\TU/TimesNewRoman(1)/m/n/10.95 International Republican Institute. \TU/TimesN
+ewRoman(1)/m/it/10.95 Media
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 124--125
+\TU/TimesNewRoman(1)/m/n/10.95 Semeraro. \TU/TimesNewRoman(1)/m/it/10.95 Conten
+t-based recommender
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 124--125
+\TU/TimesNewRoman(1)/m/it/10.95 Recommender Systems Handbook\TU/TimesNewRoman(1
+)/m/n/10.95 , pp.
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 130--131
+[]\TU/TimesNewRoman(1)/m/n/10.95 Francesco Ricci, Lior Rokach, and Bracha
+ []
+
+[31]) (main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 728EC27049D8C1B8410D3A65DA8D2660;13942.
+(rerunfilecheck)             Checksum: 8F2428134FB31D1E52FCD22F3F5754A2;11103.
  ) 
 Here is how much of TeX's memory you used:
- 46078 strings out of 405704
- 1088039 string characters out of 5528220
- 1661885 words of memory out of 5000000
- 71250 multiletter control sequences out of 15000+600000
- 651405 words of font info for 154 fonts, out of 8000000 for 9000
+ 47375 strings out of 405704
+ 1122514 string characters out of 5528220
+ 1677820 words of memory out of 5000000
+ 72535 multiletter control sequences out of 15000+600000
+ 655600 words of font info for 162 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 87i,16n,93p,801b,1231s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 88i,16n,94p,836b,1205s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.pdf (39 pages).
+Output written on main.xdv (40 pages, 821772 bytes).

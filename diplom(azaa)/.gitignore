@@ -1,0 +1,28 @@
+# LaTeX intermediate files
+*.aux
+*.log
+*.toc
+*.out
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.lof
+*.lot
+_build/
+_texput.log
+
+# Build outputs
+*.pdf
+*.dvi
+*.ps
+
+# Local reports and temporary compile outputs
+compile*.txt
+pass2.txt
+miktex_report.txt
+pdf_p12_20.txt
+
+# Editor settings
+.vscode/

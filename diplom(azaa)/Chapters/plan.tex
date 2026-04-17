@@ -1,14 +1,30 @@
 \refstepcounter{chapter}
-\addcontentsline{toc}{chapter}{Ажлын төлөвлөгөө}
+\addcontentsline{toc}{chapter}{\numberline{\thechapter}Ажлын төлөвлөгөө}
 \setcounter{table}{0}
 
-\begin{table}[H]
-\centering
-\small
-\caption{Төгсөлтийн судалгааны ажлын гүйцэтгэлийн хуваарь}
-\setlength{\tabcolsep}{4pt}
+\noindent\textbf{\large \thechapter. Ажлын төлөвлөгөө}
+
+\vspace{0.25cm}
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Оюутны нэр:} \authorsname
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\raggedleft
+\textbf{Удирдагч багшийн нэр:} \supervisorname
+\end{minipage}
+
+\vspace{0.12cm}
+\noindent\textbf{Судалгааны ажлын сэдэв:} \titlename
+
+\vspace{0.2cm}
+
+\noindent\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
 \renewcommand{\arraystretch}{1.0}
-\begin{adjustbox}{max totalsize={\textwidth}{0.95\textheight},center}
+\begin{adjustbox}{max totalsize={\textwidth}{0.72\textheight},center}
 \begin{tabular}{|c|c|p{10.8cm}|}
 \hline
 \textbf{Сар} & \textbf{Долоо хоног} & \textbf{Төлөвлөгөө} \\
@@ -65,7 +81,7 @@
 \cline{2-3}
 & 2 & Танилцуулгын дизайн, агуулгыг зөвлөмжийн дагуу сайжруулах \\
 \cline{2-3}
-& 3 & Комиссын саналын дагуу туршилтын тайлбар, дүгнэлтийн хэсгийг нарийвчлах \\
+& 3 & Удирдагч багшийн саналын дагуу туршилтын тайлбар, дүгнэлтийн хэсгийг нарийвчлах \\
 \cline{2-3}
 & 4 & ТСА урьдчилсан хамгаалалт \\
 \hline
@@ -81,6 +97,22 @@
 \end{adjustbox}
 \renewcommand{\arraystretch}{1.0}
 \setlength{\tabcolsep}{6pt}
-\end{table}
+\end{center}
 
-\vspace{0.2cm}
+\vspace{0.3cm}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Удирдагч багш}
+
+\textbf{Гүйцэтгэсэн оюутан}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\raggedleft
+/\supervisorname, магистр/
+
+/\studentID, \authorsname/
+\end{minipage}
+
+\vspace{0.05cm}

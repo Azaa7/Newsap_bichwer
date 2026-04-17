@@ -1,4 +1,73 @@
 \renewcommand{\bibname}{Ном зүй}
 \addtotoc{Ном зүй}
-\bibliographystyle{plainnat}
-\bibliography{references}
+
+% Keep BibTeX command flow healthy (writes \bibstyle / \bibdata into .aux).
+\makeatletter
+\immediate\write\@auxout{\string\bibstyle{plainnat}}
+\immediate\write\@auxout{\string\bibdata{references}}
+\makeatother
+
+\makeatletter
+\renewcommand{\@biblabel}[1]{(#1)}
+\makeatother
+
+\setlength{\bibhang}{1.25cm}
+\setlength{\bibsep}{4pt}
+
+\begin{thebibliography}{99}
+
+\bibitem[Aggarwal(2016)]{aggarwal2016}
+Aggarwal, C.~C. \textbf{(2016)}. \textit{Recommender Systems: The Textbook}. Cham: Springer.
+
+\bibitem[Burke(2018)]{hybrid2018}
+Burke, R. \textbf{(2018)}. \textit{Hybrid Recommender Systems: Survey and Experiments}. User Modeling and User-Adapted Interaction, 12(4), 331--370.
+
+\bibitem[DataReportal(2025)]{datareportal2025}
+DataReportal. \textbf{(2025)}. \textit{Digital 2025: Mongolia}. Мэдээллийг авсан: 2025 оны 3 сар. URL: \url{https://datareportal.com/reports/digital-2025-mongolia}.
+
+\bibitem[Expo(2025)]{expo}
+Expo. \textbf{(2025)}. \textit{Expo Documentation}. Мэдээллийг авсан: 2025 он. URL: \url{https://docs.expo.dev}.
+
+\bibitem[{Globe International}(2024)]{globe2024}
+Globe International. \textbf{(2024)}. \textit{Fake News in Mongolia: A Growing Concern}. Ulaanbaatar: Globe International Center.
+
+\bibitem[Google(2025a)]{fcm}
+Google. \textbf{(2025a)}. \textit{Firebase Cloud Messaging}. URL: \url{https://firebase.google.com/docs/cloud-messaging}.
+
+\bibitem[Google(2025b)]{firebase}
+Google. \textbf{(2025b)}. \textit{Firebase Documentation}. Мэдээллийг авсан: 2025 он. URL: \url{https://firebase.google.com/docs}.
+
+\bibitem[Google(2025c)]{firestore}
+Google. \textbf{(2025c)}. \textit{Cloud Firestore Documentation}. URL: \url{https://firebase.google.com/docs/firestore}.
+
+\bibitem[Hevner et~al.(2004)]{hevner2004}
+Hevner, A.~R., March, S.~T., Park, J., \& Ram, S. \textbf{(2004)}. \textit{Design Science in Information Systems Research}. MIS Quarterly, 28(1), 75--105.
+
+\bibitem[{International Republican Institute}(2024)]{iri2024}
+International Republican Institute. \textbf{(2024)}. \textit{Media Consumption in Mongolia}. Washington, D.C.: IRI.
+
+\bibitem[Koren and Bell(2019)]{collaborative2019}
+Koren, Y., \& Bell, R. \textbf{(2019)}. \textit{Advances in Collaborative Filtering}. In F. Ricci, L. Rokach, \& B. Shapira (Eds.), \textit{Recommender Systems Handbook} (pp. 77--118). Cham: Springer.
+
+\bibitem[Lops et~al.(2020)]{contentbased2020}
+Lops, P., de Gemmis, M., \& Semeraro, G. \textbf{(2020)}. \textit{Content-based Recommender Systems: State of the Art and Trends}. In \textit{Recommender Systems Handbook} (pp. 73--105). Cham: Springer.
+
+\bibitem[Meta(2025)]{reactnative}
+Meta. \textbf{(2025)}. \textit{React Native: Learn once, write anywhere}. Мэдээллийг авсан: 2025 он. URL: \url{https://reactnative.dev}.
+
+\bibitem[{\foreignlanguage{mongolian}{Үндэсний Статистикийн Хороо}}(2024)]{nso2024}
+\foreignlanguage{mongolian}{\textbf{Үндэсний Статистикийн Хороо}}. \textbf{(2024)}. \textit{Монгол Улсын статистикийн мэдээлэл 2024}. Улаанбаатар хот.
+
+\bibitem[Peffers et~al.(2007)]{peffers2007}
+Peffers, K., Tuunanen, T., Rothenberger, M.~A., \& Chatterjee, S. \textbf{(2007)}. \textit{A Design Science Research Methodology for Information Systems Research}. Journal of Management Information Systems, 24(3), 45--77.
+
+\bibitem[{Pew Research Center}(2023)]{pew2023}
+Pew Research Center. \textbf{(2023)}. \textit{News Apps Worldwide: Usage and Trends}. Pew Research Reports.
+
+\bibitem[{Reuters Institute for the Study of Journalism}(2024)]{reuters2024}
+Reuters Institute for the Study of Journalism. \textbf{(2024)}. \textit{Digital News Report 2024}. Мэдээллийг авсан: 2025 оны 3 сар. URL: \url{https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2024}.
+
+\bibitem[Ricci et~al.(2015)]{ricci2015}
+Ricci, F., Rokach, L., \& Shapira, B. \textbf{(2015)}. \textit{Recommender Systems Handbook} (2nd ed.). Cham: Springer.
+
+\end{thebibliography}

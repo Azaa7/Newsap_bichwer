@@ -1,9 +1,14 @@
-\begin{thebibliography}{13}
+\begin{thebibliography}{18}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Aggarwal(2016)]{aggarwal2016}
+Charu~C. Aggarwal.
+\newblock \emph{Recommender Systems: The Textbook}.
+\newblock Springer, 2016.
 
 \bibitem[Burke(2018)]{hybrid2018}
 Robin Burke.
@@ -23,6 +28,10 @@ Expo.
 \newblock URL \url{https://docs.expo.dev}.
 \newblock Accessed: 2025.
 
+\bibitem[{Globe International}(2024)]{globe2024}
+{Globe International}.
+\newblock Fake news in mongolia: A growing concern, 2024.
+
 \bibitem[Google(2025{\natexlab{a}})]{fcm}
 Google.
 \newblock Firebase cloud messaging, 2025{\natexlab{a}}.
@@ -33,6 +42,11 @@ Google.
 \newblock Firebase documentation, 2025{\natexlab{b}}.
 \newblock URL \url{https://firebase.google.com/docs}.
 \newblock Accessed: 2025.
+
+\bibitem[Google(2025{\natexlab{c}})]{firestore}
+Google.
+\newblock Cloud firestore documentation, 2025{\natexlab{c}}.
+\newblock URL \url{https://firebase.google.com/docs/firestore}.
 
 \bibitem[Hevner et~al.(2004)Hevner, March, Park, and Ram]{hevner2004}
 Alan~R. Hevner, Salvatore~T. March, Jinsoo Park, and Sudha Ram.
@@ -66,6 +80,18 @@ Ken Peffers, Tuure Tuunanen, Marcus~A. Rothenberger, and Samir Chatterjee.
   research.
 \newblock \emph{Journal of Management Information Systems}, 24\penalty0
   (3):\penalty0 45--77, 2007.
+
+\bibitem[{Pew Research Center}(2023)]{pew2023}
+{Pew Research Center}.
+\newblock News apps worldwide: Usage and trends.
+\newblock \emph{Pew Research Reports}, 2023.
+
+\bibitem[{Reuters Institute for the Study of Journalism}(2024)]{reuters2024}
+{Reuters Institute for the Study of Journalism}.
+\newblock Digital news report 2024, 2024.
+\newblock URL
+  \url{https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2024}.
+\newblock Accessed: March 2025.
 
 \bibitem[Ricci et~al.(2015)Ricci, Rokach, and Shapira]{ricci2015}
 Francesco Ricci, Lior Rokach, and Bracha Shapira.
