@@ -1,0 +1,1261 @@
+﻿\chapter{Судалгааны арга зүй}
+\label{ch:methodology}
+
+Энэ бүлэгт судалгааны ажлын арга зүйг дэлгэрэнгүй тайлбарлана. Эхлээд судалгааны ерөнхий арга барилыг тодорхойлж, дараа нь системийн бүтэц, өгөгдлийн бэлтгэл, AI загварын архитектур, дохио үүсгэх механизм, MetaTrader 5 дээрх түүхэн өгөгдөл дээрх системийн туршилт (backtesting), серверийн болон мобайл аппликейшний хөгжүүлэлт, мөн үнэлгээний шалгуур үзүүлэлтүүдийг хамарна.
+
+%% ============================================================
+%% 3.1 Судалгааны арга барил
+%% ============================================================
+\section{Судалгааны арга барил}
+
+Энэхүү судалгаа нь \textbf{дизайн шинжлэх ухаан} (design science research -- DSR) \cite{hevner2004} арга зүйд суурилсан. DSR нь бодит асуудлыг шийдвэрлэхэд чиглэсэн цоо шинэ артефакт (систем, загвар, бүтээгдэхүүн) бүтээж, түүний ашиг тусыг туршилтаар баталгаажуулдаг \cite{peffers2007}. Энэ судалгааны хувьд DSR-ийн дараахь гурван үндсэн зарчмыг баримтлав:
+
+\begin{enumerate}
+    \item \textbf{Артефакт бүтээх}: Санхүүгийн зах зээлийн таамаглалын үр дүн үүсгэж, мобайл аппликейшнаар дамжуулан хэрэглэгчид хүргэх цогц систем хөгжүүлэх
+    \item \textbf{Асуудалд чиглэсэн}: Жижиг арилжаачдын мэдээлэл дутмаг, мэргэжлийн дүн шинжилгээний хүртээмж бага байдлыг шийдвэрлэх
+    \item \textbf{Туршилтаар баталгаажуулах}: MetaTrader 5 Strategy Tester-ийн бодит зах зээлийн нөхцөлд (спрэд буюу spread, гулсалт буюу slippage) түүхэн өгөгдөл дээрх системийн туршилт (backtesting) хийж, системийн ашигт ажиллагааг шинжлэх ухааны аргаар үнэлэх
+\end{enumerate}
+
+Судалгааны процесс нь \textbf{давталтат хөгжүүлэлт} (iterative development) загвараар явагдсан. Үе шат бүрд загварын гүйцэтгэлийг хэмжиж, сул талыг тодорхойлон, дараагийн хувилбарт засварлах мөчлөгийг 7 удаа давтсан. Энэхүү давталтат арга барил нь нэг удаагийн шугаман хөгжүүлэлтээс ялгаатай нь системийн чанарыг алхам алхмаар сайжруулах боломжийг олгосон. \fref{fig:iterative_cycle} нь мөчлөгийн ерөнхий логикийг, \fref{fig:dev_workflow} нь 7 үе шатны дэлгэрэнгүй өөрчлөлтийг тус тус харуулна.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    phasebox/.style={rectangle, rounded corners=7pt, draw=gray!60, line width=1pt,
+                 minimum width=3.7cm, minimum height=1.2cm,
+                 align=center, font=\small\bfseries},
+    flow/.style={-{Stealth[length=2.8mm,width=2.2mm]}, line width=1.2pt, draw=black},
+    note/.style={font=\scriptsize, align=center, text=black},
+    centerbox/.style={circle, draw=gray!55, fill=gray!10, minimum size=1.8cm,
+                      align=center, font=\small\bfseries}
+]
+
+\node[phasebox, fill=blue!12, draw=blue!55]      (build)   at (0, 2.6)   {Бүтээх\\{\scriptsize Загварын шинэ хувилбар}};
+\node[phasebox, fill=orange!14, draw=orange!60]  (eval)    at (-4.1, -0.8) {Үнэлэх\\{\scriptsize KPI болон backtesting}};
+\node[phasebox, fill=green!13, draw=green!55]    (improve) at (4.1, -0.8)  {Сайжруулах\\{\scriptsize Сул талыг засварлах}};
+
+\node[centerbox] (iter) at (0, 0.60) {7\\давталт};
+
+\draw[flow] (build.south west) -- node[left, note, yshift=2pt] {гүйцэтгэлийн\\шалгалт} (eval.north);
+\draw[flow] (improve.north) -- node[right, note, yshift=2pt] {дараагийн\\хувилбар} (build.south east);
+\draw[flow] (eval.east) -- node[below, note, yshift=-1pt] {сайжруулалтын\\төлөвлөгөө} (improve.west);
+
+\end{tikzpicture}
+\caption{Давталтат хөгжүүлэлтийн мөчлөгийн хураангуй (7 давталт)}
+\label{fig:iterative_cycle}
+\end{figure}
+
+%% ============================================================
+%% 3.2 Системийн ерөнхий бүтэц
+%% ============================================================
+\section{Системийн ерөнхий бүтэц}
+
+\fref{fig:concept_overview} нь системийн үндсэн санааг товч харуулав: санхүүгийн зах зээлийн өгөгдлийг автоматаар дүн шинжилгээ хийж, AI загвараар таамаглалын үр дүн үүсгэн, хэрэглэгчийн утасны аппликейшнд хүргэнэ.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  cbox/.style={
+    rectangle, draw, rounded corners=10pt,
+    minimum width=6cm, minimum height=3cm,
+    align=center, line width=1.5pt,
+    font=\Huge, text width=5.5cm
+  },
+  arr/.style={-{Stealth[length=8mm,width=5mm]}, line width=3pt}
+]
+
+\node[cbox, fill=blue!10, draw=blue!45] (d1) at (0, 0)
+    {Санхүүгийн зах зээлийн өгөгдөл};
+\node[cbox, fill=green!10, draw=green!45] (d2) at (8, 0)
+    {AI Загвар\\сургалт};
+
+\node[cbox, fill=orange!12, draw=orange!50] (d3) at (16, 0)
+    {\textcolor{green!50!black}{BUY} /
+     \textcolor{red!60!black}{SELL} /
+     HOLD};
+
+\node[cbox, fill=purple!10, draw=purple!45] (d4) at (24, 0)
+    {Мобайл Апп};
+
+\node[cbox, fill=gray!10, draw=gray!45] (d5) at (32, 0)
+    {Трейдер};
+
+\draw[arr, blue!55]   (d1.east) -- (d2.west);
+\draw[arr, green!55]  (d2.east) -- (d3.west);
+\draw[arr, orange!60] (d3.east) -- (d4.west);
+\draw[arr, gray!55]   (d4.east) -- (d5.west);
+
+\end{tikzpicture}%
+}
+\caption{Системийн үндсэн ойлголт -- өгөгдлөөс трейдер хүртэлх урсгал}
+\label{fig:concept_overview}
+\end{figure}
+
+Хөгжүүлсэн систем нь гурван үндсэн хэсгээс бүрдэнэ: (1) машин сургалтын хэсэг, (2) серверийн хэсэг (backend), (3) харагдах хэсэг (frontend). \fref{fig:system_architecture} нь энэ бүтцийг харуулав.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    layer/.style={rectangle, draw, rounded corners=8pt, line width=1pt,
+                  minimum width=9cm, minimum height=1.6cm,
+                  align=center, font=\small\bfseries},
+    arrow/.style={-{Stealth[length=2.5mm, width=2mm]}, line width=1.2pt}
+]
+
+\node[layer, fill=blue!10,   draw=blue!45]   (ml)      at (0, 5)   {Машин сургалт (machine learning)-ын давхарга\\{\scriptsize\normalfont Сургалт · Таамаглал · Ансамбль}};
+\node[layer, fill=orange!10, draw=orange!45] (backend) at (0, 2.5) {Серверийн хэсэг (backend)\\{\scriptsize\normalfont Өгөгдөл боловсруулах · API · Өгөгдөл хадгалалт}};
+\node[layer, fill=purple!10, draw=purple!45] (mobile)  at (0, 0)   {Харагдах хэсэг (frontend)\\{\scriptsize\normalfont Хэрэглэгчийн интерфэйс · Ханш · Дохио · Мэдээ}};
+
+\draw[arrow, blue!50]   (ml.south)      -- (backend.north);
+\draw[arrow, orange!50] (backend.south) -- (mobile.north);
+
+\end{tikzpicture}
+\caption{Системийн гурван давхаргат бүтэц}
+\label{fig:system_architecture}
+\end{figure}
+
+Системийн ажиллах зарчим дараах байдалтай:
+\begin{enumerate}
+    \item \textbf{Машин сургалт (machine learning)-ын давхарга}: MetaTrader 5-аас татсан 10 жилийн түүхэн өгөгдлөөр 3 GBDT загварыг сургаж, зөөлөн санал хураалт (soft voting) ансамблиар нэгтгэн итгэлцлийн (confidence) утга тооцно. Тохируулга (calibration)-ийг сүлжээнээс гадуурх (offline) үнэлгээнд ашиглаж, бодит ажиллах орчин (production runtime) дээр ансамблийн шууд магадлалыг хэрэглэнэ
+    \item \textbf{Серверийн хэсэг (backend)}: Бодит цагийн мэдээллийг нэгтгэн боловсруулж, загварын дүгнэлт дээр суурилсан дохиог хадгалж, API-гаар хэрэглэгчдэд түгээнэ
+    \item \textbf{Харагдах хэсэг (frontend)}: Серверийн хэсэг (backend)-тэй холбогдож ханш, дохио, мэдээг хэрэглэгчдэд ойлгомжтой байдлаар харуулна
+\end{enumerate}
+
+%% ============================================================
+%% 3.2 Өгөгдлийн урсгалын диаграмм
+%% ============================================================
+\section{Өгөгдлийн урсгал}
+
+Системд өгөгдөл хэрхэн урсаж, боловсруулагддагийг \fref{fig:data_flow} харуулав. Гадаад эх сурвалжаас (MetaTrader 5, Yahoo Finance, TradingView, AlphaVantage) өгөгдөл орж ирэн, серверийн хэсэг (backend) дээр боловсруулагдаж, эцэст нь харагдах хэсэг (frontend)-ээр дамжин хэрэглэгчдэд хүрнэ.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{
+\begin{tikzpicture}[
+    src/.style ={rectangle, rounded corners=8pt, draw=blue!65,   fill=blue!8,
+                 line width=1.5pt, minimum width=4cm, minimum height=1.3cm,
+                 align=center, font=\large\bfseries},
+    proc/.style={rectangle, rounded corners=8pt, draw=green!65,  fill=green!8,
+                 line width=1.5pt, minimum width=4cm, minimum height=1.3cm,
+                 align=center, font=\large\bfseries},
+    stor/.style={rectangle, rounded corners=10pt, draw=orange!75, fill=orange!8,
+                 line width=2pt, minimum width=3.8cm, minimum height=6cm,
+                 align=center, font=\large\bfseries},
+    dest/.style={rectangle, rounded corners=8pt, draw=purple!65, fill=purple!8,
+                 line width=1.5pt, minimum width=4cm, minimum height=1.3cm,
+                 align=center, font=\large\bfseries},
+    A/.style={-{Stealth[length=4.5mm,width=3.5mm]}, line width=1.6pt},
+    L/.style={font=\normalsize\bfseries, text=black, fill=white, inner sep=2pt, align=center},
+]
+
+\node[src]  (mt5)    at ( 0,  6)   {MetaTrader 5};
+\node[src]  (yf)     at ( 0,  4)   {Yahoo Finance};
+\node[src]  (av)     at ( 0,  1.5) {AlphaVantage};
+\node[src]  (tv)     at ( 0,  0)   {TradingView};
+
+\node[proc] (feat)   at ( 6,  6)   {Шинж чанар (feature)};
+\node[proc] (gbdt)   at ( 6,  4)   {GBDT};
+\node[proc] (gemini) at ( 9,  0.75) {Gemini AI};
+
+\node[proc] (filter) at (12,  4)   {Дохионы шүүлтүүр};
+
+\node[stor] (mongo)  at (18,  2.5) {MongoDB};
+
+\node[dest] (push)   at (24,  4)   {Push мэдэгдэл};
+\node[dest] (app)    at (24,  1)   {Мобайл апп};
+
+%% ─── Машин сургалт (machine learning) pipeline ───────────────
+\draw[A, blue!65]   (mt5.east)    -- node[L,above]{OHLCV}           (feat.west);
+\draw[A, green!65]  (feat.south)  --                                  (gbdt.north);
+\draw[A, blue!65]   (yf.east)     -- node[L,above]{Ханш}            (gbdt.west);
+\draw[A, green!65]  (gbdt.east)   -- node[L,above]{Дохио}           (filter.west);
+\draw[A, green!65]  (filter.east) -- node[L,above]{Баталгаат\\дохио} (mongo.west |- filter.east);
+
+%% ─── AI pipeline: av болон tv-г bracket-ээр нэгтгэж gemini-рүү ──
+\coordinate (avR) at (3, 1.5);
+\coordinate (tvR) at (3, 0);
+\coordinate (mid) at (3, 0.75);
+
+\draw[blue!65, line width=1.6pt] (av.east) -- (avR);
+\draw[blue!65, line width=1.6pt] (tv.east) -- (tvR);
+\draw[blue!65, line width=1.6pt] (avR) -- (tvR);
+\draw[A, blue!65] (mid) -- node[L,above]{Мэдээ} (gemini.west);
+
+\draw[A, green!65]  (gemini.east) -- node[L,above]{Шинжилгээ} (mongo.west |- gemini.east);
+
+%% ─── MongoDB → гарц ────────────────────────────────────────────
+\draw[A, purple!65] (mongo.east |- push.west) -- node[L,above]{Мэдэгдэл} (push.west);
+\draw[A, purple!65] (mongo.east |- app.west)  -- node[L,above]{Өгөгдөл\\дамжуулах}  (app.west);
+\draw[purple!40, line width=1.6pt]
+    (mongo.east |- push.west) -- (mongo.east |- app.west);
+
+\end{tikzpicture}
+}
+\caption{Өгөгдлийн урсгалын диаграмм (data flow diagram)}
+\label{fig:data_flow}
+\end{figure}
+
+Өгөгдлийн урсгалын гол шатуудыг тайлбарлавал:
+\begin{itemize}
+    \item \textbf{Өгөгдөл цуглуулах}: MetaTrader 5-аас 10 жилийн OHLCV (Нээлтийн ханш, Дээд ханш, Доод ханш, Хаалтын ханш, Эзлэхүүн), Yahoo Finance-аас бодит цагийн ханш, AlphaVantage (мэдээний уур амьсгал буюу сентимент (sentiment)) болон TradingView (эдийн засгийн хуанли (economic calendar))-аас эдийн засгийн мэдээ татна
+    \item \textbf{Шинж чанар (feature) тооцоолох}: 6 хугацааны интервалаас (M1, M5, M15, M30, H1, H4) тус бүр 8 шинж чанар (feature) тооцоолж, нийт 48 шинж чанар (feature) үүсгэнэ
+    \item \textbf{Таамаглал хийх}: LightGBM, XGBoost, CatBoost гурван загварын ансамбль магадлалаар дохио үүсгэнэ
+    \item \textbf{Шүүж хадгалах}: Итгэлцэл (confidence) $\geq$ 90\%, бодит дундаж хэлбэлзэл (ATR буюу Average True Range) $\geq$ 4.0 пипс шалгуурыг хангасан дохиог өгөгдлийн сан (MongoDB)-д хадгалж, хэрэглэгчдэд push мэдэгдэл илгээнэ
+    \item \textbf{Хэрэглэгчид хүргэх}: Мобайл аппликейшн нь серверийн хэсэг (backend)-тэй холбогдон бүх мэдээллийг бодит цагт хүлээн авна
+\end{itemize}
+
+%% ============================================================
+%% 3.3 Өгөгдлийн бэлтгэл
+%% ============================================================
+\section{Өгөгдлийн бэлтгэл}
+
+\subsection{Түүхэн өгөгдөл}
+
+MetaTrader 5 платформоос EUR/USD валютын хослолын 2015--2024 оны OHLCV (open, High, Low, Close, Volume) өгөгдлийг 6 хугацааны интервалаар татан авсан. \tref{tab:data_summary} нь интервал бүрийн өгөгдлийн хэмжээг харуулав.
+
+\begin{table}[H]
+\centering
+\caption{Түүхэн өгөгдлийн хэмжээний хураангуй}
+\label{tab:data_summary}
+\begin{tabular}{|l|r|r|l|}
+\hline
+\textbf{Интервал (timeframe)} & \textbf{Мөрийн тоо} & \textbf{Хугацаа} \\ \hline
+M1 (1 минут) & $\sim$3,700,000 & 2015--2024 \\ \hline
+M5 (5 минут) & $\sim$740,000 & 2015--2024  \\ \hline
+M15 (15 минут) & $\sim$247,000 & 2015--2024  \\ \hline
+M30 (30 минут) & $\sim$123,000 & 2015--2024  \\ \hline
+H1 (1 цаг) & $\sim$62,000 & 2015--2024  \\ \hline
+H4 (4 цаг) & $\sim$15,500 & 2015--2024  \\ \hline
+\end{tabular}
+\end{table}
+
+Олон цагийн интервал бүхий өгөгдлийг хослуулах замаар загвар нь зах зээлийн богино хугацааны хэлбэлзэл (M1, M5), дунд хугацааны чиг хандлага (M15, M30), мөн урт хугацааны бүтэц (H1, H4)-ыг нэгэн зэрэг харах боломжтой болсон. Энэ олон хугацааны интервалын арга нь \cite{murphy1999technical} шинж чанарын инженерчлэл (feature engineering) буюу ``олон хугацааны хүрээ'' (multiple timeframe analysis) зарчимд нийцнэ.
+
+\subsection{Шинж чанар (feature)ын инженерчлэл (feature engineering)}
+
+Интервал бүрээс 8 шинж чанар (feature) тооцоолж, нийт 48 шинж чанар (feature) бүхий матриц үүсгэсэн. \tref{tab:features} нь шинж чанарууд (features)ыг жагсаав.
+
+\begin{table}[H]
+\centering
+\caption{Шинж чанар (feature)ын жагсаалт (интервал бүрд)}
+\label{tab:features}
+\begin{tabularx}{\textwidth}{|l|l|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{№} & \textbf{Шинж чанар (feature)} & \textbf{Тайлбар}  \\ \hline
+1 & \texttt{close}      & Тухайн candle-ийн хаалтын ханш \\ \hline
+2 & \texttt{rsi}    & RSI (14 candle) --- хэт худалдсан/хэт худалдан авсан байдлыг 0--100 хуваарьт хэмждэг импульс шинж чанар (feature) \\ \hline
+3 & \texttt{atr}    & ATR (14 candle) --- сүүлийн 14 candle-ийн дундаж жинхэнэ хэлбэлзэл; зах зээлийн эрсдэлийн хэмжүүр \\ \hline
+4 & \texttt{ma\_5}      & Сүүлийн 5 candle-ийн хаалтын ханшийн хөдөлгөөний дундаж (SMA) --- богино хугацааны чиглэл \\ \hline
+5 & \texttt{ma\_20}     & Сүүлийн 20 candle-ийн SMA --- дунд хугацааны чиглэл \\ \hline
+6 & \texttt{ma\_50}     & Сүүлийн 50 candle-ийн SMA --- урт хугацааны чиглэл \\ \hline
+7 & \texttt{volatility} & Сүүлийн 20 candle-ийн хаалтын ханшийн стандарт хазайлт; зах зээлийн тайван эсвэл тавгүй байдлын үзүүлэлт \\ \hline
+8 & \texttt{returns}    & Өмнөх candle-тэй харьцуулсан ханшийн өөрчлөлтийн хувь (\texttt{pct\_change}) \\ \hline
+\end{tabularx}
+\end{table}
+
+Энэ ажлын эхний шатанд 75 орчим боломжит шинж чанарыг туршсан боловч эцсийн загварт 48 шинж чанарын матрицыг тогтмол болгосон. Тиймээс MACD, ADX, CCI зэрэг индикаторын нэр томьёо нь судалгааны тойм болон туршилтын боломжит багцад дурдагдсан ч энэ хувилбарын эцсийн оролтын матрицад ороогүй.
+
+Шинж чанаруудыг \texttt{\_1min}, \texttt{\_5min}, \texttt{\_15min}, \texttt{\_30min}, \texttt{\_1H}, \texttt{\_4H} гэсэн дагавраар ялгана. Жишээлбэл, \texttt{rsi\_1min} нь 1 минутын RSI, \texttt{atr\_4H} нь 4 цагийн ATR-ийг илэрхийлнэ. 1 минутын суурь өгөгдлөөс бусад интервалын шинж чанаруудыг \texttt{merge\_asof} (backward) аргаар нэгтгэсэн.
+
+\subsection{Шошго (label) үүсгэх}
+
+Сургалтын шошгыг ирээдүйн 240 минутын (4 цаг) ханшийн хөдөлгөөнд үндэслэн гурван ангилалд хуваасан:
+
+\begin{equation}
+\text{label} = \begin{cases}
+    \text{BUY (1)} & \text{хэрэв } \Delta_{\text{up}} \geq 30\text{ пипс ба } \Delta_{\text{up}} > 1.5 \cdot \Delta_{\text{down}} \\
+    \text{SELL (-1)} & \text{хэрэв } \Delta_{\text{down}} \geq 30\text{ пипс ба } \Delta_{\text{down}} > 1.5 \cdot \Delta_{\text{up}} \\
+    \text{HOLD (0)} & \text{бусад тохиолдолд}
+\end{cases}
+\end{equation}
+
+Үүнд:
+\begin{itemize}
+    \item $\Delta_{\text{up}}$ -- ирээдүйн 240 минутын хамгийн дээд ханш ба одоогийн хаалтын ханшийн зөрүү (пипсээр)
+    \item $\Delta_{\text{down}}$ -- одоогийн хаалтын ханш ба ирээдүйн хамгийн доод ханшийн зөрүү (пипсээр)
+    \item 30 пипс -- хамгийн бага шаардлагатай хөдөлгөөн (шуугианаас ялгах)
+    \item 1.5 дахин давамгайлал -- чиг хандлагын тодорхой байдлыг шаардах
+\end{itemize}
+
+\subsection{Шошго ба шинж чанарын цагийн нийцлийн аудит (leakage audit)}
+
+Шошго үүсгэх ба олон интервалын шинж чанар (feature) нэгтгэх үеийн гол шаардлага нь шийдвэрийн агшин ($t_0$)-д зөвхөн тухайн мөчөөс өмнө мэдэгдэх боломжтой мэдээлэл ашиглах явдал юм. Энэ нөхцөлийг дараах байдлаар тодорхойлов:
+\begin{equation}
+t_{\text{feature}} \le t_0, \qquad \text{label window} = (t_0,\ t_0 + 240\text{ минут}]
+\end{equation}
+
+Өөрөөр хэлбэл ирээдүйн 240 минутын мэдээлэл зөвхөн зорилтот хувьсагч (label)-т хэрэглэгдэж, шинж чанар (feature) үүсгэхэд эргэж орох ёсгүй. \tref{tab:leakage_audit_rules} нь энэ ажлын leakage audit-ын шалгуур дүрмийг нэгтгэн харуулав.
+
+\begin{table}[H]
+\centering
+\caption{Leakage audit-ын цагийн нийцлийн дүрэм}
+\label{tab:leakage_audit_rules}
+\small
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.1cm}|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Компонент} & \textbf{Ашиглах хугацаа} & \textbf{Label цонхтой давхцах эсэх} & \textbf{Хяналтын дүрэм} \\ \hline
+M1 суурь мөр & $t_0$ & Үгүй (зорилтот) & Тухайн мөрийн шийдвэрийн агшныг суурь болгож шошго тооцох \\ \hline
+M5--H4 нэгтгэл & $\le t_0$ & Үгүй (зорилтот) & \texttt{merge\_asof(backward)}-оор зөвхөн хамгийн ойрын өнгөрсөн мөрийг холбох \\ \hline
+Label тооцоолол & $(t_0, t_0+240\text{m}]$ & -- & Ирээдүйн цонхыг зөвхөн зорилтот хувьсагчийн түвшинд ашиглах \\ \hline
+Сургалт/\newline баталгаажуулалт/\newline тест зааг & зааг орчмын тусгаарлалт & Үгүй (зорилтот) & Хуваалтын зааг дээр хугацааны тусгаарлалт (embargo)-ын дүрэм мөрдөх \\ \hline
+\end{tabularx}
+\end{table}
+
+\noindent\textit{Тайлбар:} \texttt{merge\_asof(backward)} болон хугацааны тусгаарлалтын дүрэм нь leakage эрсдэлийг бууруулдаг ч олон интервалын синхрончлолын үлдэгдэл эрсдэлийг бүрэн үгүйсгэхгүй. Иймээс үр дүнг тайлбарлахдаа энэ эрсдэлийг хязгаарлалтын хүрээнд хамтад нь авч үзсэн.
+
+\subsection{WFV-ийн олон огтлолтын алхамт логик (концепц)}
+
+Энэ судалгаанд урагш гүйлгэн баталгаажуулалт (walk-forward validation, WFV)-ыг цаг хугацааны дараалал хадгалсан \textbf{олон огтлолт, өргөтгөх сургалтын цонх} (expanding window) протоколоор хэрэгжүүлсэн. Өөрөөр хэлбэл Fold 1--Fold 5 огтлол бүрт сургалт\(\to\)баталгаажуулалт\(\to\)тестийн алхмыг урагшлуулан давтаж, ирээдүйн мэдээлэл сургалтад нэвтрэх эрсдэлийг хязгаарласан. Энэ бүлгийн KPI-ийн дэлгэрэнгүй тайлан нь энэхүү протоколын \textbf{Fold 5} огтлол (2015--2022 / 2023 / 2024)-д суурилсан бөгөөд \tref{tab:data_split} тухайн огтлолын хуваалтыг нэгтгэн харуулна.
+
+\begin{table}[H]
+\centering
+\caption{Урагш гүйлгэн баталгаажуулалтын хүрээнд ашигласан үндсэн огтлолын өгөгдлийн хуваалт}
+\label{tab:data_split}
+\begin{tabular}{|l|l|r|l|}
+\hline
+\textbf{Бүлэг} & \textbf{Хугацаа} & \textbf{Candle-ын тоо} & \textbf{Зорилго} \\ \hline
+Сургалт & 2015--2022 & $\sim$2,972,000 & Загвар сургах (80\%) \\ \hline
+Баталгаажуулалт & 2023 & $\sim$371,000 & Early stopping, calibration (10\%) \\ \hline
+Тест & 2024 & $\sim$371,000 & Эцсийн үнэлгээ (10\%) \\ \hline
+\end{tabular}
+\end{table}
+
+\fref{fig:wfv_timeline} нь энэхүү хуваалтыг цаг хугацааны тэнхлэг дээр дүрслэн харуулав. Сургалтын өгөгдөл (80\%) баталгаажуулалтын өгөгдөл (10\%) тестийн өгөгдөл (10\%)-өөс цаг хугацааны дарааллаар ялгагдана.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    block/.style={rectangle, minimum height=1.0cm, minimum width=0.5cm,
+                  draw=none, font=\small\bfseries, text=white, align=center},
+    lbl/.style={font=\scriptsize, text=black},
+    yr/.style={font=\tiny, text=gray!70},
+]
+
+%% Тэнхлэг
+\draw[-{Stealth[length=3mm]}, thick, gray!50]
+    (0, 0) -- (15, 0) node[right, font=\small] {хугацаа};
+
+%% Сургалт (2015--2022): 8 жил = 10.4 unit
+\fill[blue!55, rounded corners=3pt] (0.3, 0.2) rectangle (10.7, 1.2);
+\node[block] at (5.5, 0.7) {Сургалт (80\%)};
+
+%% Баталгаажуулалт (2023): 1 жил = 1.3 unit
+\fill[orange!70, rounded corners=3pt] (10.7, 0.2) rectangle (12.0, 1.2);
+\node[block] at (11.35, 0.7) {\scriptsize Val};
+
+%% Тест (2024): 1 жил = 1.3 unit
+\fill[red!55, rounded corners=3pt] (12.0, 0.2) rectangle (13.3, 1.2);
+\node[block] at (12.65, 0.7) {\scriptsize Тест};
+
+%% Жилийн тэмдэглэл
+\foreach \x/\y in {0.3/2015, 1.6/2016, 2.9/2017, 4.2/2018, 5.5/2019, 6.8/2020, 8.1/2021, 9.4/2022, 10.7/2023, 12.0/2024, 13.3/2025} {
+    \draw[gray!40] (\x, 0) -- (\x, 0.15);
+    \node[yr] at (\x, -0.25) {\y};
+}
+
+%% Тайлбар
+\node[lbl, blue!70] at (5.5, 1.55) {$\sim$2.97M candle (2015--2022)};
+\node[lbl, orange!80!black] at (11.35, 1.55) {371K};
+\node[lbl, red!70] at (12.65, 1.55) {371K};
+
+%% Legend
+\fill[blue!55, rounded corners=2pt] (0.3, -1.0) rectangle (0.8, -0.7);
+\node[lbl, right] at (0.85, -0.85) {Сургалт: загвар сургах};
+\fill[orange!70, rounded corners=2pt] (5.0, -1.0) rectangle (5.5, -0.7);
+\node[lbl, right] at (5.55, -0.85) {Баталгаажуулалт: early stopping, calibration};
+\fill[red!55, rounded corners=2pt] (11.0, -1.0) rectangle (11.5, -0.7);
+\node[lbl, right] at (11.55, -0.85) {Тест: эцсийн үнэлгээ};
+
+%% Look-ahead bias сэргийлэх сум
+\draw[-{Stealth[length=2.5mm]}, thick, red!60, dashed]
+    (13.3, 0.7) -- ++(1.0, 0) node[right, font=\scriptsize, text=red!60] {Ирээдүйн дата};
+
+\end{tikzpicture}
+\caption{Урагш гүйлгэн баталгаажуулалт (WFV): энэ судалгааны үнэлгээнд ашигласан нэг огтлолын (Fold 5) өгөгдлийн хуваалт}
+\label{fig:wfv_timeline}
+\end{figure}
+
+\fref{fig:wfv_timeline} нь дээрх олон огтлолт протоколын хүрээнд KPI үнэлгээнд ашигласан Fold 5-ийн бодит хуваалтыг цаг хугацааны тэнхлэг дээр харуулна. Иймд \fref{fig:wfv_rolling_scheme}-ийн олон огтлолтын концепц ба \fref{fig:wfv_timeline}-ийн нэг огтлолын дэлгэрэнгүй тайлан нь хоорондоо зөрчилгүй, харин нэг арга зүйн хүрээний \textbf{ерөнхий логик} ба \textbf{үнэлгээний фокус} гэсэн хоёр түвшний дүрслэл болно.
+
+WFV-ийн олон огтлолтын ерөнхий алхамт логик нь:
+\begin{enumerate}
+    \item Эхний хугацааны огтлолд өмнөх жилүүдээр загвар сургана
+    \item Дараагийн хугацааны огтлолд баталгаажуулалт/шалгалт (early stopping, calibration) хийнэ
+    \item Дараагийн огтлол руу шилжихдээ сургалтын цонхыг урагшлуулж дахин сургана
+    \item Эцсийн үнэлгээнд сүүлийн огтлолын түүврийн гадуурх (out-of-sample) гүйцэтгэлийг ашиглана
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.88cm,y=0.95cm,
+    seg/.style={rectangle, minimum height=0.7cm, draw=none, align=center, font=\scriptsize\bfseries},
+    lbl/.style={font=\scriptsize},
+    yr/.style={font=\tiny, text=black}
+]
+
+%% Дээд тэнхлэг: он + чиглэл
+%% Дээд талын сум болон legend-ийг хассан (доод тэнхлэгт нэгтгэв)
+
+\node[lbl, anchor=east] at (-0.15, 4.0) {Fold 1};
+\fill[blue!50, rounded corners=2pt] (0.0,3.7) rectangle (4.0,4.3);
+\node[seg, text=white] at (2.0,4.0) {Train};
+\fill[orange!70, rounded corners=2pt] (4.0,3.7) rectangle (5.0,4.3);
+\node[seg, text=white] at (4.5,4.0) {Val};
+\fill[red!55, rounded corners=2pt] (5.0,3.7) rectangle (6.0,4.3);
+\node[seg, text=white] at (5.5,4.0) {Test};
+
+\node[lbl, anchor=east] at (-0.15, 3.0) {Fold 2};
+\fill[blue!50, rounded corners=2pt] (0.0,2.7) rectangle (5.0,3.3);
+\node[seg, text=white] at (2.5,3.0) {Train};
+\fill[orange!70, rounded corners=2pt] (5.0,2.7) rectangle (6.0,3.3);
+\node[seg, text=white] at (5.5,3.0) {Val};
+\fill[red!55, rounded corners=2pt] (6.0,2.7) rectangle (7.0,3.3);
+\node[seg, text=white] at (6.5,3.0) {Test};
+
+\node[lbl, anchor=east] at (-0.15, 2.0) {Fold 3};
+\fill[blue!50, rounded corners=2pt] (0.0,1.7) rectangle (6.0,2.3);
+\node[seg, text=white] at (3.0,2.0) {Train};
+\fill[orange!70, rounded corners=2pt] (6.0,1.7) rectangle (7.0,2.3);
+\node[seg, text=white] at (6.5,2.0) {Val};
+\fill[red!55, rounded corners=2pt] (7.0,1.7) rectangle (8.0,2.3);
+\node[seg, text=white] at (7.5,2.0) {Test};
+
+\node[lbl, anchor=east] at (-0.15, 1.0) {Fold 4};
+\fill[blue!50, rounded corners=2pt] (0.0,0.7) rectangle (7.0,1.3);
+\node[seg, text=white] at (3.5,1.0) {Train};
+\fill[orange!70, rounded corners=2pt] (7.0,0.7) rectangle (8.0,1.3);
+\node[seg, text=white] at (7.5,1.0) {Val};
+\fill[red!55, rounded corners=2pt] (8.0,0.7) rectangle (9.0,1.3);
+\node[seg, text=white] at (8.5,1.0) {Test};
+
+\node[lbl, anchor=east] at (-0.15, 0.0) {Fold 5};
+\fill[blue!50, rounded corners=2pt] (0.0,-0.3) rectangle (8.0,0.3);
+\node[seg, text=white] at (4.0,0.0) {Train};
+\fill[orange!70, rounded corners=2pt] (8.0,-0.3) rectangle (9.0,0.3);
+\node[seg, text=white] at (8.5,0.0) {Val};
+\fill[red!55, rounded corners=2pt] (9.0,-0.3) rectangle (10.0,0.3);
+\node[seg, text=white] at (9.5,0.0) {Test};
+
+%% Доод тэнхлэг: ганц чиглэлийн сум + жилийн тэмдэглэгээ
+\draw[-{Stealth[length=2.5mm]}, thick, black] (0.0,-0.78) -- (11.0,-0.78) node[right, lbl] {цаг хугацаа};
+\foreach \x/\y in {0/2015, 1/2016, 2/2017, 3/2018, 4/2019, 5/2020, 6/2021, 7/2022, 8/2023, 9/2024, 10/2025} {
+    \draw[black] (\x,-0.78) -- (\x,-0.95);
+    \node[yr, anchor=north] at (\x,-0.98) {\y};
+}
+
+\end{tikzpicture}
+\caption{Урагш гүйлгэн баталгаажуулалтын (WFV) олон огтлолтын концепцын схем}
+\label{fig:wfv_rolling_scheme}
+\end{figure}
+
+\noindent\textit{Тайлбар:} \fref{fig:wfv_rolling_scheme} нь Fold 1--Fold 5 протоколыг \textbf{нэг зурагт} жилээр нь харуулсан: бүх Fold-ийн сургалт 2015-аас эхэлж, Fold өсөх тусам сургалтын цонх өргөжин, баталгаажуулалт ба тестийн цонх урагш шилжинэ. Харин \fref{fig:wfv_timeline} нь энэ протоколоос үнэлгээнд сонгосон Fold 5 огтлолын бодит хуваалтыг дэлгэрэнгүй харуулна.
+
+%% ============================================================
+%% 3.4 AI загварын бүтэц ба сургалт
+%% ============================================================
+\section{AI загварын бүтэц ба сургалт}
+
+\subsection{Ансамбль загварын архитектур}
+
+Системийн загвар нь гурван GBDT (gradient boosted decision trees) загвараас бүрдэх soft-voting ансамбль юм. GBDT нь олон модны нэгтгэсэн загвар бөгөөд санхүүгийн хүснэгтэн өгөгдөлтэй сайн нийцдэг \cite{chen2016xgboost}. Загвар бүр ижил 48 шинж чанарыг хүлээн авч BUY, SELL, HOLD гурван ангиллын магадлалыг тус тус тооцоолно. Эдгээр магадлалыг дундажилж эцсийн итгэлцлийг үүсгэнэ. Logistic Regression-д суурилсан магадлалын тохируулгыг сургалтын үеийн баталгаажуулалтын шинжилгээнд туршсан боловч бодит ажиллах орчинд тогтмол утгад ойртох эрсдэл ажиглагдсан тул энэ хувилбарт ансамблийн шууд магадлалыг ашигласан. Энэ шийдэл нь түр зуурын инженерийн сонголт бөгөөд сургалтын орчин ба ажиллах орчны зөрүүний эрсдэлийг бүрэн шийдээгүй. \fref{fig:ensemble_arch} нь энэхүү бүтцийг харуулав.
+
+Ансамблийн жинг \(w=(\tfrac13,\tfrac13,\tfrac13)\) гэж тэгш авсан шалтгаан нь хоёр талтай. Нэгдүгээрт, LightGBM/XGBoost/CatBoost нь суралцах хандлагын хувьд ялгаатай тул нэг загварт жинг хэт төвлөрүүлэхээс сэргийлсэн. Хоёрдугаарт, нэг баталгаажуулалтын огтлолын дүн дээр жинг тусад нь оновчлох нь data-snooping эрсдэл нэмэгдүүлэх тул энэ хувилбарт тогтвортой, дахин хэрэгжүүлэхэд энгийн тэгш жингийн бодлогыг баримталсан.
+
+Энд нэг чухал ялгаа бий: \textbf{загварын ангиллын гаралт} нь BUY/SELL/HOLD (3 ангилал), харин \textbf{гүйцэтгэлийн түвшний хэрэгжих үйлдэл} нь BUY эсвэл SELL (2 үйлдэл) юм. HOLD ангилал сонгогдсон үед систем шинэ байрлал нээхгүй, өөрөөр хэлбэл ``үйлдэлгүй төлөв'' (no-trade state) гэж үзнэ.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    inp/.style ={rectangle, rounded corners=8pt, draw=blue!60,        fill=blue!8,
+                 line width=1.2pt, minimum width=5cm, minimum height=1.1cm,
+                 align=center, font=\small\bfseries},
+    lgbm/.style={rectangle, rounded corners=8pt, draw=teal!70,        fill=teal!8,
+                 line width=1.2pt, minimum width=4.2cm, minimum height=1.4cm,
+                 align=center, font=\small\bfseries},
+    xgb/.style ={rectangle, rounded corners=8pt, draw=green!65!black, fill=green!8,
+                 line width=1.2pt, minimum width=4.2cm, minimum height=1.4cm,
+                 align=center, font=\small\bfseries},
+    cat/.style ={rectangle, rounded corners=8pt, draw=olive!75,       fill=olive!8,
+                 line width=1.2pt, minimum width=4.2cm, minimum height=1.4cm,
+                 align=center, font=\small\bfseries},
+    vote/.style={rectangle, rounded corners=8pt, draw=orange!70,      fill=orange!10,
+                 line width=1.4pt, minimum width=5cm, minimum height=1.3cm,
+                 align=center, font=\small\bfseries},
+    cal/.style ={rectangle, rounded corners=8pt, draw=purple!55,      fill=purple!6,
+                 line width=1.2pt, minimum width=5cm, minimum height=1.1cm,
+                 align=center, font=\small\bfseries},
+    outp/.style={rectangle, rounded corners=8pt, draw=red!55,         fill=red!6,
+                 line width=1.4pt, minimum width=5cm, minimum height=1.1cm,
+                 align=center, font=\small\bfseries},
+    arr/.style={-{Stealth[length=3.5mm,width=2.5mm]}, line width=1.2pt, color=gray!70!black},
+    lin/.style={line width=1pt, color=gray!60},
+    lbl/.style={font=\scriptsize\bfseries, fill=white, inner sep=1pt, text=gray!50!black},
+]
+
+\node[inp]  (X)   at (0,  0)   {48 features};
+\node[lgbm] (lgb) at (-5, -3)  {\textcolor{teal!80!black}{LightGBM} \\ {\footnotesize leaf-wise өсөлт}};
+\node[xgb]  (xgb) at ( 0, -3)  {\textcolor{green!60!black}{XGBoost} \\ {\footnotesize level-wise өсөлт}};
+\node[cat]  (cat) at ( 5, -3)  {\textcolor{olive!80!black}{CatBoost} \\ {\footnotesize symmetric өсөлт}};
+\node[vote] (avg) at (0, -6.2) {Soft Voting};
+\node[cal]  (cal) at (5.8, -6.2) {Тохируулгын шалгалт\\(calibration, offline)};
+\node[outp] (sig) at (0,-8.8) {Эцсийн дохио \\ (BUY/SELL/HOLD)};
+
+%% X → загварууд
+\draw[arr] (X.south) -- (lgb.north);
+\draw[arr] (X.south) -- (xgb.north);
+\draw[arr] (X.south) -- (cat.north);
+
+%% Загварууд → нэгтгэх горизонтал шугам → avg
+\coordinate (Lbot) at (lgb.south);
+\coordinate (Xbot) at (xgb.south);
+\coordinate (Cbot) at (cat.south);
+\coordinate (bus)  at (0, -5.3);
+
+\draw[lin] (lgb.south) -- ++(0, -0.6) -| (bus);
+\draw[lin] (xgb.south) -- (bus);
+\draw[lin] (cat.south) -- ++(0, -0.6) -| (bus);
+
+\node[lbl, right=2pt] at ($(lgb.south) + (0,-0.3)$) {};
+\node[lbl, right=2pt] at ($(xgb.south) + (0,-0.3)$) {};
+\node[lbl, right=2pt] at ($(cat.south) + (0,-0.3)$) {};
+
+\draw[arr] (bus) -- (avg.north);
+\draw[arr] (avg.south) -- (sig.north);
+\draw[gray!60, dashed, -{Stealth[length=3mm,width=2.2mm]}, line width=1pt] (avg.east) -- (cal.west);
+
+\end{tikzpicture}
+\caption{GBDT ансамбль загварын архитектур}
+\label{fig:ensemble_arch}
+\end{figure}
+
+Гурван загварыг ансамбль хэлбэрээр хослуулсан шалтгаан нь тус бүр нь өөр өөр давуу талтай:
+\begin{itemize}
+    \item \textbf{LightGBM}: Leaf-wise (навч чиглэлтэй) модны өсөлт ашигладаг тул сургалтын хурд маш өндөр. Их хэмжээний өгөгдөлд тохиромжтой
+    \item \textbf{XGBoost}: Level-wise (түвшин чиглэлтэй) модны өсөлт болон L1/L2 нормчлолоор тогтвортой гүйцэтгэл үзүүлдэг. Тохируулах параметрийн уян хатан байдал өндөр
+    \item \textbf{CatBoost}: Symmetric (тэгш хэмт) модны бүтэц, ordered boosting ашиглан хэт нийцэл (overfitting)-аас хамгийн сайн хамгаалагддаг
+\end{itemize}
+
+\subsection{Гиперпараметр сонголтын протокол}
+
+Гиперпараметрийг ``хамгийн өндөр ганц үзүүлэлт'' дагуу хайх бус, тогтвортой байдлын протоколоор сонгосон. Үндсэн алхмууд нь: (1) өндөр багтаамжтай суурь тохиргооноос эхлэх, (2) модны гүн ба навчийн тоог бууруулах, (3) subsample/colsample болон L1/L2 тогтмолжуулалт нэмэх, (4) 2023 оны баталгаажуулалтын огтлол дээр early stopping-оор хэт сургалтыг зогсоох. Сонголтын шалгуур нь train-val зөрүүг хянах, өндөр итгэлцлийн дэд мужийн чанарыг хадгалах, мөн ажиллах үеийн итгэлцлийн тархалтыг тогтвортой байлгах явдал байсан.
+
+Энэ хувилбарт ансамбль сургалтыг нэг эхлүүлэх утга (single-seed protocol)-тай явуулсан нь туршилтын хэмжээсийг хэт томруулахгүйгээр давтан хэрэгжих чадварыг сайжруулах зорилготой. Олон seed-ийн дундажтай тайланг дараагийн шатны баталгаажуулалтын ажилд үлдээсэн.
+
+\tref{tab:model_params} нь загвар бүрийн гол гиперпараметрүүдийг харуулав.
+
+\begin{table}[H]
+\centering
+\caption{Загвар бүрийн гол гиперпараметрүүд}
+\label{tab:model_params}
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Параметр} & \textbf{LightGBM} & \textbf{XGBoost} & \textbf{CatBoost} \\ \hline
+Модны тоо (n\_estimators) & 496 & $\sim$400 & 499 \\ \hline
+Хамгийн их гүн (max\_depth) & 6 & 5 & 5 \\ \hline
+Сургалтын хурд (learning\_rate) & 0.03 & 0.03 & 0.03 \\ \hline
+L1 нормчлол (reg\_alpha) & Тийм & Тийм & -- \\ \hline
+L2 нормчлол (reg\_lambda) & Тийм & Тийм & Тийм \\ \hline
+Early stopping (patience) & 50 давталт & 50 давталт & 50 давталт \\ \hline
+Модны өсөлтийн арга & Leaf-wise & Level-wise & Symmetric \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Хэт нийцэл (overfitting)-аас сэргийлэх арга хэмжээ}
+
+Санхүүгийн загварт хэт нийцэл (overfitting) нь хамгийн чухал сорилт юм. Сургалтын өгөгдлийг хэт сайн цээжлэх нь шинэ өгөгдөл дээр гүйцэтгэл буурахад хүргэдэг. Үүнээс сэргийлэх дараахь арга хэмжээнүүдийг авсан:
+
+\begin{enumerate}
+    \item \textbf{Модны гүнийг хязгаарлах} (\texttt{max\_depth=5--6}): Гүн бага мод нь ерөнхийлөн суралцах чадвартай тул шинэ өгөгдөл дээр илүү тогтвортой ажилладаг
+    \item \textbf{Сургалтын хурдыг бага тогтоох} (\texttt{learning\_rate=0.03}): Загварыг удаан боловч илүү нарийвчлалтай сургах. Алхам бүрд бага зэргийн өөрчлөлт хийдэг
+    \item \textbf{Early stopping}: Баталгаажуулалтын алдаа 50 давталт дотор сайжрахгүй бол сургалтыг зогсоох
+    \item \textbf{L1/L2 нормчлол}: Загварын жингүүдийг хэт их болгохоос сэргийлж, ерөнхийлөн суралцах чадварыг нэмэгдүүлэх
+    \item \textbf{Урагш гүйлгэн баталгаажуулалт (walk-forward validation)}: Цаг хугацааны дарааллыг хадгалж, ирээдүйн өгөгдөл сургалтад нэвтрэхээс сэргийлэх
+    \item \textbf{Шинж чанар (feature) хялбаржуулалт}: Анхны 75 шинж чанар (feature)-аас 48 болгож бууруулсан. Хэт олон шинж чанар (feature) нь загварыг шуугианд суралцуулах эрсдэлтэй
+\end{enumerate}
+
+\subsection{Сургалтын алгоритм}
+
+Энэ судалгаанд ансамбль загварын сургалтыг хугацааны дараалал хадгалсан тогтмол протоколоор хэрэгжүүлсэн. Протоколын зорилго нь өгөгдөл хуваах ба шинж чанар бэлтгэх алхмыг тогтмолжуулах, суурь загваруудыг ижил нөхцөлд сургах, магадлалуудыг тэгш жингээр нэгтгэх, мөн тохируулга ба тестийн үнэлгээг нэг мөрөөр тодорхойлох явдал юм.
+
+\noindent\textbf{Тэмдэглэгээ:} $D$ нь цагийн дараалалтай өгөгдөл, $\mathcal{B}=\{\text{LightGBM},\text{XGBoost},\text{CatBoost}\}$ нь суурь загварын багц, $w=(\tfrac13,\tfrac13,\tfrac13)$ нь ансамблийн жин, $p=50$ нь early stopping-ийн patience параметр болно.
+
+\noindent\textbf{Ансамбль загварын сургалтын протокол}
+
+\algrenewcommand\algorithmicrequire{\textbf{Оролт:}}
+\algrenewcommand\algorithmicensure{\textbf{Гаралт:}}
+\begin{algorithmic}
+\REQUIRE Цагийн дараалалтай өгөгдөл $D$, суурь загварын багц $\mathcal{B}$, жин $w$, эрт зогсоолтын параметр $p$
+\ENSURE Ансамбль $\mathcal{M}=\{M_1,M_2,M_3\}$, тохируулгын загвар $C$, тестийн үнэлгээ $\text{acc}_{\text{test}}$
+\STATE $\mathcal{B} \gets \{\text{LightGBM},\text{XGBoost},\text{CatBoost}\}$
+\STATE $w \gets (\tfrac13,\tfrac13,\tfrac13)$
+\STATEx
+\STATE \textbf{I. Цаг хугацааны хуваалт ба шинж чанар бэлтгэх}
+\STATE $(D_{\text{train}},D_{\text{val}},D_{\text{test}}) \gets \text{TimeSplit}(D)$
+\STATE $(X_{\text{train}},X_{\text{val}},X_{\text{test}}) \gets \text{BuildFeatures}(D_{\text{train}},D_{\text{val}},D_{\text{test}})$
+\STATE $(y_{\text{train}},y_{\text{val}},y_{\text{test}}) \gets \text{ExtractLabels}(D_{\text{train}},D_{\text{val}},D_{\text{test}})$
+\STATEx
+\STATE \textbf{II. Суурь загвар сургах}
+\FOR{суурь загвар $b_k \in \mathcal{B}$}
+    \STATE $M_k \gets \text{Train}(b_k, X_{\text{train}}, y_{\text{train}}, X_{\text{val}}, y_{\text{val}}, p)$
+\ENDFOR
+\STATEx
+\STATE \textbf{III. Ансамбль магадлал нэгтгэх}
+\FOR{$k=1,2,3$}
+    \STATE $P_{\text{val}}^{(k)} \gets M_k.\text{predict\_proba}(X_{\text{val}})$
+    \STATE $P_{\text{test}}^{(k)} \gets M_k.\text{predict\_proba}(X_{\text{test}})$
+\ENDFOR
+\STATE $\bar{P}_{\text{val}} \gets \sum_{k=1}^{3} w_k P_{\text{val}}^{(k)}$
+\STATE $\bar{P}_{\text{test}} \gets \sum_{k=1}^{3} w_k P_{\text{test}}^{(k)}$
+\STATEx
+\STATE \textbf{IV. Тохируулга ба үнэлгээ}
+\STATE $C \gets \text{FitCalibrator}(\bar{P}_{\text{val}}, y_{\text{val}})$
+\STATE $(\text{score}_{\text{raw}},\text{score}_{\text{cal}}) \gets \text{CompareCalibration}(\bar{P}_{\text{val}}, C(\bar{P}_{\text{val}}), y_{\text{val}})$
+\STATE $\text{acc}_{\text{test}} \gets \text{accuracy}(\bar{P}_{\text{test}}, y_{\text{test}})$
+\STATE Ажиллах үеийн шийдвэрт ансамблийн шууд магадлал $\hat{P}$-оос $c=\max(\hat{P})$ итгэлцлийг тооцно
+\STATE \textbf{return} $\mathcal{M}, w, C, \text{score}_{\text{raw}}, \text{score}_{\text{cal}}, \text{acc}_{\text{test}}$
+\end{algorithmic}
+
+\noindent\textit{Тайлбар:} Энэ хувилбарт тохируулгын загвар ($C$)-ыг сүлжээнээс гадуурх үнэлгээнд ашиглаж, ажиллах орчинд ансамблийн шууд магадлалыг хэрэглэсэн.
+
+%% ============================================================
+%% 3.5 Дохио үүсгэх систем
+%% ============================================================
+\section{Дохио үүсгэх систем}
+
+\subsection{Дохионы шүүлтүүр}
+
+Загварын таамгаас чанартай дохиог ялгахын тулд хоёр шүүлтүүр ашигласан. HOLD ангилал нь энэ шатанд BUY/SELL мэт ``дохио'' биш, харин арилжаанд орохгүй гэсэн төлөв тул хэрэгжих захиалгын урсгалд орохгүй:
+
+\begin{itemize}
+    \item \textbf{Итгэлцлийн босго}: Ансамблийн итгэлцэл (confidence) $\geq$ 0.90. Загвар 90\%-аас дээш итгэлтэй тохиолдолд л дохио үүсгэнэ
+    \item \textbf{ATR шүүлтүүр}: ATR $\geq$ 4.0 пипс. Зах зээлд хангалттай хэлбэлзэл байх үед л дохио өгнө (бага хэлбэлзэлтэй үед арилжаа хийх нь ашиггүй)
+\end{itemize}
+
+2025 оны өгөгдөл дээрх анхны 359,639 таамгаас итгэлцэл (confidence) $\geq$ 90\% босгонд 3,567 нь (1.0\%) эдгээр шалгуурыг хангасан. \fref{fig:signal_funnel} нь энэхүү шүүлтүүрийн процессыг юүлүүр диаграммаар харуулав.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    cnt/.style={font=\small\bfseries, text=black},
+    pct/.style={font=\scriptsize, text=black},
+    arr/.style={-{Stealth[length=2.5mm]}, thick, gray!50},
+]
+
+%% Үе шат 1: Нийт таамаг
+\node[trapezium, trapezium angle=78, trapezium stretches body,
+      shape border rotate=180,
+      draw=blue!60, fill=blue!10, line width=1pt,
+      minimum height=1.0cm, minimum width=12cm,
+      align=center, font=\small\bfseries] (s1) at (0, 0)
+    {Нийт таамаг (GBDT ансамбль)};
+\node[cnt, right=0.5cm of s1] {359,639};
+\node[pct, right=2.2cm of s1] {(100\%)};
+
+%% Үе шат 2: Итгэлцлийн шүүлтүүр
+\node[trapezium, trapezium angle=78, trapezium stretches body,
+      shape border rotate=180,
+      draw=orange!70, fill=orange!10, line width=1pt,
+      minimum height=1.0cm, minimum width=8cm,
+      align=center, font=\small\bfseries,
+      below=0.6cm of s1] (s2)
+    {Итгэлцэл $\geq$ 90\% шүүлтүүр};
+\node[cnt, right=0.5cm of s2] {$\sim$3,600};
+\node[pct, right=2.0cm of s2] {(1.0\%)};
+
+%% Үе шат 3: ATR шүүлтүүр
+\node[trapezium, trapezium angle=78, trapezium stretches body,
+      shape border rotate=180,
+      draw=red!60, fill=red!10, line width=1pt,
+      minimum height=1.0cm, minimum width=5cm,
+      align=center, font=\small\bfseries,
+      below=0.6cm of s2] (s3)
+    {ATR $\geq$ 4.0 пипс шүүлтүүр};
+\node[cnt, right=0.5cm of s3] {3,567};
+\node[pct, right=1.8cm of s3] {(0.99\%)};
+
+%% Үе шат 4: Эцсийн дохио
+\node[rectangle, draw=green!60!black, fill=green!12, rounded corners=5pt,
+      line width=1.2pt, minimum width=3.5cm, minimum height=0.9cm,
+      align=center, font=\small\bfseries,
+      below=0.6cm of s3] (s4)
+    {\textcolor{green!50!black}{Чанартай дохио}};
+\node[cnt, right=0.5cm of s4] {3,567};
+
+%% Сумнууд
+\draw[arr] (s1.south) -- (s2.north);
+\draw[arr] (s2.south) -- (s3.north);
+\draw[arr] (s3.south) -- (s4.north);
+
+%% Хасагдсан хэсгийн тэмдэглэл
+\node[pct, left=0.3cm of s2] {-99.0\% хасагдсан};
+\node[pct, left=0.3cm of s3] {-1\% хасагдсан};
+
+\end{tikzpicture}
+\caption{Дохионы шүүлтүүрийн юүлүүр диаграмм -- 359,639 таамгаас 3,567 чанартай дохио}
+\label{fig:signal_funnel}
+\end{figure}
+
+\subsection{Stop Loss ба Take Profit тооцоолол}
+
+SL/TP-г ATR (average true range) дээр суурилан динамикаар тооцоолсон:
+
+\begin{equation}
+    SL = \max(\text{ATR}_{14} \times 5.0,\ 15\text{ пипс})
+\end{equation}
+\begin{equation}
+    TP = \max(SL \times 3.0,\ 45\text{ пипс})
+\end{equation}
+
+Энэ аргын давуу тал нь зах зээлийн хэлбэлзэлд тохируулан SL/TP-г динамикаар тогтоодог. Хэлбэлзэл их байхад SL/TP өргөн, бага байхад нарийн болно. Гол параметрүүд:
+\begin{itemize}
+    \item SL-ийн ATR үржвэр: 5.0 -- зах зээлийн шуугиан, спрэдийг тооцоолсон
+    \item TP/SL харьцаа: 3:1 -- 33\% нарийвчлалтай ч ашигтай байх боломжтой эрсдэл-өгөөжийн харьцаа
+    \item Хамгийн бага SL: 15 пипс -- хэт бага SL нь шуугиан дээр зогсох эрсдэлтэй
+    \item Хамгийн бага TP: 45 пипс -- утга бүхий ашгийг баталгаажуулах
+\end{itemize}
+
+\subsection{Дохио үүсгэх дарааллын диаграмм}
+
+\fref{fig:signal_sequence} нь серверийн хэсэг автоматаар дохио үүсгэх бүрэн дарааллыг харуулав.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{
+\begin{tikzpicture}[
+    font=\small,
+    lifeline/.style={dashed, gray!50},
+    msg/.style   ={-{Stealth[length=3mm]}, line width=1pt, black},
+    rmsg/.style  ={-{Stealth[length=3mm]}, line width=1pt, dashed, black},
+    actor/.style ={rectangle, draw, fill=#1, line width=0.9pt,
+                   minimum width=2.4cm, minimum height=0.75cm,
+                   text width=2.85cm, align=center,
+                   font=\small\bfseries, rounded corners=6pt},
+    note/.style  ={rectangle, draw=gray!50, fill=#1, rounded corners=3pt,
+                   minimum width=2.8cm, minimum height=0.55cm,
+                   font=\small, align=center},
+]
+
+%% ── Оролцогчид ──────────────────────────────────────────────────────
+\node[actor=gray!20]   (sched)   at ( 0, 0) {Scheduler\\(1 мин)};
+\node[actor=orange!20] (backend) at ( 4, 0) {Серверийн хэсэг};
+\node[actor=blue!15]   (yf)      at ( 8, 0) {Зах зээлийн өгөгдлийн\\эх сурвалж};
+\node[actor=green!15]  (ml)      at (12, 0) {GBDT\\ансамбль};
+\node[actor=purple!15] (app)     at (16, 0) {Мобайл апп};
+
+%% ── Lifeline-ууд ────────────────────────────────────────────────────
+\foreach \x in {0,4,8,12,16} {
+    \draw[lifeline] (\x,-0.38) -- (\x,-12.4);
+}
+
+%% 1. Scheduler → Серверийн хэсэг
+\draw[msg]  (0,-1.2)  -- node[above, font=\small] {Trigger (минут бүр)} (4,-1.2);
+
+%% 2. Серверийн хэсэг → Yahoo Finance
+\draw[msg]  (4,-2.2)  -- node[above, font=\small] {OHLCV хүсэлт (6 интервал: M1–H4)} (8,-2.2);
+\draw[rmsg] (8,-3.0) -- node[above, font=\small] {OHLCV өгөгдөл буцаах} (4,-3.0);
+
+%% 3. Шинж чанарын инженерчлэл (серверийн хэсэг дотор)
+\node[note=orange!10] at (4,-3.9) {48 шинж чанар (feature) тооцоолох};
+
+%% 4. Серверийн хэсэг → GBDT
+\draw[msg]  (4,-4.8)  -- node[above, font=\small] {Шинж чанар (feature)ын вектор (48)} (12,-4.8);
+
+%% 5. Машин сургалт (machine learning) дотоод үйл ажиллагаа
+\node[note=green!10, minimum width=3.8cm] at (12,-6.0) {LGB + XGB + CatBoost\\Soft Voting итгэлцэл (confidence)};
+
+%% 6. GBDT → Серверийн хэсэг
+\draw[rmsg] (12,-7.0) -- node[above, font=\small] {Дохио (BUY/SELL/HOLD, итгэлцэл)} (4,-7.0);
+
+%% 7-9. Серверийн хэсгийн дотоод боловсруулалт
+\node[note=orange!10] at (4,-7.9) {Өндөр итгэлцэл бүхий\\дохио шүүх};
+\node[note=orange!10] at (4,-8.7) {SL/TP тооцоолол};
+\node[note=orange!10] at (4,-9.5) {Өгөгдлийн санд хадгалах};
+
+%% 10. Push мэдэгдэл
+\draw[msg]  (4,-10.5) -- node[above, font=\small] {Push мэдэгдэл} (16,-10.5);
+
+%% 11. Мобайл апп REST хүсэлт
+\draw[msg]  (16,-11.2) -- node[above, font=\small] {Дохио авах хүсэлт} (4,-11.2);
+\draw[rmsg] (4,-12.0)  -- node[above, font=\small] {Дохио: итгэлцэл, SL, TP} (16,-12.0);
+
+\end{tikzpicture}
+}
+\caption{Дохио үүсгэх дарааллын диаграмм (sequence diagram)}
+\label{fig:signal_sequence}
+\end{figure}
+
+Дарааллын диаграммаас харахад, дохио үүсгэх процесс дараах дарааллаар явагдана:
+\begin{enumerate}
+    \item Scheduler минут бүр автоматаар серверийн тооцооллын мөчлөгийг ажиллуулна
+    \item Сервер нь гадаад эх сурвалжаас 6 интервалын (M1, M5, M15, M30, H1, H4) OHLCV өгөгдлийг татна
+    \item Татсан өгөгдлөөс 6 интервалын 48 шинж чанарыг тооцоолно
+    \item GBDT ансамбль загвараар BUY/SELL/HOLD гурван ангиллын магадлалыг тооцоолно
+    \item HOLD ангилал гарвал шинэ байрлал нээхгүй; BUY/SELL ангилалд итгэлцэл ($\geq$90\%) болон ATR ($\geq$4 пипс) шүүлтүүрийг давсан тохиолдолд л хэрэгжих дохио үүснэ
+    \item Динамик SL/TP-г ATR дээр суурилан тооцоолно
+    \item Дохиог өгөгдлийн санд хадгалж, мобайл апп руу мэдэгдэл илгээнэ
+    \item Мобайл апп хүсэлтээр дохионы мэдээллийг авч хэрэглэгчид харуулна
+\end{enumerate}
+
+\subsection{Дохионы эх үүсвэрийн бүрэн бүтэн байдал ба leakage-ээс сэргийлэлт}
+
+Энэ судалгаанд leakage (өгөгдөл/шийдвэрийн нэвчилт) гэдгийг ирээдүйн мэдээлэл сургалт, үнэлгээ рүү санамсаргүй орох эсвэл гадаад гараар оруулсан дохио автомат урсгалтай холилдох эрсдэл гэж тодорхойлов. Иймээс үнэлгээний багцад зөвхөн автомат pipeline-аар үүссэн дохиог хамруулж, гараар үүсгэсэн болон хувийн туршилтын дохиог үнэлгээний өгөгдлөөс тусгаарласан.
+
+Мөн дохио бүрт эх үүсвэрийн мөр (provenance trace) хадгалж, ямар загварын хувилбар, ямар хугацааны огноо-цагийн цонхоос үүссэнийг индексжүүлэн шалгах боломжтой болгосон. Ингэснээр үр дүнг дахин тооцоход адил гаралт авах нөхцөл хангагдаж, аудитын үед дохионы гарал үүслийг буцаан шалгах боломж бүрдсэн.
+
+Энэ бичвэрт хэрэгжилтийг арга зүйн түвшинд абстракцлан, шалгуур логик болон нэгтгэсэн үзүүлэлтүүдийг системтэй нэгтгэн тайлбарласан.
+
+%% ============================================================
+%% 3.6 MetaTrader 5 түүхэн өгөгдөл дээрх системийн туршилт
+%% ============================================================
+\section{MetaTrader 5 түүхэн өгөгдөл дээрх системийн туршилт (backtesting)}
+
+\subsection{Түүхэн өгөгдөл дээрх системийн туршилтын (backtesting) гүйцэтгэлийн логик}
+
+Түүхэн өгөгдөл дээрх системийн туршилтын (backtesting) гүйцэтгэлд эрсдэлийн удирдлагатай гүйцэтгэгч модуль ашиглаж, дохио бүр дээр байрлалын хэмжээ, итгэлцлийн босго, гулсалтын хязгаар зэрэг дүрмийг тогтмол мөрдсөн. \tref{tab:ea_params} нь энэ хэсгийн үндсэн тохиргоог харуулав.
+
+\begin{table}[H]
+\centering
+\caption{Түүхэн өгөгдөл дээрх системийн туршилтын (backtesting) гүйцэтгэлийн үндсэн тохиргоо}
+\label{tab:ea_params}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Параметр} & \textbf{Утга} & \textbf{Тайлбар} \\ \hline
+Арилжаа бүрийн эрсдэл & 1.0\% & Нэг дохион дээр авах эрсдэлийн хувь \\ \hline
+Нэг удаагийн байрлалын дээд тоо & 1 & Давхар байрлал нээхээс сэргийлсэн \\ \hline
+Итгэлцлийн доод босго & 0.90 & Чанарын шүүлтүүрийн үндсэн босго \\ \hline
+Зөвшөөрөгдөх гулсалтын хязгаар & 10 point & Гүйцэтгэлийн бодит нөхцөлийг тусгасан \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Түүхэн өгөгдөл дээрх системийн туршилтын (backtesting) нөхцөл}
+
+\begin{itemize}
+    \item \textbf{Платформ}: MetaTrader 5 Strategy Tester
+    \item \textbf{Горим}: Every tick (бүх тикийн өгөгдөл -- бодит нөхцөлд ойролцоо гүйцэтгэлийн горим)
+    \item \textbf{EA тестийн цонх}: 2025.01.01 -- 2026.01.01
+    \item \textbf{Анхны хөрөнгө}: \$10,000
+    \item \textbf{Хэрэгсэл}: EUR/USD (бодит спрэд)
+    \item \textbf{Суурь дохионы багц}: 0.90 итгэлцлийн шүүлтүүртэй суурь багц (3,567 дохио)
+    \item \textbf{Нэмэлт босгын багцууд}: 0.91--0.99 мужийн урьдчилан шүүсэн дохионы багцууд; EA талын ажиллах үеийн итгэлцлийн босго 0.90 дээр тогтмол байсан бөгөөд ялгаа нь оролтын шүүлтүүрээс үүссэн
+    \item \textbf{Дохио/өдөр үзүүлэлт}: backtest цонхны Даваа--Баасан арилжааны өдрийн тоо (261 өдөр)-д суурилан тооцсон
+\end{itemize}
+
+\subsection{Арилжааны зардлын хамралтын матриц}
+
+Энэ судалгаанд зардлын загварчлалын хамрах хүрээг \tref{tab:cost_coverage_matrix}-д нэгтгэв. CS чиглэлийн уншигчдад ойлгомжтойгоор тайлбарлавал spread нь худалдан авах ба зарах үнийн зөрүү, slippage нь төлөвлөсөн үнэ ба бодит биелсэн үнийн зөрүү, swap нь байрлал шөнө хадгалах санхүүжилтийн зардал юм.
+
+\begin{table}[H]
+\centering
+\caption{Арилжааны зардлын хамралтын матриц}
+\label{tab:cost_coverage_matrix}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\centering\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Зардлын бүрэлдэхүүн} & \textbf{Статус} & \textbf{Энэ ажлын хэрэгжүүлэлт} & \textbf{Тайлбарын нөлөө} \\ \hline
+Spread & Тийм & MT5-ийн бодит spread орчинд тооцсон & Бодит нөхцөлд ойртуулна \\ \hline
+Slippage & Тийм & 10 point дээд хязгаар ашигласан & Гүйцэтгэлийн тодорхой бус байдлыг хэсэгчлэн тусгана \\ \hline
+Commission & Үгүй & Брокер тус бүрийн шимтгэлийг sweep тайланд тусгаагүй & Өгөөжийг хэт өөдрөг харагдуулах эрсдэлтэй \\ \hline
+Swap & Үгүй & Шөнийн санхүүжилтийн зардлыг тусгаагүй & Удаан хадгалсан байрлалын цэвэр үр дүнг зөрүүлэх эрсдэлтэй \\ \hline
+\end{tabularx}
+\end{table}
+
+Иймд энэ бүлэгт нэгтгэн харуулсан өгөөжийн дүнг бүх зардал бүрэн шингэсэн эцсийн ашиг гэж бус, сценарийн түвшний харьцуулалтын үр дүн гэж тайлбарлав.
+
+\subsection{Босго сонголтын протокол ба data-snooping эрсдэлийн хяналт}
+
+Босгын мужийн хүснэгт нь \textbf{сценарийн харьцуулалт} бөгөөд ажиллах үеийн динамик босго тааруулалт биш юм. Өөрөөр хэлбэл энэ ажилд EA талын босго 0.90 дээр тогтмол байсан ба шинжилгээ нь урьдчилан шүүсэн дохионы багцуудын үр дүнг харьцуулсан тайлангийн алхам болно.
+
+Data-snooping эрсдэлийг бууруулахын тулд босго сонголтыг дараах зарчмаар тайлбарлав:
+\begin{enumerate}
+    \item \textbf{Selection phase}: ижил журамтай сонголтын цонх дээр кандидат босгуудын харьцуулалт хийх
+    \item \textbf{Freeze}: сонгосон бодлогын мужийг (жишээ нь 0.90--0.92) тогтмолжуулах
+    \item \textbf{Confirmation}: дараагийн хугацааны цонхонд өөрчлөлтгүй баталгаажуулах
+\end{enumerate}
+
+Иймд 0.91 босго нь энэ шинжилгээний хүрээнд ажиглагдсан локал дээд цэг гэж тайлбарлагдах бөгөөд бүх нөхцөлд универсал оновчтой утга гэж дүгнэхгүй. Мөн энэ хувилбарт confirmation шатны тусдаа хугацааны цонхны дүнг бүрэн тусгаагүй тул босгоны дүгнэлтийг нөхцөлт хүрээнд авч үзсэн.
+
+\subsection{Үнэлгээний шалгуур үзүүлэлтүүд}
+
+Загварын болон системийн гүйцэтгэлийг үнэлэхэд дараах, энэ тайланд бодитоор нэгтгэн харуулсан шалгуур үзүүлэлтүүдийг ашигласан. \tref{tab:eval_metrics} нь тэдгээрийн тодорхойлолт болон үнэлгээний чиглэлийг нэгтгэн харуулав.
+
+\begin{table}[H]
+\centering
+\caption{Системийн үнэлгээний шалгуур үзүүлэлтүүд}
+\label{tab:eval_metrics}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{3.2cm}|}
+\hline
+\textbf{Үзүүлэлт} & \textbf{Тодорхойлолт} & \textbf{Үнэлгээний чиглэл} \\ \hline
+\multicolumn{3}{|l|}{\textit{Загварын ангиллын чанарын үзүүлэлтүүд (энэ ажлын үнэлгээний хүрээнд)}} \\ \hline
+Тестийн нарийвчлал (accuracy) & 2024 оны тест хуваалтын зөв ангиллын хувь & Өндөр байх тусам сайн \\ \hline
+Өндөр итгэлцэлтэй дохионы нарийвчлал & Итгэлцэл өндөр муж дахь зөв ангиллын хувь & Өндөр байх тусам сайн \\ \hline
+\multicolumn{3}{|l|}{\textit{Босгын мужийн сценарийн системийн үзүүлэлтүүд (Chapter 4-т нэгтгэн харуулсан)}} \\ \hline
+Эцсийн баланс (\$) & Сценари бүрийн туршилтын эцсийн хөрөнгө & Өндөр байх тусам сайн \\ \hline
+Цэвэр ашиг (\$) & Эцсийн баланс -- анхны хөрөнгө (\$10{,}000) & Өндөр байх тусам сайн \\ \hline
+Өгөөж (\%) & $\frac{\text{Final Balance} - 10{,}000}{10{,}000} \times 100$ & Өндөр байх тусам сайн \\ \hline
+Дохио/өдөр & Нийт дохиог backtest цонхны Даваа--Баасан арилжааны өдрийн тоонд (261) харьцуулсан давтамж & Хэрэглээний ачааллаас хамаарна \\ \hline
+Дохио тутмын ашиг (\$) & Нэг дохионд ногдох дундаж ашиг & Өндөр байх тусам сайн \\ \hline
+Гүйцэтгэлийн хувь (execution rate) & Шүүгдсэн дохионоос бодитоор нээгдэж хаагдсан арилжааны хувь & Контекстээс хамаарна \\ \hline
+Ялалтын хувь (win rate) & Хаагдсан арилжаан дахь TP эзлэх хувь & Өндөр байх тусам сайн \\ \hline
+Ялалтын хувь 95\% CI & Wilson аргаар тооцсон итгэлцлийн интервал & Нарийн байх тусам тодорхой \\ \hline
+Expectancy (R) & TP/SL=3:1 нөхцөлд нэг арилжаанд хүлээгдэх нормчилсон өгөөж & 0-ээс их байх тусам сайн \\ \hline
+Сценарийн хэлбэлзэл (balance CV) & Босгуудад харгалзах эцсийн балансын тархалтын хэлбэлзэл (std/mean) & Бага байх тусам тогтвортой \\ \hline
+Max drawdown (MaxDD) & Оргил балансаас хамгийн их уналтын хувь & Бага байх тусам сайн \\ \hline
+Sharpe & Өдөр тутмын өгөөжийн эрсдэлд нормчилсон өгөөж & Өндөр байх тусам сайн \\ \hline
+Sortino & Зөвхөн сөрөг хэлбэлзлээр нормчилсон өгөөж & Өндөр байх тусам сайн \\ \hline
+Calmar & Жилийн дүнгээр тооцсон өгөөжийг MaxDD-д харьцуулсан үзүүлэлт & Өндөр байх тусам сайн \\ \hline
+Max losing streak & Хамгийн урт дараалсан алдагдлын үзүүлэлт & Бага байх тусам тэсвэртэй \\ \hline
+\end{tabularx}
+\end{table}
+
+Энэ судалгаанд ангиллын чанарыг тестийн нарийвчлал болон өндөр итгэлцэлтэй дохионы нарийвчлалаар, системийн үр ашгийг босгын мужийн балансын нэгтгэсэн үзүүлэлтүүдээр үнэлсэн. Нэмэлтээр дохио-арилжааны хөрвүүлэлтийн чанарыг хэрэгжилтийн хувь, ялалтын хувь, ялалтын хувийн 95\% интервал, Expectancy (R), сценарийн түвшний balance CV, мөн MaxDD/Sharpe/Sortino/Calmar/хамгийн урт алдагдлын дарааллын эрсдэлийн шинжилгээтэй хамтатган нэгтгэн харуулав. Санхүүгийн туршилтад дохио/өдөр зэрэг давтамжийн үзүүлэлт нь backtest цонхны Даваа--Баасан арилжааны өдрийн тооноос (261) хамаарах тул түүний тооцооллын суурийг \tref{tab:threshold_sweep_results}-ийн доор ил тод тайлбарласан.
+
+TP/SL=3:1 нөхцөлд Expectancy-г дараах байдлаар тодорхойлно:
+\begin{equation}
+E[R] = p_{\text{win}} \cdot 3 - (1 - p_{\text{win}})
+\end{equation}
+энд $p_{\text{win}}$ нь ялалтын хувь юм. $E[R] > 0$ бол нормчилсон эрсдэл-өгөөжийн хувьд статистикийн давуу талтай, $E[R] \le 0$ бол тухайн босгоны бодлого хангалтгүйг илэрхийлнэ.
+
+%% ============================================================
+%% 3.8 Серверийн хэсгийн хэрэгжүүлэлт
+%% ============================================================
+\section{Серверийн хэсгийн хэрэгжүүлэлт}
+
+\subsection{Архитектурын үндсэн бүрэлдэхүүн}
+
+Серверийн хэсэг нь бодит цагийн мэдээлэл боловсруулах, дохио үүсгэх, хэрэглэгчийн хүсэлтийг боловсруулах, болон мобайл аппликейшнтэй өгөгдөл солилцох үүргийг гүйцэтгэнэ. \tref{tab:backend_stack} хүснэгтэд энэ давхаргын үндсэн бүрэлдэхүүнийг нэгтгэв.
+
+\begin{table}[H]
+\centering
+\caption{Серверийн хэсгийн үндсэн бүрэлдэхүүн}
+\label{tab:backend_stack}
+\begin{tabular}{|p{4.2cm}|p{9cm}|}
+\hline
+\textbf{Бүрэлдэхүүн} & \textbf{Үүрэг} \\ \hline
+API давхарга & Харагдах хэсэг (frontend)-ээс ирсэн хүсэлтийг хүлээн авч, өгөгдлийг API хариу хэлбэрээр дамжуулах \\ \hline
+Өгөгдөл хадгалалтын давхарга & Дохио, хэрэглэгчийн мэдээлэл, статистикийг найдвартай хадгалах \\ \hline
+Нэвтрэлт ба эрхийн удирдлага & Хэрэглэгчийн нэвтрэлтийн аюулгүй байдал, хандалтын эрхийн хяналтыг хангах \\ \hline
+Мэдэгдэл түгээлтийн систем & Дохио болон чухал үйл явдлын мэдээллийг хэрэглэгчид шуурхай хүргэх \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Deployment архитектур ба ажиллуулах орчин}
+
+Судалгааны прототипийг контейнерт суурилсан орчноор ажиллуулах боломжтойгоор зохион байгуулсан. Архитектурын түвшинд API үйлчилгээ болон арын ажлыг тусад нь process болгон салгаж, нэг орчинд (PaaS) бие даан скейл хийх боломж үлдээсэн. Ингэснээр хэрэглэгчийн хүсэлтийн урсгал (API) ба хугацаат тооцооллын урсгал (worker)-ыг ачааллаар нь тусгаарлан тогтвортой байдлыг нэмэгдүүлдэг.
+
+\begin{table}[H]
+\centering
+\caption{Deployment топологийн хураангуй}
+\label{tab:deployment_topology}
+\begin{tabular}{|p{3.6cm}|p{3.4cm}|p{6.0cm}|}
+\hline
+\textbf{Давхарга} & \textbf{Хэрэгжүүлэлт} & \textbf{Үүрэг} \\ \hline
+Контейнер орчин & Docker-д суурилсан ажиллах орчин & API ба worker процессийг ижил суурь image дээр тогтвортой ажиллуулах \\ \hline
+API процесс & HTTP үйлчилгээ & Нэвтрэлт, дохио, ханш, тайлангийн endpoint-уудыг харагдах хэсэг (frontend)-д хүргэх \\ \hline
+Worker процесс & Арын төлөвлөгч/worker & Төлөвлөгөөт шинэчлэлт, дохио тооцоолол, мэдэгдлийн урсгалыг тасралтгүй ажиллуулах \\ \hline
+Cloud орчин & PaaS байршуулалт & Орчны хувьсагч, process scaling, health-check дээр суурилсан ажиллагаа \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Системийн модулийн бүлгүүд}
+
+Серверийн хэсгийн бүтцийг судалгааны зорилготой уялдуулан дараах үндсэн бүлгүүдэд зохион байгуулсан.
+
+\begin{table}[H]
+\centering
+\caption{Серверийн хэсгийн функцийн бүлгүүд}
+\label{tab:service_groups}
+\begin{tabular}{|p{4.2cm}|p{9.2cm}|}
+\hline
+\textbf{Бүлэг} & \textbf{Тайлбар} \\ \hline
+Нэвтрэлт ба хэрэглэгч & Бүртгэл, нэвтрэлт, профайл шинэчлэлт, нууц үгийн удирдлага \\ \hline
+Ханшийн мэдээлэл & Бодит цагийн ханш болон сонгосон хослолын мэдээлэл авах \\ \hline
+Дохионы мэдээлэл & Одоогийн болон түүхэн дохио, гүйцэтгэлийн статистик боловсруулах \\ \hline
+Мэдээ, шинжилгээ & Эдийн засгийн мэдээ болон тайлбар шинжилгээ хүргэх \\ \hline
+Мэдэгдэл & Push болон апп доторх мэдэгдлийн тохиргоо, төлөвийн удирдлага \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Нэвтрэлтийн аюулгүй байдал ба тогтвортой ажиллагаа}
+
+Системийн нэвтрэлтийн хэсэгт богино наст токен ба сессийн баталгаажуулалт ашигласнаар буруу орчноос хандалт хийх, хугацаа хэтэрсэн сесс дахин ашиглагдах эрсдэлийг бууруулсан. Мөн серверийн тасралтгүй ажиллагааг хангахын тулд арын ажлуудын (background jobs) давхардлыг хянах, алдаа гарсан үед сэргээн оролдох бодлого хэрэгжүүлсэн.
+
+\subsection{Серверийн арын ажлууд}
+
+Серверийн хэсэг нь хэрэглэгчийн хүсэлт боловсруулахаас гадна төлөвлөгөөт арын ажлаар дараах үндсэн ажлуудыг тогтмол гүйцэтгэнэ:
+
+\begin{enumerate}
+    \item Эдийн засгийн мэдээ болон үйл явдлын мэдээллийг шинэчлэх
+    \item Өндөр нөлөөтэй үйл явдлын талаар хэрэглэгчдэд мэдэгдэл хүргэх
+    \item Бодит ханш дээр суурилан автомат дохио үүсгэх
+    \item Серверийн эхлэлд шаардлагатай өгөгдлийг урьдчилан ачаалж гүйцэтгэлийг тогтворжуулах
+\end{enumerate}
+
+\subsection{Бодит цагийн ханшийн мэдээлэл}
+
+Систем нь гол валютын хослолуудын бодит ханшийг тогтмол шинэчилж, кэшийн механизмаар давтамжтай хүсэлтийн ачааллыг бууруулан ажилладаг. Энэ нь мобайл талд мэдээлэл тасалдахгүй хүрэх нөхцөлийг бүрдүүлдэг.
+
+%% ============================================================
+%% 3.8 Мобайл аппликейшний хөгжүүлэлт
+%% ============================================================
+\section{Мобайл аппликейшний хөгжүүлэлт}
+
+\subsection{Технологийн стек}
+
+\begin{table}[H]
+\centering
+\caption{Мобайл аппликейшний технологийн стек}
+\label{tab:mobile_stack}
+\begin{tabular}{|l|l|>{\raggedright\arraybackslash}p{6cm}|}
+\hline
+\textbf{Технологи} & \textbf{Хувилбар} & \textbf{Үүрэг} \\ \hline
+React Native & 0.74.5 & Мобайл хөгжүүлэлтийн фреймворк \\ \hline
+TypeScript & 5.3.x & Төрлийн аюулгүй байдалтай код \\ \hline
+Expo & 51.0 & Хөгжүүлэлт, бэлтгэлийн хэрэгсэл \\ \hline
+React Navigation & 6.x & Дэлгэцийн навигаци (stack + Tab) \\ \hline
+React Query & 5.x & Серверийн өгөгдлийн менежмент, кэш \\ \hline
+Axios & 1.6+ & HTTP хүсэлт (auto-retry) \\ \hline
+AsyncStorage & -- & Дотоод хадгалалт (нэвтрэлтийн мэдээлэл, тохиргоо) \\ \hline
+Expo Notifications & -- & Push мэдэгдэл хүлээн авах \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Аппликейшний навигацийн бүтцийн диаграмм}
+
+Аппликейшний хэрэглэгчийн урсгалыг \fref{fig:app_navigation} харуулав. Нэвтрэлтийн дараа Bottom Tab Navigator-ийн 4 таб нэвтрэх боломжтой болно.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}[
+    auth/.style  ={rectangle, draw=purple!55, fill=purple!6,
+                   rounded corners=5pt, line width=1pt,
+                   minimum width=3.6cm, minimum height=1.1cm,
+                   align=center, font=\small\bfseries},
+    main/.style  ={rectangle, draw=orange!70!black, fill=orange!10,
+                   rounded corners=5pt, line width=1.4pt,
+                   minimum width=4.2cm, minimum height=1.2cm,
+                   align=center, font=\small\bfseries},
+    tab/.style   ={rectangle, draw=teal!55, fill=teal!5,
+                   rounded corners=5pt, line width=1pt,
+                   minimum width=3cm, minimum height=1.25cm,
+                   align=center, font=\small\bfseries},
+    modal/.style ={rectangle, draw=blue!45, fill=blue!4,
+                   rounded corners=5pt, line width=1pt, dashed,
+                   minimum width=3.4cm, minimum height=1.1cm,
+                   align=center, font=\small\bfseries},
+    lbl/.style   ={font=\scriptsize, text=black, inner sep=1.5pt},
+    arr/.style   ={-{Stealth[length=2.5mm,width=1.8mm]}, line width=0.8pt,
+                   draw=gray!55!black},
+    arrok/.style ={-{Stealth[length=2.5mm,width=1.8mm]}, line width=1pt,
+                   draw=green!50!black},
+    arrdash/.style={-{Stealth[length=2.5mm,width=1.8mm]}, line width=0.8pt,
+                    draw=blue!40, dashed},
+]
+
+%% ─── 1-р мөр: Login ────────────────────────────────────────────
+\node[auth] (login) at (7, 0) {Нэвтрэх};
+
+%% ─── 2-р мөр: SignUp + Forgot (тэгш хэмд, Login-д ойр) ────────
+\node[auth] (signup) at (2, -2.4) {Бүртгүүлэх};
+\node[auth] (forgot) at (12,-3.4) {Нууц үг сэргээх};
+
+%% ─── 3-р мөр: Verify ──────────────────────────────────────────
+\node[auth] (verify) at (2, -5) {Имэйл баталгаажуулалт};
+
+%% ─── 4-р мөр: Bottom Tab Navigator ────────────────────────────
+\node[main] (maintab) at (7, -8) {Bottom Tab Navigator};
+
+%% ─── 5-р мөр: 4 таб ───────────────────────────────────────────
+\node[tab] (home)    at (1,  -12) {Ханш\\{\scriptsize\color{teal!65} MARKET}};
+\node[tab] (pred)    at (4.8,-12) {Дохио\\{\scriptsize\color{teal!65} SIGNAL}};
+\node[tab] (news)    at (8.8,-12) {Мэдээ\\{\scriptsize\color{teal!65} NEWS}};
+\node[tab] (profile) at (12.8,-12){Профайл\\{\scriptsize\color{teal!65} PROFILE}};
+
+%% ─── Modal (баруун гадна талд) ─────────────────────────────────
+\node[modal] (notif)  at (17.8,-8)   {Мэдэгдэлүүд};
+\node[modal] (signal) at (17.8,-12)  {Дохионы дэлгэрэнгүй};
+
+%% ═══════════════════════════════════════════════════════════════
+%% СУМНУУД
+%% ═══════════════════════════════════════════════════════════════
+
+%% --- Auth: Login → SignUp (зүүнрүү → доош, тэгш өнцөг) ---
+\draw[arr] (login.west) -| (signup.north)
+    node[lbl, pos=0.25, above=2pt] {Бүртгэл үгүй};
+
+%% --- Auth: Login → Forgot (баруунруу → доош, тэгш өнцөг) ---
+\draw[arr] (login.east) -| (forgot.north)
+    node[lbl, pos=0.25, above=2pt] {Нууц үг мартсан};
+
+%% --- Auth: SignUp → Verify ---
+\draw[arr] (signup.south) -- (verify.north)
+    node[lbl, midway, right=2pt] {Код авах};
+
+%% --- Амжилтын сумнууд (ногоон → MainTab.north) ---
+
+%% Login → MainTab (голоор шууд доош)
+\draw[arrok] (login.south) -- (maintab.north)
+    node[lbl, pos=0.55, right=4pt, text=green!50!black] {Нэвтрэлт амжилттай};
+
+%% Verify → MainTab (доош → баруунруу → дээрээс .north руу)
+\draw[arrok] (verify.south) -- ++(0,-1.2)
+    node[lbl, midway, left=2pt, text=green!50!black] {Баталгаа амжилттай}
+    -| ([xshift=-1.2cm]maintab.north);
+
+%% Forgot → MainTab (доош → зүүнрүү → дээрээс .north руу)
+\draw[arrok] (forgot.south) -- ++(0,-2.8)
+    node[lbl, midway, right=2pt, text=green!50!black] {Нууц үг шинэчлэгдсэн}
+    -| ([xshift=1.2cm]maintab.north);
+
+%% --- MainTab → 4 Tabs (bus шугам) ---
+\coordinate (busc) at (7, -10.2);
+\draw[line width=1pt, gray!40] (maintab.south) -- (busc);
+\draw[line width=1pt, gray!40] (1, -10.2) -- (12.8, -10.2);
+\foreach \t in {home, pred, news, profile}
+    \draw[arr] (\t |- busc) -- (\t.north);
+
+%% --- Modal руу (тасархай) ---
+
+%% MainTab → Notifications (хэвтээ шугам)
+\draw[arrdash] (maintab.east) -- (notif.west)
+    node[lbl, midway, above=2pt] {Хонхны дүрс};
+
+%% Prediction → Signal (доод талаар тойрч)
+\draw[arrdash] (pred.south) -- ++(0,-0.8) -| (signal.south)
+    node[lbl, pos=0.5, below=2pt] {Дохио сонгох};
+
+\end{tikzpicture}%
+}
+\caption{Мобайл аппликейшний хэрэглэгчийн навигацийн урсгал}
+\label{fig:app_navigation}
+\end{figure}
+
+\subsection{Хэрэглэгчийн нэвтрэлтийн дарааллын диаграмм}
+
+\fref{fig:auth_sequence} нь хэрэглэгч бүртгүүлэх болон нэвтрэх дарааллыг харуулав.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{
+\begin{tikzpicture}[
+    font=\small,
+    lifeline/.style={dashed, gray},
+    msg/.style={-{Stealth[length=2.5mm]}, thick},
+    rmsg/.style={-{Stealth[length=2.5mm]}, thick, dashed},
+    actor/.style={rectangle, draw, fill=#1, minimum width=2cm, minimum height=0.6cm, align=center, font=\small\bfseries, rounded corners=3pt},
+    note/.style={rectangle, draw, fill=yellow!10, font=\scriptsize, align=left, rounded corners=2pt}
+]
+
+% Оролцогчид
+\node[actor=gray!20] (user) at (0,0) {Хэрэглэгч};
+\node[actor=purple!15] (app) at (4.5,0) {Мобайл апп};
+\node[actor=orange!15] (backend) at (9.5,0) {Серверийн хэсэг};
+\node[actor=blue!15] (db) at (14,0) {Өгөгдлийн сан};
+
+% Амьдралын шугамууд
+\draw[lifeline] (0,-0.3) -- (0,-14);
+\draw[lifeline] (4.5,-0.3) -- (4.5,-14);
+\draw[lifeline] (9.5,-0.3) -- (9.5,-14);
+\draw[lifeline] (14,-0.3) -- (14,-14);
+
+% === БҮРТГЭЛ ХЭСЭГ ===
+\node[note, fill=blue!5] at (7,-1.3) {\textbf{Бүртгүүлэх үйлдэл}};
+
+\draw[msg] (0,-1.5) -- node[above, font=\scriptsize] {Нэр, имэйл, нууц үг оруулах} (4.5,-1.5);
+\draw[msg] (4.5,-2.2) -- node[above, font=\scriptsize] {Бүртгэлийн хүсэлт} (9.5,-2.2);
+\draw[msg] (9.5,-2.9) -- node[above, font=\scriptsize] {Баталгаажуулах мэдээлэл хадгалах} (14,-2.9);
+\draw[rmsg] (14,-3.4) -- node[above, font=\scriptsize] {OK} (9.5,-3.4);
+
+\node[note] at (12,-4) {Имэйлээр 6 оронтой\\код илгээх (SMTP)};
+
+\draw[rmsg] (9.5,-4.6) -- node[above, font=\scriptsize] {Код илгээсэн} (4.5,-4.6);
+\draw[rmsg] (4.5,-5.1) -- node[above, font=\scriptsize] {Код оруулна уу} (0,-5.1);
+
+\draw[msg] (0,-5.8) -- node[above, font=\scriptsize] {6 оронтой код оруулах} (4.5,-5.8);
+\draw[msg] (4.5,-6.4) -- node[above, font=\scriptsize] {Баталгаажуулах хүсэлт} (9.5,-6.4);
+\draw[msg] (9.5,-7) -- node[above, font=\scriptsize] {Хэрэглэгч үүсгэх, түр мэдээлэл цэвэрлэх} (14,-7);
+\draw[rmsg] (14,-7.5) -- node[above, font=\scriptsize] {OK} (9.5,-7.5);
+\draw[rmsg] (9.5,-8) -- node[above, font=\scriptsize] {Нэвтрэлтийн токен буцаах} (4.5,-8);
+\draw[rmsg] (4.5,-8.5) -- node[above, font=\scriptsize] {Нэвтрэлт амжилттай} (0,-8.5);
+
+% === НЭВТРЭХ ХЭСЭГ ===
+\node[note, fill=blue!5] at (7,-9.7) {\textbf{Нэвтрэх үйлдэл}};
+
+\draw[msg] (0,-9.9) -- node[above, font=\scriptsize] {Имэйл, нууц үг} (4.5,-9.9);
+\draw[msg] (4.5,-10.5) -- node[above, font=\scriptsize] {Нэвтрэх хүсэлт} (9.5,-10.5);
+\draw[msg] (9.5,-11.1) -- node[above, font=\scriptsize] {Хэрэглэгчийн мэдээлэл шалгах} (14,-11.1);
+\draw[rmsg] (14,-11.6) -- node[above, font=\scriptsize] {Хэрэглэгч олдсон} (9.5,-11.6);
+
+\node[note] at (12,-12.2) {Нэвтрэлтийн токен үүсгэх\\(богино хугацаат бодлого)};
+
+\draw[rmsg] (9.5,-12.8) -- node[above, font=\scriptsize] {Нэвтрэлтийн токен} (4.5,-12.8);
+\draw[rmsg] (4.5,-13.3) -- node[above, font=\scriptsize] {Нүүр дэлгэц рүү шилжих} (0,-13.3);
+
+\end{tikzpicture}
+}
+\caption{Хэрэглэгчийн бүртгэл ба нэвтрэлтийн дарааллын диаграмм (sequence diagram)}
+\label{fig:auth_sequence}
+\end{figure}
+
+\subsection{Бодит цагийн өгөгдлийн менежмент}
+
+Аппликейшн нь серверийн өгөгдлийг бодит цагийн горимоор удирдаж, тодорхой давтамжаар автоматаар шинэчилдэг. Мөн алдаа гарсан үед сэргээн оролдох бодлого болон сессийн хамгаалалтын механизмыг ашигласнаар хэрэглэгчийн урсгал тасалдах эрсдэлийг бууруулсан.
+
+%% ============================================================
+%% 3.9 Хөгжүүлэлтийн үе шатууд
+%% ============================================================
+\section{Загварын давталтат сайжруулалт}
+
+DSR арга зүйн дагуу загварын хөгжүүлэлтийг 7 давталтат (iterative) үе шатаар явуулсан. Үе шат бүрт ``бүтээх $\to$ үнэлэх $\to$ сайжруулах'' мөчлөгийг давтаж, өмнөх хувилбарын түүхэн өгөгдөл дээрх системийн туршилтын (backtesting) үр дүнд тулгуурлан сул талыг зассан. \fref{fig:dev_workflow} нь энэ давталтат урсгал болон үе шат бүрийн гол өөрчлөлтийг нэгтгэн харуулав.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    phase/.style={rectangle, draw=gray!60, fill=#1, rounded corners=5pt,
+                  minimum width=3.2cm, minimum height=0.9cm,
+                  align=center, font=\small\bfseries},
+    desc/.style={font=\small, align=left, text width=8.5cm, anchor=west},
+    arrow/.style={-{Stealth[length=3mm]}, thick, gray!50},
+]
+
+\def\dy{-1.6}
+
+%% ─── Үе шатууд (босоо, зүүн талд) + тайлбар (баруун талд) ──
+\node[phase=blue!15]   (p1) at (0, 0)      {Үе шат 1};
+\node[phase=blue!20]   (p2) at (0, \dy)     {Үе шат 2};
+\node[phase=green!15]  (p3) at (0, 2*\dy)   {Үе шат 3};
+\node[phase=green!20]  (p4) at (0, 3*\dy)   {Үе шат 4};
+\node[phase=orange!15] (p5) at (0, 4*\dy)   {Үе шат 5};
+\node[phase=orange!25] (p6) at (0, 5*\dy)   {Үе шат 6};
+\node[phase=red!15]    (p7) at (0, 6*\dy)   {Үе шат 7};
+
+%% ─── Сумнууд ───────────────────────────────────────────────
+\draw[arrow] (p1) -- (p2);
+\draw[arrow] (p2) -- (p3);
+\draw[arrow] (p3) -- (p4);
+\draw[arrow] (p4) -- (p5);
+\draw[arrow] (p5) -- (p6);
+\draw[arrow] (p6) -- (p7);
+
+%% ─── Тайлбарууд (баруун талд) ──────────────────────────────
+\node[desc] at (2.6, 0)      {\textbf{ATR шүүлтүүр} -- босго 3$\to$4 пипс. Бага хэлбэлзэлтэй 86.8\% дохиог хассан};
+\node[desc] at (2.6, \dy)     {\textbf{Шинж чанар (feature) нэмэх} -- 15 нэмэлт шинж чанар (feature) нэмсэн (нийт 63)};
+\node[desc] at (2.6, 2*\dy)   {\textbf{Загварын олон янз} -- ашиглаж байсан 9 загвараас сайн 3-ыг сонгон ашигласан (LGB, XGB, Cat)};
+\node[desc] at (2.6, 3*\dy)   {\textbf{Trailing stop} -- ашгийн явцад SL-г дагуулан шилжүүлэх стратеги. Ашигтай арилжааг урт хугацаагаар барих};
+\node[desc] at (2.6, 4*\dy)   {\textbf{drawdown засвар} -- байрлалын хяналт ба эрсдэлийн хязгаарыг чангатгаж Max DD бууруулсан};
+\node[desc] at (2.6, 5*\dy)   {\textbf{Хэт нийцэл (overfitting) засвар} -- 75$\to$48 шинж чанар (feature). WFV шинжилгээ хийсэн};
+\node[desc] at (2.6, 6*\dy)   {\textbf{Чанартай дохио} -- итгэлцэл (confidence)$\geq$90\%, ATR$\geq$4.0, TP:SL=3:1. Чанарыг эрс сайжруулсан};
+
+%% ─── Холбоос шугамууд ──────────────────────────────────────
+\foreach \i in {1,...,7}
+    \draw[gray!35, densely dotted] (p\i.east) -- ++(0.7,0);
+
+\end{tikzpicture}
+\caption{Загварын давталтат сайжруулалтын үе шатууд ба гол өөрчлөлтүүд}
+\label{fig:dev_workflow}
+\end{figure}
+

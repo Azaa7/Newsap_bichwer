@@ -60,7 +60,7 @@
 
 Мөн өгөгдлийн урсгалын тогтвортой байдлыг хангах зорилгоор realtime listener, polling шалгалт, foreground сэргэлтийн хяналт, offline queue болон retry/backoff синхрончлолын механизмуудыг арга зүйн түвшинд нэгтгэн хэрэглэсэн.
 
-Үнэлгээний арга зүйг гурван түвшинд тодорхойлсон. Нэгдүгээр түвшин: нэгж баталгаажуулалт (ангиллын дүрэм, recommendation тооцоолол, шүүлтийн нөхцөл). Хоёрдугаар түвшин: интеграцийн баталгаажуулалт (RSS импорт, Firestore урсгал, notification хүргэлт, хэрэглэгчийн төлөвийн шинэчлэлт). Гуравдугаар түвшин: хэрэглээний сценарийн баталгаажуулалт (нэвтрэх, feed ашиглах, like/save, offline ашиглалт, сэргээх). Ийм шаталсан арга нь зөвхөн функц ажиллаж байна уу гэдгээс илүүтэйгээр бодит хэрэглээний нөхцөлд систем тогтвортой ажиллаж чадах эсэхийг шалгахад чиглэсэн.
+Үнэлгээний арга зүйг гурван түвшинд тодорхойлсон. Нэгдүгээр түвшин: нэгж баталгаажуулалт (ангиллын дүрэм, recommendation тооцоолол, шүүлтийн нөхцөл). Хоёрдугаар түвшин: интеграцийн баталгаажуулалт (RSS импорт, Firestore урсгал, notification хүргэлт, хэрэглэгчийн төлөвийн шинэчлэлт). Гуравдугаар түвшин: хэрэглээний scenario (хэрэглэгчийн үйлдлийн нөхцөл)-ийн баталгаажуулалт (нэвтрэх, feed ашиглах, like/save, offline ашиглалт, сэргээх). Ийм шаталсан арга нь зөвхөн функц ажиллаж байна уу гэдгээс илүүтэйгээр бодит хэрэглээний нөхцөлд систем тогтвортой ажиллаж чадах эсэхийг шалгахад чиглэсэн.
 
 \begin{center}
 \begin{tikzpicture}[font=\footnotesize]
@@ -96,41 +96,158 @@
 Гэсэн хэдий ч цаашдын судалгаанд collaborative суурь оноолт, embedding-тай семантик эрэмбэлэлт, A/B туршилтад суурилсан жингийн динамик тохиргоо, эх сурвалжийн автомат итгэлцлийн индекс зэрэг чиглэлийг нэмэх боломжтой. Энэ нь системийн дараагийн үе шатны хөгжүүлэлтийг дата-үндэслэлтэй, илүү өндөр нарийвчлалтай болгоход чухал ач холбогдолтой.
 
 \columnbreak
-\renewcommand{\bibsection}{\noindent\textbf{5. Ном зүй}\par\vspace{1mm}}
+\noindent\textbf{5. Ном зүй}\par\vspace{1mm}
 
-\begin{thebibliography}{99}
-\bibitem[Burke(2018)]{tov-burke2018}
-Robin Burke. \textit{Hybrid recommender systems: Survey and experiments}. \textit{User Modeling and User-Adapted Interaction}, 12(4):331--370, 2018.
+\begin{flushleft}
+\small
+\noindent Robin Burke. \textit{Hybrid recommender systems: Survey and experiments}. \textit{User Modeling and User-Adapted Interaction}, 12(4):331--370, 2018.
 
-\bibitem[DataReportal(2025)]{tov-datareportal2025}
-DataReportal. \textit{Digital 2025: Mongolia}, 2025. URL: \url{https://datareportal.com/reports/digital-2025-mongolia}. Accessed: March 2025.
+\noindent DataReportal. \textit{Digital 2025: Mongolia}, 2025. URL: \url{https://datareportal.com/reports/digital-2025-mongolia}. Accessed: March 2025.
 
-\bibitem[Expo(2025)]{tov-expo2025}
-Expo. \textit{Expo documentation}, 2025. URL: \url{https://docs.expo.dev}. Accessed: 2025.
+\noindent Expo. \textit{Expo documentation}, 2025. URL: \url{https://docs.expo.dev}. Accessed: 2025.
 
-\bibitem[Google(2025a)]{tov-fcm2025}
-Google. \textit{Firebase cloud messaging}, 2025a. URL: \url{https://firebase.google.com/docs/cloud-messaging}.
+\noindent Google. \textit{Firebase cloud messaging}, 2025a. URL: \url{https://firebase.google.com/docs/cloud-messaging}.
 
-\bibitem[Google(2025b)]{tov-firebase2025}
-Google. \textit{Firebase documentation}, 2025b. URL: \url{https://firebase.google.com/docs}. Accessed: 2025.
+\noindent Google. \textit{Firebase documentation}, 2025b. URL: \url{https://firebase.google.com/docs}. Accessed: 2025.
 
-\bibitem[IRI(2024)]{tov-iri2024}
-International Republican Institute. \textit{Media consumption in Mongolia}, 2024.
+\noindent International Republican Institute. \textit{Media consumption in Mongolia}, 2024.
 
-\bibitem[Koren and Bell(2019)]{tov-koren2019}
-Yehuda Koren and Robert Bell. \textit{Advances in collaborative filtering}. In \textit{Recommender Systems Handbook}, pp. 77--118, 2019.
+\noindent Yehuda Koren and Robert Bell. \textit{Advances in collaborative filtering}. In \textit{Recommender Systems Handbook}, pp. 77--118, 2019.
 
-\bibitem[Lops et~al.(2020)]{tov-lops2020}
-Pasquale Lops, Marco de Gemmis, and Giovanni Semeraro. \textit{Content-based recommender systems: State of the art and trends}. In \textit{Recommender Systems Handbook}, pp. 73--105, 2020.
+\noindent Pasquale Lops, Marco de Gemmis, and Giovanni Semeraro. \textit{Content-based recommender systems: State of the art and trends}. In \textit{Recommender Systems Handbook}, pp. 73--105, 2020.
 
-\bibitem[Meta(2025)]{tov-reactnative2025}
-Meta. \textit{React Native: Learn once, write anywhere}, 2025. URL: \url{https://reactnative.dev}. Accessed: 2025.
+\noindent Meta. \textit{React Native: Learn once, write anywhere}, 2025. URL: \url{https://reactnative.dev}. Accessed: 2025.
 
-\bibitem[Ricci et~al.(2015)]{tov-ricci2015}
-Francesco Ricci, Lior Rokach, and Bracha Shapira. \textit{Recommender Systems Handbook}. Springer, 2nd edition, 2015.
+\noindent Francesco Ricci, Lior Rokach, and Bracha Shapira. \textit{Recommender Systems Handbook}. Springer, 2nd edition, 2015.
 
-\bibitem[NSO(2024)]{tov-nso2024}
-Үндэсний Статистикийн Хороо. \textit{Монгол Улсын Статистикийн мэдээлэл 2024}, 2024.
-\end{thebibliography}
+\noindent Үндэсний Статистикийн Хороо. \textit{Монгол Улсын Статистикийн мэдээлэл 2024}, 2024.
+\end{flushleft}
+
+\end{multicols*}
+\clearpage
+\addtotoc{Summary}
+\thispagestyle{plain}
+
+\vspace*{-6mm}
+\begin{center}
+\textbf{\large NEWSAP -- Mobile Information Application Based on User Interests}\\[1mm]
+\end{center}
+
+\begin{flushright}
+COMPUTER SCIENCE ENGINEERING\\
+Student: S21c110b, B. BAZARRAGCHAA\\
+Supervisor: N. SORONZONBOLD
+\end{flushright}
+
+\vspace{1mm}
+\setlength{\columnsep}{8mm}
+\begin{multicols*}{2}
+\setlength{\parskip}{6pt}
+
+\noindent\textbf{1. Introduction}
+
+In the contemporary digital environment, information consumption has increased sharply, while mobile devices and social platforms have become the primary channels for news consumption. Although this transition has accelerated access to information, it has also generated three major challenges for users. First, it is difficult to assess source credibility within a limited time. Second, repeated coverage of the same topic across multiple channels increases users' cognitive load. Third, the continuous flow of irrelevant content reduces the efficiency of information consumption.
+
+Under these conditions, the NEWSAP research project was conducted to design and implement a personalized news system for Mongolian users at an engineering level and to evaluate its effectiveness in a practical usage environment. The core research question is defined as follows: how can a system be designed to deliver news from verified sources in a manner that is personalized, reliable, timely, and resilient to service interruptions?
+
+To address this objective, the following sub-objectives were established: (i) standardize the data flow for news collection and categorization, (ii) develop recommendation logic that integrates user profiles, behavioral history, and content features, (iii) incorporate reliability mechanisms required in real-world usage conditions, such as realtime updates, push notifications, and offline synchronization, and (iv) validate system performance using both user-centered and technical indicators.
+
+Accordingly, this work is not merely an application development report; rather, it is an applied research study that integrates information systems theory, architectural design, and empirical evaluation into a unified framework.
+
+\noindent\textbf{2. Theoretical Foundation and Current State of Research}
+
+The theoretical foundation of this study encompasses personalized information systems, recommendation model design, information quality assessment, and user-centered design. Recommendation models are commonly categorized into three major approaches: content-based, collaborative filtering, and hybrid. Content-based approaches rely on article-level attributes (category, keywords, and topic), offering high interpretability. Collaborative filtering leverages patterns in collective user behavior and performs effectively at scale, but it is vulnerable to sparse data during early-stage deployment.
+
+In practical applications, numerous studies have shown that hybrid approaches are generally more effective than relying on a single method. NEWSAP follows this principle by applying a unified scoring logic that combines user-interest profiles, like/save interaction history, reading patterns, article recency, and content relevance. This approach enables the system to prioritize not only similar content, but also content that is practically useful in real usage contexts.
+
+An assessment of the current Mongolian-language news ecosystem highlights three key requirements. First, a unified feed that consolidates multiple sources is essential. Second, a ranking mechanism is required to surface highly relevant information from large content volumes. Third, because user activity is often intermittent, the architecture must support stable recovery of information flow when users re-enter the application after inactive periods.
+
+\begin{center}
+\small
+\begin{tabular}{|p{1.3cm}|p{1.9cm}|p{2.4cm}|}
+\hline
+\textbf{Approach} & \textbf{Strength} & \textbf{Implementation in NEWSAP} \\
+\hline
+Content-based & Highly interpretable and responsive to newly published content & Initial scoring based on category, keywords, and topic \\
+\hline
+Collaborative filtering & Captures latent preference patterns from collective behavior & Baseline data prepared for integration in future expansion stages \\
+\hline
+Hybrid & Balances multiple factors and remains robust in practical use & Adopted as the core recommendation engine \\
+\hline
+\end{tabular}
+\end{center}
+
+This theoretical and state-of-the-art analysis served as the foundation for defining the research methodology, architectural choices, and evaluation criteria.
+
+\noindent\textbf{3. Research Methodology}
+
+The methodology was structured using a design science approach and an iterative development cycle. At the implementation level, the frontend was developed with React Native and Expo SDK 54, while backend services and the data layer were built on Firebase (Authentication, Firestore, Storage, and Cloud Functions). This stack was selected to balance development speed, realtime data support, mobile compatibility, and long-term extensibility.
+
+For content acquisition, RSS sources were imported at regular intervals, and a pipeline was implemented for XML parsing, fallback retrieval, and duplicate filtering. During categorization, a keyword-based rule-driven NLP method was applied, and during recommendation, a unified multi-factor scoring model was used. At a conceptual level, the model combines interest alignment, behavioral weighting, and recency weighting, while penalizing duplicate or already-consumed content.
+
+To ensure data-flow stability, the methodology also integrated realtime listeners, polling-based checks, foreground recovery monitoring, and offline queue mechanisms with retry/backoff synchronization.
+
+The evaluation methodology was defined across three levels. Level 1: unit validation (categorization rules, recommendation calculations, and filtering conditions). Level 2: integration validation (RSS import flow, Firestore data pipeline, notification delivery, and user-state updates). Level 3: usage-scenario validation (authentication, feed interaction, like/save behavior, offline usage, and state restoration). This layered methodology was designed to assess not only functional correctness, but also operational robustness under real-world usage conditions.
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\node[draw, rounded corners, fill=blue!8, align=center, text width=5.9cm] (b1) at (0,0) {Problem and need\\ identification};
+\node[draw, rounded corners, fill=blue!8, align=center, text width=5.9cm] (b2) at (0,-1.1) {Theoretical foundation\\ and current state};
+\node[draw, rounded corners, fill=blue!8, align=center, text width=5.9cm] (b3) at (0,-2.2) {Architecture and data-flow\\ modeling};
+\node[draw, rounded corners, fill=blue!8, align=center, text width=5.9cm] (b4) at (0,-3.3) {Implementation of\\ recommendation logic};
+\node[draw, rounded corners, fill=blue!8, align=center, text width=5.9cm] (b5) at (0,-4.4) {Testing, evaluation,\\ and improvement};
+\draw[->, thick] (b1.south) -- (b2.north);
+\draw[->, thick] (b2.south) -- (b3.north);
+\draw[->, thick] (b3.south) -- (b4.north);
+\draw[->, thick] (b4.south) -- (b5.north);
+\end{tikzpicture}
+\end{center}
+
+Accordingly, the methodology provides an integrated framework that simultaneously addresses architectural implementation, technical performance evaluation, and reliability engineering.
+
+\noindent\textbf{4. Research Results}
+
+The research outcomes were evaluated across three dimensions: technical performance, reliability, and content-processing quality. Results indicate that the system's core functions operate consistently, and that content selection and ranking behavior aligns with the intended methodological design.
+
+From a technical perspective, key indicators, including feed update continuity, RSS import cycle stability, notification delivery reliability, and recommendation-list ranking behavior, satisfied practical usage requirements.
+
+Reliability testing further demonstrated that under short-term RSS source interruptions, network disconnections, and notification delivery loss scenarios, the system maintained operational continuity and recovered to normal state through fallback and retry mechanisms. This confirms that the architectural design is robust not only in nominal operation, but also under fault conditions.
+
+In summary, NEWSAP achieved the following practical contributions:
+\begin{enumerate}
+\item Reduced user search burden by consolidating information from multiple sources.
+\item Increased access to highly relevant content through personalized recommendation mechanisms.
+\item Established a disruption-resilient user experience through offline synchronization and reliable data-flow handling.
+\end{enumerate}
+
+Nevertheless, future work may incorporate collaborative baseline scoring, embedding-based semantic ranking, dynamic weight calibration through A/B testing, and automated source credibility indexing. These directions are important for advancing the next development stage toward more data-driven and higher-precision system behavior.
+
+\columnbreak
+\noindent\textbf{5. References}\par\vspace{1mm}
+
+\begin{flushleft}
+\small
+\noindent Robin Burke. \textit{Hybrid recommender systems: Survey and experiments}. \textit{User Modeling and User-Adapted Interaction}, 12(4):331--370, 2018.
+
+\noindent DataReportal. \textit{Digital 2025: Mongolia}, 2025. URL: \url{https://datareportal.com/reports/digital-2025-mongolia}. Accessed: March 2025.
+
+\noindent Expo. \textit{Expo documentation}, 2025. URL: \url{https://docs.expo.dev}. Accessed: 2025.
+
+\noindent Google. \textit{Firebase cloud messaging}, 2025a. URL: \url{https://firebase.google.com/docs/cloud-messaging}.
+
+\noindent Google. \textit{Firebase documentation}, 2025b. URL: \url{https://firebase.google.com/docs}. Accessed: 2025.
+
+\noindent International Republican Institute. \textit{Media consumption in Mongolia}, 2024.
+
+\noindent Yehuda Koren and Robert Bell. \textit{Advances in collaborative filtering}. In \textit{Recommender Systems Handbook}, pp. 77--118, 2019.
+
+\noindent Pasquale Lops, Marco de Gemmis, and Giovanni Semeraro. \textit{Content-based recommender systems: State of the art and trends}. In \textit{Recommender Systems Handbook}, pp. 73--105, 2020.
+
+\noindent Meta. \textit{React Native: Learn once, write anywhere}, 2025. URL: \url{https://reactnative.dev}. Accessed: 2025.
+
+\noindent Francesco Ricci, Lior Rokach, and Bracha Shapira. \textit{Recommender Systems Handbook}. Springer, 2nd edition, 2015.
+
+\noindent National Statistics Office of Mongolia. \textit{Statistical Information of Mongolia 2024}, 2024.
+\end{flushleft}
 
 \end{multicols*}

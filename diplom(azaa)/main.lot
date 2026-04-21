@@ -1,22 +1,25 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {3.1}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Дэлхийн тэргүүлэх мэдээний платформуудын харьцуулалт}}{4}{table.caption.31}%
-\contentsline {table}{\numberline {3.2}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Монголын мэдээний платформуудын харьцуулалт}}{5}{table.caption.33}%
-\contentsline {table}{\numberline {3.3}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces React Native + Expo-ийн давуу тал}}{7}{table.caption.42}%
-\contentsline {table}{\numberline {3.4}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Контент ашиглах аргуудын харьцуулалт}}{7}{table.caption.46}%
+\contentsline {table}{\numberline {3.1}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Дэлхийн тэргүүлэх мэдээний платформуудын харьцуулалт}}{4}{table.caption.30}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Монголын мэдээний платформуудын харьцуулалт}}{5}{table.caption.32}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Recommendation аргуудын онолын харьцуулалт}}{6}{table.caption.38}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces NLP ангиллын аргуудын онолын харьцуулалт}}{7}{table.caption.42}%
+\contentsline {table}{\numberline {3.5}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces React Native + Expo-ийн давуу тал}}{8}{table.caption.46}%
+\contentsline {table}{\numberline {3.6}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Контент ашиглах аргуудын харьцуулалт}}{10}{table.caption.50}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {4.1}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Үндсэн шаардлагууд ба хэрэгжүүлэлтийн хамаарал}}{9}{table.caption.51}%
-\contentsline {table}{\numberline {4.2}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Функциональ бус шаардлага ба техник баталгаа}}{9}{table.caption.52}%
-\contentsline {table}{\numberline {4.3}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Recommendation онооны бүрэлдэхүүн ба нөлөөллийн тайлбар}}{13}{table.caption.70}%
-\contentsline {table}{\numberline {4.4}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Аюулгүй байдлын арга хэмжээний бүтэц}}{17}{table.caption.85}%
-\contentsline {table}{\numberline {4.5}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Олон хэлний дэмжлэгийн арга зүйн зураглал}}{18}{table.caption.90}%
-\contentsline {table}{\numberline {4.6}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Баталгаажуулалтын түвшин ба шалгах объект}}{18}{table.caption.92}%
-\contentsline {table}{\numberline {4.7}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Арга зүйн хэрэгжилтийн гол эрсдэл ба бууруулах арга}}{19}{table.caption.94}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Үндсэн шаардлага ба хэрэгжүүлэлтийн зураглал}}{12}{table.caption.55}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Функциональ бус шаардлага ба техникийн баталгаажуулалт}}{12}{table.caption.56}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Recommendation онооны бүрэлдэхүүн ба нөлөөллийн тайлбар}}{17}{table.caption.74}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Аюулгүй байдлын арга хэмжээний бүтэц}}{21}{table.caption.89}%
+\contentsline {table}{\numberline {4.5}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Notification функцийн хэрэгжүүлэлтийн зураглал}}{22}{table.caption.91}%
+\contentsline {table}{\numberline {4.6}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces NLP ангиллын үнэлгээний тооцоолол (ангилал тус бүрээр)}}{23}{table.caption.98}%
+\contentsline {table}{\numberline {4.7}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Олон хэлний дэмжлэгийн арга зүйн зураглал}}{24}{table.caption.104}%
+\contentsline {table}{\numberline {4.8}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Нэвтрэлтийн (Login) урсгалын арга зүйн загвар}}{25}{table.caption.106}%
+\contentsline {table}{\numberline {4.9}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Арга зүйн хэрэгжилтийн гол эрсдэл ба бууруулах арга}}{25}{table.caption.108}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {5.1}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Эцсийн хувилбарт ашигласан технологиуд}}{20}{table.caption.99}%
-\contentsline {table}{\numberline {5.2}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Кодын хэмжээний статистик}}{21}{table.caption.101}%
-\contentsline {table}{\numberline {5.3}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Функциональ туршилтын үр дүн}}{21}{table.caption.103}%
-\contentsline {table}{\numberline {5.4}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Гүйцэтгэлийн хэмжилтийн үр дүн}}{22}{table.caption.105}%
-\contentsline {table}{\numberline {5.5}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces NLP ангиллын нарийвчлал (ангилал тус бүрээр)}}{23}{table.caption.114}%
-\contentsline {table}{\numberline {5.6}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Илэрсэн алдаа ба шийдэл}}{24}{table.caption.116}%
-\contentsline {table}{\numberline {5.7}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Судалгааны зорилтуудын биелэлт}}{24}{table.caption.118}%
+\contentsline {table}{\numberline {5.1}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Эцсийн хувилбарт ашигласан технологиуд}}{27}{table.caption.113}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Кодын хэмжээний статистик}}{27}{table.caption.115}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Функциональ туршилтын үр дүн}}{28}{table.caption.117}%
+\contentsline {table}{\numberline {5.4}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Гүйцэтгэлийн хэмжилтийн үр дүн}}{29}{table.caption.119}%
+\contentsline {table}{\numberline {5.5}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Илэрсэн алдаа ба шийдэл}}{30}{table.caption.128}%
+\contentsline {table}{\numberline {5.6}{\ignorespaces \xpg@aux {}{mongolian}\ignorespaces Судалгааны зорилтуудын биелэлт}}{31}{table.caption.130}%

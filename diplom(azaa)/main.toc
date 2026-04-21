@@ -1,8 +1,8 @@
 \xpg@aux {}{mongolian}
-\contentsline {chapter}{Нүүр хуудас}{i}{dummy.1}%
-\contentsline {chapter}{Хураангуй}{i}{dummy.2}%
+\contentsline {chapter}{Хураангуй}{i}{dummy.1}%
 \xpg@aux {}{english}
 \xpg@aux {}{mongolian}
+\contentsline {chapter}{Гарчиг}{iii}{dummy.2}%
 \contentsline {chapter}{Товчилсон үгсийн жагсаалт}{v}{dummy.3}%
 \contentsline {chapter}{Хүснэгтийн жагсаалт}{vi}{dummy.5}%
 \contentsline {chapter}{Зургийн жагсаалт}{vii}{dummy.7}%
@@ -16,55 +16,58 @@
 \contentsline {subsection}{\numberline {2.3.1}Судалгааны объект}{3}{subsection.23}%
 \contentsline {subsection}{\numberline {2.3.2}Хамрах хүрээ}{3}{subsection.24}%
 \contentsline {chapter}{\numberline {3}Судалгааны сэдвийн онол, өнөөгийн түвшин}{4}{chapter.25}%
-\contentsline {section}{\numberline {3.1}гар утасны мэдээний аппы хөгжлийн чиг хандлага}{4}{section.26}%
+\contentsline {section}{\numberline {3.1}Гар утасны мэдээний платформын хөгжлийн чиг хандлага}{4}{section.26}%
 \contentsline {subsection}{\numberline {3.1.1}Дэлхийн тэргүүлэх мэдээний платформууд}{4}{subsection.30}%
 \contentsline {section}{\numberline {3.2}Монголын мэдээллийн орчны дүн шинжилгээ}{4}{section.32}%
-\contentsline {section}{\numberline {3.3}санал болголтын системийн онол}{5}{section.34}%
-\contentsline {subsection}{\numberline {3.3.1}агуулгад суурилсан шүүлт (Агуулгад суурилсан шүүлтүүр)}{5}{subsection.35}%
+\contentsline {section}{\numberline {3.3}Recommendation System-ийн Онол}{5}{section.34}%
+\contentsline {subsection}{\numberline {3.3.1}Content-based Filtering (Агуулгад Суурилсан Шүүлтүүр)}{5}{subsection.35}%
 \contentsline {subsection}{\numberline {3.3.2}Collaborative Filtering (Хамтын шүүлтүүр)}{5}{subsection.36}%
 \contentsline {subsection}{\numberline {3.3.3}Hybrid Approach (Хосолмол арга)}{6}{subsection.37}%
-\contentsline {section}{\numberline {3.4}RSS мэдээний урсгал технологи}{6}{section.38}%
-\contentsline {section}{\numberline {3.5}NLP түлхүүр үгийн ангилал}{6}{section.39}%
-\contentsline {section}{\numberline {3.6}Ашигласан технологийн стек}{7}{section.40}%
-\contentsline {subsection}{\numberline {3.6.1}React Native ба Expo}{7}{subsection.41}%
-\contentsline {subsection}{\numberline {3.6.2}Firebase}{7}{subsection.43}%
-\contentsline {subsection}{\numberline {3.6.3}Expo Notification ба Background Fetch}{7}{subsection.44}%
-\contentsline {section}{\numberline {3.7}Мэдээний контентийн ёс зүйн асуудал}{7}{section.45}%
-\contentsline {chapter}{\numberline {4}Судалгааны арга зүй}{8}{chapter.47}%
-\contentsline {section}{\numberline {4.1}Судалгааны дизайн ба хэрэгжүүлэлтийн хүрээ}{8}{section.48}%
-\contentsline {section}{\numberline {4.2}Шаардлага ба хэрэгжүүлэлтийн зураглал}{8}{section.50}%
-\contentsline {section}{\numberline {4.3}Системийн архитектур ба өгөгдлийн урсгал}{9}{section.53}%
-\contentsline {subsection}{\numberline {4.3.1}Use Case UML (ерөнхий загвар)}{11}{subsection.59}%
-\contentsline {subsection}{\numberline {4.3.2}Use Case UML (админы контент удирдлага)}{12}{subsection.65}%
-\contentsline {section}{\numberline {4.4}Recommendation арга ба тооцооллын загвар}{12}{section.67}%
-\contentsline {subsection}{\numberline {4.4.1}Recommendation жингийн бүрэлдэхүүний инженерчлэлийн тайлбар}{13}{subsection.69}%
-\contentsline {subsection}{\numberline {4.4.2}Recommendation жишээ тооцооллын задлал}{14}{subsection.71}%
-\contentsline {section}{\numberline {4.5}Контент импорт, realtime шинэчлэлт ба offline үргэлжлэл}{14}{section.73}%
-\contentsline {subsection}{\numberline {4.5.1}RSS импорт ба ангилал}{14}{subsection.74}%
-\contentsline {subsection}{\numberline {4.5.2}Realtime import}{14}{subsection.78}%
-\contentsline {subsection}{\numberline {4.5.3}Offline үргэлжлэл}{15}{subsection.80}%
-\contentsline {subsection}{\numberline {4.5.4}Үйл ажиллагааны диаграмм (контент боловсруулах урсгал)}{16}{subsection.81}%
-\contentsline {section}{\numberline {4.6}Мэдээллийн аюулгүй байдал ба хандалтын бодлого}{17}{section.84}%
-\contentsline {section}{\numberline {4.7}Олон хэлний дэмжлэгийн хэрэгжүүлэлтийн арга}{17}{section.86}%
-\contentsline {section}{\numberline {4.8}Баталгаажуулалтын арга ба хэмжилтийн загвар}{18}{section.91}%
-\contentsline {section}{\numberline {4.9}Арга зүйн хэрэгжилтийн эрсдэл ба бууруулах стратеги}{19}{section.93}%
-\contentsline {chapter}{\numberline {5}Судалгааны үр дүн}{20}{chapter.95}%
-\contentsline {section}{\numberline {5.1}Хэрэгжүүлэлтийн үр дүн}{20}{section.97}%
-\contentsline {subsection}{\numberline {5.1.1}Технологийн хувилбарууд}{20}{subsection.98}%
-\contentsline {subsection}{\numberline {5.1.2}Кодын статистик}{21}{subsection.100}%
-\contentsline {section}{\numberline {5.2}Функциональ туршилт}{21}{section.102}%
-\contentsline {section}{\numberline {5.3}Гүйцэтгэлийн туршилт}{22}{section.104}%
-\contentsline {subsection}{\numberline {5.3.1}Recommendation system-ийн тооцооллын аргын үнэлгээний ажлын урсгал}{22}{subsection.106}%
-\contentsline {section}{\numberline {5.4}Recommendation system-ийн тооцооллын аргын үр дүн}{23}{section.108}%
-\contentsline {section}{\numberline {5.5}NLP ангиллын нарийвчлал}{23}{section.113}%
-\contentsline {section}{\numberline {5.6}Алдааны засвар}{24}{section.115}%
-\contentsline {section}{\numberline {5.7}Зорилтуудын биелэлт}{24}{section.117}%
-\contentsline {section}{\numberline {5.8}Дүгнэлт}{24}{section.119}%
-\contentsline {subsection}{\numberline {5.8.1}Судалгааны гол үр дүн}{24}{subsection.120}%
-\contentsline {subsection}{\numberline {5.8.2}Судалгааны шинэлэг тал}{25}{subsection.126}%
-\contentsline {subsection}{\numberline {5.8.3}Хязгаарлалт}{25}{subsection.127}%
-\contentsline {subsection}{\numberline {5.8.4}Цаашдын чиглэл}{25}{subsection.131}%
-\contentsline {subsection}{\numberline {5.8.5}Эцсийн дүгнэлт}{26}{subsection.138}%
-\contentsline {chapter}{Ном зүй}{26}{dummy.139}%
-\contentsline {chapter}{Талархал}{27}{dummy.141}%
-\contentsline {chapter}{Товчлол}{29}{dummy.143}%
+\contentsline {subsection}{\numberline {3.3.4}Recommendation аргуудын Онолын Харьцуулалт}{6}{subsection.38}%
+\contentsline {section}{\numberline {3.4}RSS мэдээний урсгал технологи}{6}{section.40}%
+\contentsline {section}{\numberline {3.5}NLP түлхүүр үгийн ангилал}{7}{section.41}%
+\contentsline {subsection}{\numberline {3.5.1}NLP ангиллын аргуудын онолын харьцуулалт}{7}{subsection.42}%
+\contentsline {subsection}{\numberline {3.5.2}Монгол хэлний текст ангилалд нөлөөлөх онцлог хүчин зүйл}{8}{subsection.44}%
+\contentsline {section}{\numberline {3.6}Ашигласан технологийн стек}{8}{section.45}%
+\contentsline {subsection}{\numberline {3.6.1}React Native ба Expo}{8}{subsection.46}%
+\contentsline {subsection}{\numberline {3.6.2}Firebase}{8}{subsection.48}%
+\contentsline {subsection}{\numberline {3.6.3}Expo Notification ба Background Fetch}{9}{subsection.49}%
+\contentsline {section}{\numberline {3.7}Мэдээний контентийн ёс зүйн асуудал}{10}{section.50}%
+\contentsline {chapter}{\numberline {4}Судалгааны арга зүй}{11}{chapter.52}%
+\contentsline {section}{\numberline {4.1}Судалгааны дизайн ба хэрэгжүүлэлтийн хүрээ}{11}{section.53}%
+\contentsline {section}{\numberline {4.2}Шаардлага ба хэрэгжүүлэлтийн зураглал}{11}{section.55}%
+\contentsline {section}{\numberline {4.3}Системийн архитектур ба өгөгдлийн урсгал}{12}{section.58}%
+\contentsline {subsection}{\numberline {4.3.1}Use Case UML (ерөнхий загвар)}{14}{subsection.64}%
+\contentsline {subsection}{\numberline {4.3.2}Use Case UML (админы контент удирдлага)}{15}{subsection.70}%
+\contentsline {section}{\numberline {4.4}Recommendation арга ба тооцооллын загвар}{16}{section.72}%
+\contentsline {subsection}{\numberline {4.4.1}Recommendation жингийн бүрэлдэхүүний инженерчлэлийн тайлбар}{16}{subsection.74}%
+\contentsline {subsection}{\numberline {4.4.2}Recommendation жишээ тооцооллын задлал}{17}{subsection.76}%
+\contentsline {section}{\numberline {4.5}Контент импорт, realtime шинэчлэлт ба offline үргэлжлэл}{17}{section.78}%
+\contentsline {subsection}{\numberline {4.5.1}RSS импорт ба ангилал}{17}{subsection.79}%
+\contentsline {subsection}{\numberline {4.5.2}Realtime import}{18}{subsection.83}%
+\contentsline {subsection}{\numberline {4.5.3}Offline үргэлжлэл}{18}{subsection.85}%
+\contentsline {subsection}{\numberline {4.5.4}Үйл ажиллагааны диаграмм (контент боловсруулах урсгал)}{19}{subsection.86}%
+\contentsline {section}{\numberline {4.6}Мэдээллийн аюулгүй байдал ба хандалтын бодлого}{20}{section.89}%
+\contentsline {section}{\numberline {4.7}Notification функцийн хэрэгжүүлэлтийн арга}{21}{section.91}%
+\contentsline {section}{\numberline {4.8}NLP ангиллын нарийвчлалыг үнэлэх арга}{22}{section.93}%
+\contentsline {section}{\numberline {4.9}Олон хэлний дэмжлэгийн хэрэгжүүлэлтийн арга}{23}{section.101}%
+\contentsline {section}{\numberline {4.10}Нэвтрэлт (Login) ба хэрэглэгч баталгаажуулалтын арга зүй}{24}{section.106}%
+\contentsline {section}{\numberline {4.11}Арга зүйн хэрэгжилтийн эрсдэл ба бууруулах аргачлал}{25}{section.108}%
+\contentsline {chapter}{\numberline {5}Судалгааны үр дүн}{27}{chapter.111}%
+\contentsline {section}{\numberline {5.1}Хэрэгжүүлэлтийн үр дүн}{27}{section.112}%
+\contentsline {subsection}{\numberline {5.1.1}Технологийн хувилбарууд}{27}{subsection.113}%
+\contentsline {subsection}{\numberline {5.1.2}Кодын статистик}{27}{subsection.115}%
+\contentsline {section}{\numberline {5.2}Функциональ туршилт}{27}{section.117}%
+\contentsline {section}{\numberline {5.3}Гүйцэтгэлийн туршилт}{28}{section.119}%
+\contentsline {subsection}{\numberline {5.3.1}Recommendation system-ийн тооцооллын аргын үнэлгээний ажлын урсгал}{28}{subsection.121}%
+\contentsline {section}{\numberline {5.4}Recommendation system-ийн тооцооллын аргын үр дүн}{30}{section.123}%
+\contentsline {section}{\numberline {5.5}Алдааны засвар}{30}{section.128}%
+\contentsline {section}{\numberline {5.6}Зорилтуудын биелэлт}{30}{section.130}%
+\contentsline {section}{\numberline {5.7}Дүгнэлт}{30}{section.132}%
+\contentsline {subsection}{\numberline {5.7.1}Судалгааны гол үр дүн}{30}{subsection.133}%
+\contentsline {subsection}{\numberline {5.7.2}Судалгааны шинэлэг тал}{31}{subsection.139}%
+\contentsline {subsection}{\numberline {5.7.3}Хязгаарлалт}{31}{subsection.140}%
+\contentsline {subsection}{\numberline {5.7.4}Цаашдын чиглэл}{32}{subsection.144}%
+\contentsline {subsection}{\numberline {5.7.5}Эцсийн дүгнэлт}{32}{subsection.151}%
+\contentsline {chapter}{Ном зүй}{32}{dummy.152}%
+\contentsline {chapter}{Талархал}{33}{dummy.154}%
